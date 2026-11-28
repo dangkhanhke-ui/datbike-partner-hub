@@ -1,7 +1,6 @@
 
 const SNAP_KEYS=["profile","currentTier","requested","records","review","sales","financeTier","costs","scenarios","requestHistory","financeInputs","financeMode","financeCustom"];
 function snapshot(){return Object.fromEntries(SNAP_KEYS.map(k=>[k,S[k]]));}
-function getDealer(id){return id===S.activeDealer?snapshot():S.dealerSnapshots[id]||dealerSeed(id);}
 function dealerName(){return DEALERS.find(d=>d.id===S.activeDealer)?.name||"Tan Phu EV Store";}
 function staffList(){const i=DEALERS.findIndex(d=>d.id===S.activeDealer);return i>0?NETWORK_STAFF[i-1]:OWNER;}
 function switchDealer(id,navTo=true){if(!DEALERS.some(d=>d.id===id)||id===S.activeDealer){if(navTo)navigate("overview");return;}
@@ -11,17 +10,6 @@ function renderContext(){
 }
 let networkTier="",networkStatus="";
 function tableHTML(heads,rows){return '<div class="table-wrap"><table><thead><tr>'+heads.map(h=>'<th>'+esc(h)+'</th>').join("")+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>';}
-function networkPage(){
- const all=DEALERS.map(d=>({d,s:getDealer(d.id)}));
- const view=all.filter(({s})=>(!networkTier||TIER_NAMES[s.currentTier]===networkTier)&&(!networkStatus||s.review.outcome===networkStatus));
- const total=all.reduce((n,{s})=>n+s.records.length,0),attention=all.reduce((n,{s})=>n+queue(s.records).length,0);
- return head("Dealer network","Monitor partner capability, exceptions and resource allocation.")+
- '<div class="metrics">'+metric("Partners",all.length,"store")+metric("Customer records",total,"users")+metric("Open exceptions",attention,"clock",true)+metric("Pending tier requests",all.filter(({s})=>s.requested?.status==="Pending review").length,"tasks")+'</div>'+
- '<div class="network-tiers">'+TIER_NAMES.map((t,i)=>'<div class="panel panel-body"><div class="small muted">'+esc(t)+'</div><div class="tier-big">'+all.filter(({s})=>s.currentTier===i).length+'</div></div>').join("")+'</div>'+
- panels("Dealer directory",'<div class="filters"><select id="netTier" aria-label="Filter tier"><option value="">All tiers</option>'+TIER_NAMES.map(t=>'<option '+(networkTier===t?"selected":"")+'>'+esc(t)+'</option>').join("")+'</select><select id="netStatus" aria-label="Filter review"><option value="">All review outcomes</option>'+["Pending review","Action required","Insufficient evidence","Verified — Meets standard"].map(t=>'<option '+(networkStatus===t?"selected":"")+'>'+esc(t)+'</option>').join("")+'</select></div>'+
- tableHTML(["Dealer","Tier","Customers","Attention","Current review","Previous review",""],view.map(({d,s})=>['<strong>'+esc(d.name)+'</strong><small>'+esc(d.region)+'</small>',esc(TIER_NAMES[s.currentTier]),s.records.length,queue(s.records).length,status(s.review.outcome),status(s.review.archive?.at(-1)?.outcome||"Not reviewed"),btn("Open","dealer:"+d.id,"ghost")])))+
- '<div style="margin-top:18px">'+panels("Support allocation",tableHTML(["Tier","Partners","Monthly support assumption"],TIER_NAMES.map((t,i)=>[esc(t),all.filter(({s})=>s.currentTier===i).length,money(all.filter(({s})=>s.currentTier===i).reduce((n,{s})=>n+finance(i,0,s).support,0))])))+'</div>';
-}
 function tierRequestControl(){return S.role==="channel"?(S.requested?.status==="Pending review"?btn("Review tier request","decideTier","primary"):""):btn("Request tier change","request");}
 function decideTier(){
  if(S.role!=="channel"||S.requested?.status!=="Pending review")return;
@@ -37,7 +25,6 @@ function reviewHistoryPanel(){
  const entries=[...(S.review.archive||[])];if(S.review.finalized&&!entries.some(x=>x.period===S.review.period))entries.push({period:S.review.period,outcome:S.review.outcome,reward:rewardStatus(),consecutive:S.review.consecutive});
  return panels("Review periods",tableHTML(["Period","Outcome","Reward","Verified streak"],entries.map(x=>[esc(x.period),status(x.outcome),esc(x.reward),x.consecutive]).concat(S.review.finalized?[]:[[esc(S.review.period||periodKey()),status(S.review.outcome),esc(rewardStatus()),S.review.consecutive]])));
 }
-function activeCases(){if(S.activeDealer!=="DB-TP-001")return [];return S.review.evidenceSet==="routine"?ROUTINE_CASES:S.review.period===periodKey()?AUDIT_CASES:[];}
 function reviewOutcome(){
  const cases=activeCases(),res=S.review.results||{};
  if(!cases.length||cases.some(c=>!res[c.id]))return "Pending review";
@@ -95,7 +82,7 @@ function correction(id){
 function verifyCorrection(){correction("QA-102");}
 function handleExtendedAction(a){
  if(a.startsWith("dealer:")){if(S.role==="channel")switchDealer(a.slice(7));return true;}
- if(a.startsWith("rewardTab:")){rewardTab=a.slice(10);render();return true;}if(a==="approveReward"){approveReward();return true;}if(a==="decideTier"){decideTier();return true;}
+ if(a.startsWith("custPage:")){custPage=Number(a.slice(9));updateTable();return true;}if(a.startsWith("rewardTab:")){rewardTab=a.slice(10);render();return true;}if(a==="approveReward"){approveReward();return true;}if(a==="decideTier"){decideTier();return true;}
  if(a.startsWith("correction:")){correction(a.slice(11));return true;}
  if(a.startsWith("scenario:")){scenarioEdit(Number(a.slice(9)));return true;}
  if(a.startsWith("research:")){researchTask(a.slice(9));return true;}

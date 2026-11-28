@@ -1,15 +1,15 @@
 "use strict";
 const TIER_NAMES=["Starter","Growth","Strategic Partner"];
 // Illustrative working assumptions; not actual Dat Bike requirements or commercial terms.
-const RULES={growthCapital:350,growthYears:2,strategicCapital:700,strategicYears:5,strategicArea:150};
+const RULES={growthCapital:750,growthYears:2,strategicCapital:1400,strategicYears:5,strategicArea:150};
 const PACKAGES=[
- {name:"Starter",capital:150,stock:3,demo:1,training:"Essential training",marketing:"Basic materials",leads:"Standard access",fixed:20,margin:3,working:106,support:4,reward:1},
- {name:"Growth",capital:350,stock:7,demo:2,training:"Extended training",marketing:"Local campaigns",leads:"Standard access",fixed:36,margin:3,working:254,support:8,reward:2},
- {name:"Strategic Partner",capital:700,stock:12,demo:3,training:"Priority support",marketing:"Enhanced campaigns",leads:"Priority consideration",fixed:65,margin:3,working:504,support:15,reward:3}
+ {name:"Starter",capital:350,stock:8,demo:1,training:"Essential training",marketing:"Basic materials",leads:"Standard access",fixed:32,margin:3,working:286,support:6,reward:2},
+ {name:"Growth",capital:750,stock:16,demo:2,training:"Extended training",marketing:"Local campaigns",leads:"Standard access",fixed:62,margin:3,working:612,support:12,reward:4},
+ {name:"Strategic Partner",capital:1400,stock:28,demo:3,training:"Priority support",marketing:"Enhanced campaigns",leads:"Priority consideration",fixed:110,margin:3,working:1136,support:22,reward:7}
 ];
 const STAGES=["New lead","Assigned","Contacted","Test ride booked","Test ride completed","Deposit paid","Purchased"];
 const OWNER=["Trần Quốc Bảo","Nguyễn Thùy Dương","Lê Minh Đức"];
-const INITIAL_PROFILE={region:"Tan Phu, Ho Chi Minh City",market:"Moderate",capital:500,area:100,years:3,ev:"Established",sales:20};
+const INITIAL_PROFILE={region:"Tan Phu, Ho Chi Minh City",market:"Moderate",capital:1000,area:100,years:3,ev:"Established",sales:35};
 const REVIEW_INITIAL={consecutive:1,outcome:"Pending review",corrected:false};
 const seed=[["DB-001","TikTok","Phone","ERA",1,"Overdue","Trần Quốc Bảo","Confirm contact attempt",48],["DB-002","Facebook","Social inbox","Quantum",3,"Missed appointment","Nguyễn Thùy Dương","Arrange new test ride",27],["DB-003","Direct","Phone","ERA",2,"Overdue","Lê Minh Đức","Follow up quotation",19],["DB-004","Direct","Walk-in","ERA",0,"Unassigned","","Assign salesperson",3],["DB-005","Facebook","Social inbox","ERA",5,"Waiting","Trần Quốc Bảo","Confirm delivery",2],["DB-006","Direct","Walk-in","Quantum",6,"Completed","Nguyễn Thùy Dương","",1],["DB-007","TikTok","Social inbox","ERA",3,"Waiting","Nguyễn Thùy Dương","Confirm ride appointment",5],["DB-008","Facebook","Phone","Quantum",2,"Waiting","Lê Minh Đức","Share product information",6],["DB-009","Direct","Walk-in","ERA",4,"Waiting","Trần Quốc Bảo","Follow up after ride",7],["DB-010","Facebook","Social inbox","ERA",1,"Waiting","Lê Minh Đức","Contact customer",8],["DB-011","TikTok","Phone","Quantum",2,"Stopped","Trần Quốc Bảo","Customer chose not to continue",22],["DB-012","Direct","Walk-in","ERA",2,"Waiting","Nguyễn Thùy Dương","Discuss test ride",9],["DB-013","Google Search / Maps","Website enquiry","Quantum S2",1,"Overdue","Nguyễn Thùy Dương","Contact customer",30],["DB-014","Instagram","Instagram DM","ERA E2",3,"Waiting","Lê Minh Đức","Confirm ride appointment",4],["DB-015","Customer referral","Phone","Quantum S1",5,"Waiting","Trần Quốc Bảo","Confirm delivery",3],["DB-016","Zalo","Zalo chat","ERA E1",2,"Waiting","Nguyễn Thùy Dương","Follow up quotation",8],["DB-017","YouTube","Phone","Quantum S3",0,"Unassigned","","Assign salesperson",6],["DB-018","Facebook","Facebook Messenger","Quantum S2",6,"Completed","Lê Minh Đức","",2],["DB-019","Offline event","Walk-in","ERA E1",4,"Waiting","Trần Quốc Bảo","Follow up after ride",10],["DB-020","TikTok","TikTok DM","Undecided",2,"Stopped","Nguyễn Thùy Dương","No suitable demo vehicle",24]];
 const PEOPLE=[["Nguyễn Minh Khang",28,"184/7 Lũy Bán Bích, Tân Phú, HCMC","090 384 72XX"],["Trần Thảo Vy",25,"62/14 Tân Sơn Nhì, Tân Phú, HCMC","093 617 48XX"],["Lê Hoàng Nam",34,"215/8 Bình Long, Bình Tân, HCMC","098 251 63XX"],["Phạm Ngọc Linh",29,"407/12 Âu Cơ, Tân Phú, HCMC","091 426 85XX"],["Võ Đức Huy",32,"38/6 Bờ Bao Tân Thắng, Tân Phú, HCMC","097 538 21XX"],["Đặng Bảo Trâm",36,"126/9 Hòa Bình, Tân Phú, HCMC","092 764 39XX"],["Bùi Gia Hân",23,"91/3 Gò Dầu, Tân Phú, HCMC","096 183 54XX"],["Huỳnh Quang Phúc",41,"286/11 Thoại Ngọc Hầu, Tân Phú, HCMC","094 572 86XX"],["Đỗ Khánh An",27,"154/20 Tân Kỳ Tân Quý, Tân Phú, HCMC","088 649 23XX"],["Ngô Nhật Minh",31,"73/5 Lê Trọng Tấn, Tân Phú, HCMC","085 736 19XX"],["Dương Thanh Tâm",38,"208/16 Bình Hưng Hòa, Bình Tân, HCMC","086 294 57XX"],["Phan Tú Anh",24,"49/8 Tây Thạnh, Tân Phú, HCMC","089 452 68XX"],["Mai Anh Tuấn",33,"36/18 Kênh Tân Hóa, Tân Phú, HCMC","090 628 14XX"],["Nguyễn Hà My",26,"102/5 Tân Hương, Tân Phú, HCMC","093 182 67XX"],["Trương Quốc Anh",39,"78/12 Tây Sơn, Tân Phú, HCMC","097 246 81XX"],["Trịnh Bích Ngọc",30,"164/3 Nguyễn Sơn, Tân Phú, HCMC","091 785 32XX"],["Lý Thành Đạt",24,"39/7 Độc Lập, Tân Phú, HCMC","096 581 46XX"],["Hồ Mỹ Duyên",35,"115/9 Phú Thọ Hòa, Tân Phú, HCMC","098 372 54XX"],["Vương Hải Đăng",28,"67/16 Tân Quý, Tân Phú, HCMC","088 427 19XX"],["Cao Phương Thảo",22,"203/8 Bình Trị Đông, Bình Tân, HCMC","085 269 83XX"]];
@@ -20,7 +20,6 @@ const CHANNELS=["Phone","Facebook Messenger","Instagram DM","TikTok DM","Zalo ch
 const NEEDS=["Product consultation","Price / quotation","Installment consultation","Test ride","Immediate test ride","Trade-in enquiry","Battery / charging enquiry","Purchase"];
 const CUSTOMER_CONTEXT=[["TikTok","Phone","ERA E1","Test ride"],["Facebook","Facebook Messenger","Quantum S2","Test ride"],["Google Search / Maps","Zalo chat","ERA E2","Price / quotation"],["Showroom / signage","Walk-in","ERA E1","Product consultation"],["Instagram","Instagram DM","ERA E2","Purchase"],["Customer referral","Walk-in","Quantum S1","Purchase"],["TikTok","TikTok DM","ERA E1","Test ride"],["YouTube","Phone","Quantum S3","Battery / charging enquiry"],["Offline event","Walk-in","Quantum S2","Immediate test ride"],["Dat Bike website","Website enquiry","Quantum S3","Installment consultation"],["Facebook","Zalo chat","Quantum S1","Trade-in enquiry"],["Zalo","Walk-in","ERA E2","Test ride"],["Google Search / Maps","Website enquiry","Quantum S2","Installment consultation"],["Instagram","Instagram DM","ERA E2","Test ride"],["Customer referral","Phone","Quantum S1","Purchase"],["Zalo","Zalo chat","ERA E1","Price / quotation"],["YouTube","Phone","Quantum S3","Battery / charging enquiry"],["Facebook","Facebook Messenger","Quantum S2","Purchase"],["Offline event","Walk-in","ERA E1","Immediate test ride"],["TikTok","TikTok DM","Undecided","Test ride"]];
 function initialRecords(){return seed.map(([id,source,channel,model,stage,status,owner,next,age],i)=>({id,source:CUSTOMER_CONTEXT[i][0],channel:CUSTOMER_CONTEXT[i][1],model:CUSTOMER_CONTEXT[i][2],need:CUSTOMER_CONTEXT[i][3],stage,status,owner,next,age,name:PEOPLE[i][0],customerAge:PEOPLE[i][1],address:PEOPLE[i][2],contact:PEOPLE[i][3],history:[],booked:stage===3||["DB-005","DB-006","DB-015","DB-018"].includes(id),stopReason:status==="Stopped"?next:""})).map(enrichRecord)}
-function initialState(){return {activeDealer:"DB-TP-001",dealerSnapshots:{},research:[],profile:{...INITIAL_PROFILE},currentTier:1,requested:null,records:initialRecords(),review:{...REVIEW_INITIAL,results:{},finalized:false,priorConsecutive:1,approved:false,period:periodKey(),archive:[{period:periodKey(-1),outcome:"Verified — Meets standard",reward:"Eligible",consecutive:1}],actions:{}},role:"manager",sales:20,financeTier:1};}
 function classify(d){if(d.capital<RULES.growthCapital||d.years<RULES.growthYears||d.ev==="New to EVs"||d.market==="Low")return 0;if(d.capital>=RULES.strategicCapital&&d.years>=RULES.strategicYears&&d.area>=RULES.strategicArea&&d.market==="High"&&d.ev==="Advanced")return 2;return 1}
 function needs(r){return ["Overdue","Missed appointment","Unassigned"].includes(effectiveStatus(r))}
 function queue(rs){return currentQueue(rs)}
@@ -28,7 +27,7 @@ function metrics(rs){return {total:rs.length,attention:queue(rs).length,booked:r
 
 
 const HOURS=3600000;
-const NOW=Date.now();
+let NOW=Date.now();
 const iso=t=>new Date(t).toISOString();
 const offset=h=>iso(NOW+h*HOURS);
 const PAYMENTS=["Cash","Installments","Undecided"];
@@ -88,29 +87,17 @@ function auditOutcome(results){
 function effectiveStatus(r){if(r.status==="Waiting"&&r.due&&Date.parse(r.due)<Date.now())return "Overdue";return r.status;}
 function currentQueue(rs){return rs.filter(r=>["Overdue","Missed appointment","Unassigned"].includes(effectiveStatus(r))).sort((a,b)=>(Date.parse(a.due||a.createdAt||0)-Date.parse(b.due||b.createdAt||0)));}
 
-function periodKey(delta=0){const dt=new Date();return new Date(Date.UTC(dt.getUTCFullYear(),dt.getUTCMonth()+delta,1)).toISOString().slice(0,7);}
+function periodKey(delta=0){const dt=new Date(NOW);return new Date(Date.UTC(dt.getUTCFullYear(),dt.getUTCMonth()+delta,1)).toISOString().slice(0,7);}
 const DEALERS=[
- {id:"DB-TP-001",name:"Tan Phu EV Store",region:"Tan Phu, HCMC",tier:1,capital:500,area:100,years:3,ev:"Established",market:"Moderate",sales:20},
- {id:"DB-BT-002",name:"Binh Tan E-Mobility",region:"Binh Tan, HCMC",tier:0,capital:230,area:65,years:1,ev:"New to EVs",market:"Moderate",sales:9},
- {id:"DB-TD-003",name:"Thu Duc Electric",region:"Thu Duc, HCMC",tier:2,capital:920,area:205,years:7,ev:"Advanced",market:"High",sales:33},
- {id:"DB-BH-004",name:"Bien Hoa EV Center",region:"Bien Hoa, Dong Nai",tier:1,capital:480,area:115,years:4,ev:"Established",market:"High",sales:19},
- {id:"DB-LA-005",name:"Long An E-Motors",region:"Tan An, Long An",tier:0,capital:180,area:55,years:1,ev:"New to EVs",market:"Low",sales:7},
- {id:"DB-CT-006",name:"Can Tho EV Center",region:"Ninh Kieu, Can Tho",tier:2,capital:840,area:180,years:6,ev:"Advanced",market:"High",sales:30}
+ {id:"DB-TP-001",name:"Tan Phu EV Store",region:"Tan Phu, HCMC",tier:1,capital:1000,area:100,years:3,ev:"Established",market:"Moderate",sales:35},
+ {id:"DB-BT-002",name:"Binh Tan E-Mobility",region:"Binh Tan, HCMC",tier:0,capital:500,area:65,years:1,ev:"New to EVs",market:"Moderate",sales:16},
+ {id:"DB-TD-003",name:"Thu Duc Electric",region:"Thu Duc, HCMC",tier:2,capital:1900,area:205,years:7,ev:"Advanced",market:"High",sales:70},
+ {id:"DB-BH-004",name:"Bien Hoa EV Center",region:"Bien Hoa, Dong Nai",tier:1,capital:950,area:115,years:4,ev:"Established",market:"High",sales:40},
+ {id:"DB-LA-005",name:"Long An E-Motors",region:"Tan An, Long An",tier:0,capital:400,area:55,years:1,ev:"New to EVs",market:"Low",sales:12},
+ {id:"DB-CT-006",name:"Can Tho EV Center",region:"Ninh Kieu, Can Tho",tier:2,capital:1650,area:180,years:6,ev:"Advanced",market:"High",sales:60}
 ];
 const OTHER_NAMES=[["Nguyễn Gia Bảo","Lâm Thùy Anh","Phan Minh Tâm","Trần Anh Khoa"],["Võ Hồng Nhung","Lê Thành Công","Đặng Thanh Hà","Đỗ Quang Huy"],["Bùi Minh Đức","Hồ Ngọc Hân","Nguyễn Hải Yến","Lý Gia Phúc"],["Trần Văn An","Mai Thu Trang","Huỳnh Thế Vinh","Vương Hồng Phúc"],["Phạm Khánh Duy","Cao Minh Châu","Ngô Nhật Hào","Trương Thu Uyên"]];
 const NETWORK_STAFF=[["Nguyễn Hoàng Phúc","Lê Mai Anh"],["Trần Minh Vũ","Phạm Thanh Thảo"],["Võ Đức Tài","Đặng Ngọc Mai"],["Lâm Quang Hưng","Bùi Thanh Vy"],["Hồ Quốc Huy","Nguyễn Bích Trâm"]];
-function dealerSeed(id){
- const i=DEALERS.findIndex(x=>x.id===id),d=DEALERS[i];if(i<1)return null;
- const stageSets=[[1,2,0,3],[6,4,5,2],[2,3,1,5],[0,1,2,2],[6,5,4,3]];
- const records=OTHER_NAMES[i-1].map((name,j)=>{
- const stage=stageSets[i-1][j],owner=stage===0?"":NETWORK_STAFF[i-1][j%2],status=stage===6?"Completed":stage===0?"Unassigned":(i===1&&j===0||i===4&&j===1)?"Overdue":"Waiting";
- const createdAt=offset(-48-j*24),updatedAt=offset(-3-j),appointment=stage===3?offset(24+j):null;
- return {id:d.id+"-"+(j+1),name,customerAge:25+i+j*3,address:d.region,contact:"09"+i+" 2"+j+"4 6"+i+"XX",source:SOURCES[(i+j)%SOURCES.length],channel:CHANNELS[(i+j)%CHANNELS.length],model:MODELS[(i+j)%5],need:stage>=5?"Purchase":"Product consultation",stage,status,owner,next:stage===6?"":stage===0?"Assign salesperson":stage===3?"Confirm ride appointment":"Contact customer",age:3+j,createdAt,updatedAt,due:stage===6?null:offset(status==="Overdue"?-12:24+j),appointment,booked:stage===3||stage===5||stage===6,payment:"Undecided",timeframe:"Within 1 month",preferred:CHANNELS[(i+j)%CHANNELS.length],notes:"Customer enquiry recorded at "+d.name+".",history:[{at:createdAt,by:owner||"Reception",note:"Enquiry received"}],stopReason:""};
- });
- const prior=i===2||i===5?2:i===3?1:0;
- const prev=i===1?"Action required":i===4?"Insufficient evidence":prior?"Verified — Meets standard":"Pending review";
- return {profile:{region:d.region,capital:d.capital,area:d.area,years:d.years,ev:d.ev,market:d.market,sales:d.sales},currentTier:d.tier,requested:null,records,review:{consecutive:prior,priorConsecutive:prior,outcome:"Pending review",results:{},finalized:false,approved:false,period:periodKey(),archive:[{period:periodKey(-1),outcome:prev,reward:prev==="Verified — Meets standard"?"Eligible":prev==="Action required"?"Not eligible":"Pending",consecutive:prior}],actions:{}},sales:d.sales,financeTier:d.tier,costs:{},scenarios:{}};
-}
 const T1_PROFILES=[DEALERS[1],DEALERS[3],DEALERS[2]];
 const OUTCOMES=["Not attempted","Attempted — outcome unknown","Attempted — no answer","Connected — consultation","Test ride confirmed","Customer declined"];
 function evidenceMetrics(cases,results){

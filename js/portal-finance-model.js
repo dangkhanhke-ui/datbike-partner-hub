@@ -1,8 +1,8 @@
 // All amounts are illustrative million VND, excluding VAT.
 const FIN_DEFAULTS=[
- {price:35.5,acquisition:32,variable:0.5,rent:7,payroll:10,utilities:2,localMarketing:1,otherFixed:0,setup:12,reserve:10,brandTraining:1.5,brandMarketing:1,brandOps:1.5,reward:1,budget:6},
- {price:35.5,acquisition:32,variable:0.5,rent:12,payroll:18,utilities:3,localMarketing:3,otherFixed:0,setup:32,reserve:30,brandTraining:2.5,brandMarketing:3,brandOps:2.5,reward:2,budget:12},
- {price:35.5,acquisition:32,variable:0.5,rent:22,payroll:32,utilities:5,localMarketing:6,otherFixed:0,setup:100,reserve:120,brandTraining:4,brandMarketing:6,brandOps:5,reward:3,budget:20}
+ {price:35.5,acquisition:32,variable:0.5,rent:12,payroll:15,utilities:3,localMarketing:2,otherFixed:0,setup:32,reserve:30,brandTraining:2,brandMarketing:2,brandOps:2,reward:2,budget:9},
+ {price:35.5,acquisition:32,variable:0.5,rent:22,payroll:30,utilities:5,localMarketing:5,otherFixed:0,setup:74,reserve:100,brandTraining:4,brandMarketing:4,brandOps:4,reward:4,budget:18},
+ {price:35.5,acquisition:32,variable:0.5,rent:40,payroll:52,utilities:8,localMarketing:10,otherFixed:0,setup:168,reserve:240,brandTraining:7,brandMarketing:8,brandOps:7,reward:7,budget:35}
 ];
 const FIN_GROUPS=[["Unit economics",[["price","Average net selling price"],["acquisition","Vehicle acquisition cost"],["variable","Other variable cost / sale"]]],["Monthly operating costs",[["rent","Rent"],["payroll","Payroll"],["utilities","Utilities & administration"],["localMarketing","Local marketing"],["otherFixed","Other fixed costs"]]],["Opening funding",[["setup","Showroom fit-out & setup"],["reserve","Opening cash reserve"]]],["Brand support",[["brandTraining","Training allocation"],["brandMarketing","Marketing allocation"],["brandOps","Operational support"],["reward","Conditional reward / monthly review"],["budget","Allocated monthly brand budget"]]]];
 const FIN_KEYS=FIN_GROUPS.flatMap(g=>g[1].map(x=>x[0]));
@@ -28,8 +28,8 @@ function calculateFinance(i,sales,p){
 }
 function finance(i,sales,state=S){return calculateFinance(i,sales,financeInputs(i,state));}
 function scenarioPlan(i,state=S){
- const typical=[9,20,30],scale=Number(state.profile?.sales||0)/typical[state.currentTier??1],base=finQty(typical[i]*scale);
- const initial={low:Math.floor(base*0.6),base,high:Math.min(200,Math.ceil(base*1.2))},q=state.scenarios?.[i];
+ const typical=[15,35,65],scale=Number(state.profile?.sales||0)/typical[state.currentTier??1],base=finQty(typical[i]*scale);
+ const initial={low:Math.round(base*[8/15,20/35,40/65][i]),base,high:Math.min(200,Math.round(base*[25/15,55/35,100/65][i]))},q=state.scenarios?.[i];
  return q&&["low","base","high"].every(k=>Number.isInteger(q[k])&&q[k]>=0&&q[k]<=200)&&q.low<=q.base&&q.base<=q.high?{low:q.low,base:q.base,high:q.high}:initial;
 }
 function planVolume(i,state=S){const q=scenarioPlan(i,state),mode=state.financeMode||"base";return mode==="custom"?finQty(state.financeCustom?.[i]??q.base):q[mode]??q.base;}
@@ -60,5 +60,5 @@ function resetFinance(){
 }
 function editNetworkBudget(){
  if(S.role!=="channel")return;
- openDrawer("Network monthly support budget",field("amount","Total budget (M VND)",S.networkFinanceBudget??60,"number",'min="0" max="100000" step="0.01"'),"Save budget",f=>{const raw=f.get("amount"),v=Number(raw);if(raw===null||raw===""||!Number.isFinite(v)||v<0||v>100000){toast("Enter a valid budget.");return;}S.networkFinanceBudget=finRound(v);closeDrawer();render();toast("Network budget updated.");});
+ openDrawer("Network monthly support budget",field("amount","Total budget (M VND)",S.networkFinanceBudget??108,"number",'min="0" max="100000" step="0.01"'),"Save budget",f=>{const raw=f.get("amount"),v=Number(raw);if(raw===null||raw===""||!Number.isFinite(v)||v<0||v>100000){toast("Enter a valid budget.");return;}S.networkFinanceBudget=finRound(v);closeDrawer();render();toast("Network budget updated.");});
 }
