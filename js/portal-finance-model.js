@@ -1,10 +1,10 @@
 // All amounts are illustrative million VND, excluding VAT.
 const FIN_DEFAULTS=[
- {price:35.5,acquisition:32,variable:0.5,rent:12,payroll:15,utilities:3,localMarketing:2,otherFixed:0,setup:32,reserve:30,brandTraining:2,brandMarketing:2,brandOps:2,reward:2,budget:9},
- {price:35.5,acquisition:32,variable:0.5,rent:22,payroll:30,utilities:5,localMarketing:5,otherFixed:0,setup:74,reserve:100,brandTraining:4,brandMarketing:4,brandOps:4,reward:4,budget:18},
- {price:35.5,acquisition:32,variable:0.5,rent:40,payroll:52,utilities:8,localMarketing:10,otherFixed:0,setup:168,reserve:240,brandTraining:7,brandMarketing:8,brandOps:7,reward:7,budget:35}
+ {price:35.5,acquisition:32,variable:0.5,rent:12,payroll:15,utilities:3,localMarketing:2,otherFixed:0,setup:32,reserve:30,brandTraining:2,brandMarketing:2,brandOps:2,reward:6,budget:13},
+ {price:35.5,acquisition:32,variable:0.5,rent:22,payroll:30,utilities:5,localMarketing:5,otherFixed:0,setup:74,reserve:100,brandTraining:4,brandMarketing:4,brandOps:4,reward:15,budget:30},
+ {price:35.5,acquisition:32,variable:0.5,rent:40,payroll:52,utilities:8,localMarketing:10,otherFixed:0,setup:168,reserve:240,brandTraining:7,brandMarketing:8,brandOps:7,reward:25,budget:50}
 ];
-const FIN_GROUPS=[["Unit economics",[["price","Average net selling price"],["acquisition","Vehicle acquisition cost"],["variable","Other variable cost / sale"]]],["Monthly operating costs",[["rent","Rent"],["payroll","Payroll"],["utilities","Utilities & administration"],["localMarketing","Local marketing"],["otherFixed","Other fixed costs"]]],["Opening funding",[["setup","Showroom fit-out & setup"],["reserve","Opening cash reserve"]]],["Brand support",[["brandTraining","Training allocation"],["brandMarketing","Marketing allocation"],["brandOps","Operational support"],["reward","Conditional reward / monthly review"],["budget","Allocated monthly brand budget"]]]];
+const FIN_GROUPS=[["Unit economics",[["price","Average net selling price"],["acquisition","Vehicle acquisition cost"],["variable","Other variable cost / sale"]]],["Monthly operating costs",[["rent","Rent"],["payroll","Payroll"],["utilities","Utilities & administration"],["localMarketing","Local marketing"],["otherFixed","Other fixed costs"]]],["Opening funding",[["setup","Showroom fit-out & setup"],["reserve","Opening cash reserve"]]],["Brand support",[["brandTraining","Training allocation"],["brandMarketing","Marketing allocation"],["brandOps","Operational support"],["reward","Maximum quality incentive / review period"],["budget","Allocated monthly brand budget"]]]];
 const FIN_KEYS=FIN_GROUPS.flatMap(g=>g[1].map(x=>x[0]));
 const fm=n=>Number.isFinite(n)?new Intl.NumberFormat("en-US",{maximumFractionDigits:2}).format(Math.abs(n)):"—";
 const finMoney=n=>Number.isFinite(n)?(n<0?"−":"")+fm(n)+" M VND":"—";
@@ -60,5 +60,5 @@ function resetFinance(){
 }
 function editNetworkBudget(){
  if(S.role!=="channel")return;
- openDrawer("Network monthly support budget",field("amount","Total budget (M VND)",S.networkFinanceBudget??108,"number",'min="0" max="100000" step="0.01"'),"Save budget",f=>{const raw=f.get("amount"),v=Number(raw);if(raw===null||raw===""||!Number.isFinite(v)||v<0||v>100000){toast("Enter a valid budget.");return;}S.networkFinanceBudget=finRound(v);closeDrawer();render();toast("Network budget updated.");});
+ openDrawer("Network monthly support budget",field("amount","Total budget (M VND)",S.networkFinanceBudget??186,"number",'min="0" max="100000" step="0.01"'),"Save budget",f=>{const raw=f.get("amount"),v=Number(raw);if(raw===null||raw===""||!Number.isFinite(v)||v<0||v>100000){toast("Enter a valid budget.");return;}S.networkFinanceBudget=finRound(v);closeDrawer();render();toast("Network budget updated.");});
 }
