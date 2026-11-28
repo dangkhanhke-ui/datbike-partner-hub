@@ -35,7 +35,7 @@ function metric(l,v,ic,accent=false,extra=""){return '<div class="metric '+(acce
 function table(records,compact=false){
  if(!records.length)return '<div class="empty">No records match this view.</div>';
  const heads=compact?["Customer","Next action / due","Status",""]:["Customer","Source / channel","Stage","Status","Owner","Next due",""];
- return '<div class="table-wrap"><table><thead><tr>'+heads.map(h=>'<th>'+esc(h)+'</th>').join("")+'</tr></thead><tbody>'+records.map(r=>'<tr><td><strong>'+esc(r.name||r.id)+'</strong><small>'+esc(r.id)+' · '+esc(r.model)+'</small></td>'+(compact?'<td>'+esc(r.next||"—")+'<small>'+esc(fmtDate(r.due))+'</small></td>':'<td>'+esc(r.source)+'<small>'+esc(r.channel)+'</small></td><td>'+esc(STAGES[r.stage])+'</td>')+'<td>'+status(effectiveStatus(r))+'</td>'+(compact?"":'<td>'+esc(r.owner||"Unassigned")+'</td><td>'+esc(fmtDate(r.due))+'<small>'+esc(age(r))+'</small></td>')+'<td><button class="table-link" data-action="lead:'+esc(r.id)+'">Open ›</button></td></tr>').join("")+'</tbody></table></div>';
+ return '<div class="table-wrap"><table><thead><tr>'+heads.map(h=>'<th>'+esc(h)+'</th>').join("")+'</tr></thead><tbody>'+records.map(r=>'<tr><td><strong>'+esc(r.name||r.id)+'</strong><small>'+esc(r.id)+' · '+esc(r.model)+'</small></td>'+(compact?'<td>'+esc(r.next||"—")+'<small>'+esc(fmtDate(r.due))+'</small></td>':'<td>'+esc(r.source)+'<small>'+esc(r.channel)+'</small></td><td>'+esc(STAGES[r.stage])+'</td>')+'<td>'+status(effectiveStatus(r))+'</td>'+(compact?"":'<td>'+esc(r.owner||"Unassigned")+'</td><td>'+esc(fmtDate(r.due))+'<small>'+esc(age(r))+'</small></td>')+'<td><div class="customer-row-actions"><button class="table-link" data-action="lead:'+esc(r.id)+'">Open ›</button>'+(!compact&&S.role==="manager"?'<button type="button" class="customer-more" aria-label="Actions for '+esc(r.name||r.id)+'" title="Customer actions" data-action="customerMenu:'+esc(r.id)+'">···</button>':"")+'</div></td></tr>').join("")+'</tbody></table></div>';
 }
 function assessment(d){
  const rec=classify(d),capital=d.capital<RULES.growthCapital?"Starter":d.capital<RULES.strategicCapital?"Growth":"Strategic Partner",retail=d.years<2||d.ev==="New to EVs"?"Starter":d.years>=5&&d.area>=150&&d.ev==="Advanced"?"Strategic Partner":"Growth";
@@ -91,7 +91,13 @@ function render(){
  if(page==="tasks"||page==="customers"){updateTable();$("search").addEventListener("input",e=>{filter=e.target.value;updateTable(true)});$("statusFilter").addEventListener("change",e=>{statusFilter=e.target.value;updateTable(true)});$("modelFilter").addEventListener("change",e=>{modelFilter=e.target.value;updateTable(true)});$("sourceFilter").addEventListener("change",e=>{sourceFilter=e.target.value;updateTable(true)});}
  if(page==="finance")bindFinance();
 }
-function navigate(p){custPage=1;custMonth="";stageFilter="";perfMonth="";scorePeriod=p==="performance"?periodKey():"";scoreWindow="all";if(!groups().some(g=>g[1].includes(p)))p="overview";page=p;filter="";statusFilter="";modelFilter="";sourceFilter="";$("sidebar").classList.remove("open");render();window.scrollTo(0,0)}
+function routePath(){return "#"+page+(page==="reviews"?"/"+rewardTab:page==="settings"?"/"+profileTab:"");}
+function syncRoute(push=false){if(!window.location||!window.history)return;const path=routePath();if(window.location.hash!==path){try{window.history[push?"pushState":"replaceState"](null,"",path)}catch(e){window.location.hash=path;}}}
+function allowedPage(p){return groups().some(g=>g[1].includes(p));}
+function readRoute(){const parts=(window.location?.hash||"").slice(1).split("/");return {page:allowedPage(parts[0])?parts[0]:"overview",tab:parts[1]||""};}
+function navigate(p,fromHistory=false,tab=""){if(!allowedPage(p))p="overview";custPage=1;custMonth="";stageFilter="";perfMonth="";scorePeriod=p==="performance"?periodKey():"";scoreWindow="all";page=p;filter="";statusFilter="";modelFilter="";sourceFilter="";if(p==="reviews"){rewardContext=S.role+":"+S.activeDealer;rewardTab=tab||"summary";}if(p==="settings")profileTab=tab==="assessment"?"assessment":"overview";$("sidebar").classList.remove("open");render();syncRoute(!fromHistory);window.scrollTo(0,0);}
+function restoreRoute(){const route=readRoute();navigate(route.page,true,route.tab);}
+window.addEventListener?.("hashchange",()=>{if(window.location.hash!==routePath()){if($("drawerRoot").innerHTML)closeDrawer();restoreRoute();}});
 function toast(s){$("toast").textContent=s;$("toast").hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").hidden=true,2800)}
 function field(id,label,value,type="text",extra="",required=true){return '<div class="field"><label for="'+id+'">'+esc(label)+'</label><input id="'+id+'" name="'+id+'" type="'+type+'" value="'+esc(value)+'" '+extra+(required?' required':'')+'></div>'}
 function select(id,label,options,value){return '<div class="field"><label for="'+id+'">'+esc(label)+'</label><select id="'+id+'" name="'+id+'" '+(options.includes("")?"":"required")+'>'+options.map(x=>'<option value="'+esc(x)+'" '+(String(x)===String(value)?"selected":"")+'>'+esc(x||"Unassigned")+'</option>').join("")+'</select></div>'}
@@ -124,7 +130,7 @@ function lead(id){
 }
 function newLead(){
  if(S.role==="channel")return;
- const id="DB-"+String(Math.max(...S.records.map(r=>Number(r.id.slice(3))||0),0)+1).padStart(3,"0");
+ const id="DB-"+String(Math.max(...S.records.map(r=>Number(r.id.slice(3))||0),...(S.deletedIds||[]).map(id=>Number(id.slice(3))||0),0)+1).padStart(3,"0");
  const core='<p class="hint" style="margin-bottom:14px">Record the enquiry, salesperson and next action. Customer reference: '+id+'</p><div class="form-grid">'+
  field("customerName","Customer name / reference","","text",'maxlength="80"')+
  field("contact","Contact reference (masked)","","text",'placeholder="090 123 45XX" pattern="0[0-9]{2} [0-9]{3} [0-9]{2}[Xx]{2}" maxlength="12"',false)+
@@ -153,7 +159,7 @@ function newLead(){
 document.addEventListener("click",e=>{
  const el=e.target.closest("[data-action]");if(!el)return;const a=el.dataset.action;
  if(a==="backdrop"){if(e.target===el)closeDrawer();return}
- if(handleExtendedAction(a))return;if(a.startsWith("go:"))navigate(a.slice(3));else if(a.startsWith("lead:"))lead(a.slice(5));else if(a.startsWith("profiletab:")){profileTab=a.slice(11);render()}else if(a.startsWith("finance:")){S.financeTier=Number(a.slice(8));navigate("finance")}else if(a.startsWith("audit:"))auditCase(a.slice(6));else if(a.startsWith("auditCustomer:")){closeDrawer();lead(a.slice(14));}else if(a==="verifyCorrection")verifyCorrection();else if(a==="recoverEvidence"){if(S.role==="channel"&&!S.review.finalized){S.review.recovered=true;delete S.review.results["QA-103"];S.review.outcome=reviewOutcome();auditCase("QA-103");}}else if(a==="finalize")finalizeReview();else if(a==="reviewScenario")reviewScenario();else if(a==="promote")promote();else if(a==="costs")editCosts();else if(a==="edit")editProfile();else if(a==="request")requestTier();else if(a==="new")newLead();else if(a==="close")closeDrawer();else if(a==="menu")$("sidebar").classList.toggle("open");else if(a==="reset"){S=initialState();closeDrawer();navigate("overview");toast("Workspace reset.")}
+ if(handleExtendedAction(a))return;if(a.startsWith("go:"))navigate(a.slice(3));else if(a.startsWith("lead:"))lead(a.slice(5));else if(a.startsWith("customerMenu:"))customerMenu(a.slice(13));else if(a.startsWith("deleteCustomer:"))deleteCustomer(a.slice(15));else if(a.startsWith("profiletab:")){profileTab=a.slice(11);render();syncRoute(true)}else if(a.startsWith("finance:")){S.financeTier=Number(a.slice(8));navigate("finance")}else if(a.startsWith("audit:"))auditCase(a.slice(6));else if(a.startsWith("auditCustomer:")){closeDrawer();lead(a.slice(14));}else if(a==="verifyCorrection")verifyCorrection();else if(a==="recoverEvidence"){if(S.role==="channel"&&!S.review.finalized){S.review.recovered=true;delete S.review.results["QA-103"];S.review.outcome=reviewOutcome();auditCase("QA-103");}}else if(a==="finalize")finalizeReview();else if(a==="reviewScenario")reviewScenario();else if(a==="promote")promote();else if(a==="costs")editCosts();else if(a==="edit")editProfile();else if(a==="request")requestTier();else if(a==="new")newLead();else if(a==="close")closeDrawer();else if(a==="menu")$("sidebar").classList.toggle("open");else if(a==="reset"){S=initialState();closeDrawer();navigate("overview");toast("Workspace reset.")}
 });
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeDrawer();$("sidebar").classList.remove("open")}if(e.key==="Tab"&&$("drawerRoot").innerHTML){const nodes=[...$("drawerRoot").querySelectorAll("button:not(:disabled),input:not(:disabled),select:not(:disabled),textarea:not(:disabled)")];if(nodes.length&&e.shiftKey&&document.activeElement===nodes[0]){e.preventDefault();nodes.at(-1).focus()}else if(nodes.length&&!e.shiftKey&&document.activeElement===nodes.at(-1)){e.preventDefault();nodes[0].focus()}}});
 $("role").addEventListener("change",e=>{S.role=e.target.value;if(S.role!=="channel")switchDealer("DB-TP-001",false);navigate(S.role==="channel"?"network":"overview")});
@@ -165,3 +171,25 @@ function appointments(rs){
 }
 
 function breakdown(rs){return '<div class="overview-grid" style="margin-top:18px">'+panels("Vehicle interest",'<div class="panel-body">'+MODELS.map(m=>row(m,rs.filter(r=>r.model===m).length+" customers")).join("")+'</div>')+panels("Team workload",'<div class="table-wrap"><table><thead><tr><th>Owner</th><th>Assigned</th><th>Needs attention</th><th>Purchases</th></tr></thead><tbody>'+staffList().map(o=>{const a=rs.filter(r=>r.owner===o);return '<tr><td>'+esc(o)+'</td><td>'+a.length+'</td><td>'+queue(a).length+'</td><td>'+a.filter(r=>r.stage===6).length+'</td></tr>'}).join("")+'</tbody></table></div>')+'</div>';}
+
+
+function customerDeleteBlock(r){
+ if(S.role!=="manager")return "Only the dealer manager can delete customer records.";
+ if(r.stage>=5||r.depositAt||r.purchasedAt||r.saleRef)return "Records with a deposit or completed sale must be retained.";
+ if(activeCases().some(c=>c.record===r.id)||(S.activeDealer==="DB-TP-001"&&AUDIT_CASES.some(c=>c.record===r.id)))return "This customer is linked to quality-review evidence and must be retained.";
+ return "";
+}
+function customerMenu(id){
+ const r=visibleRecords().find(x=>x.id===id);if(!r||S.role!=="manager")return;
+ const block=customerDeleteBlock(r);
+ openDrawer("Customer actions",row("Customer",r.name)+row("Reference",r.id)+'<div class="customer-action-list">'+btn("Open customer","lead:"+id)+(block?'<p class="hint">'+esc(block)+'</p>':btn("Delete customer","deleteCustomer:"+id,"danger"))+'</div>',"",null);
+}
+function deleteCustomer(id){
+ const r=visibleRecords().find(x=>x.id===id);if(!r)return;const reason=customerDeleteBlock(r);if(reason){toast(reason);return;}
+ openDrawer("Delete customer?",row("Customer",r.name)+row("Reference",r.id)+'<div class="delete-note">This permanently removes the customer record and its follow-up tasks from this local workspace. It cannot be undone.</div>',"Delete customer",()=>{
+ const current=S.records.find(x=>x.id===id);if(!current||customerDeleteBlock(current))return;
+ S.deletedIds=[...new Set([...(S.deletedIds||[]),id])];S.records=S.records.filter(x=>x.id!==id);
+ closeDrawer();render();toast("Customer deleted.");
+ });
+ const submit=$("drawerForm")?.querySelector?.('button[type="submit"]');if(submit)submit.classList.add("danger");
+}

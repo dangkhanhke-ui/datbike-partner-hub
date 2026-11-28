@@ -1,5 +1,5 @@
 
-const SNAP_KEYS=["profile","currentTier","requested","records","review","sales","financeTier","costs","scenarios","requestHistory","financeInputs","financeMode","financeCustom"];
+const SNAP_KEYS=["deletedIds","profile","currentTier","requested","records","review","sales","financeTier","costs","scenarios","requestHistory","financeInputs","financeMode","financeCustom"];
 function snapshot(){return Object.fromEntries(SNAP_KEYS.map(k=>[k,S[k]]));}
 function dealerName(){return DEALERS.find(d=>d.id===S.activeDealer)?.name||"Tan Phu EV Store";}
 function staffList(){const i=DEALERS.findIndex(d=>d.id===S.activeDealer);return i>0?NETWORK_STAFF[i-1]:OWNER;}
@@ -82,7 +82,7 @@ function correction(id){
 function verifyCorrection(){correction("QA-102");}
 function handleExtendedAction(a){
  if(a.startsWith("dealer:")){if(S.role==="channel")switchDealer(a.slice(7));return true;}
- if(a.startsWith("custPage:")){custPage=Number(a.slice(9));updateTable();return true;}if(a.startsWith("rewardTab:")){rewardTab=a.slice(10);render();return true;}if(a==="approveReward"){approveReward();return true;}if(a==="decideTier"){decideTier();return true;}
+ if(a.startsWith("custPage:")){custPage=Number(a.slice(9));updateTable();return true;}if(a.startsWith("rewardTab:")){rewardTab=a.slice(10);render();syncRoute(true);return true;}if(a==="approveReward"){approveReward();return true;}if(a==="decideTier"){decideTier();return true;}
  if(a.startsWith("correction:")){correction(a.slice(11));return true;}
  if(a.startsWith("scenario:")){scenarioEdit(Number(a.slice(9)));return true;}
  if(a==="resetFinance"){resetFinance();return true;}if(a==="networkFinanceBudget"){editNetworkBudget();return true;}
