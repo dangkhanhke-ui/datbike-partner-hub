@@ -1,7 +1,7 @@
 
 function researchPage(){
  const rows=(S.research||[]).slice().reverse().map(r=>[esc(r.participant),esc(r.test),esc(r.condition||"—"),esc(fmtDate(r.at)),esc(r.seconds+" s"),esc(r.summary)]);
- return head("Research workspace","Pilot instruments · participant responses, not completed validation",btn("Export responses","exportResearch"))+
+ return head("Research workspace","Pilot instruments · participant responses, not completed validation",btn("Export responses","exportResearch")+(S.role==="channel"?btn("Practice review","practiceReview"):""))+
  '<div class="research-grid">'+[
  ["T1","Dealer tier fit","Classify three dealer profiles independently; capture rationale and fairness."],
  ["T2","Financial feasibility","Assess assumptions and realistic sales by tier. Capture feasible volume and support constraints."],
