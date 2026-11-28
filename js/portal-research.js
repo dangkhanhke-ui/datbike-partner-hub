@@ -13,6 +13,7 @@ function researchPage(){
 function researchTask(kind){
  if(S.role==="sales")return;
  const test=kind.split("-")[0],condition=kind.split("-")[1]||"",start=Date.now();
+ const financialAssumptions=test==="T2"?PACKAGES.map((p,i)=>({tier:p.name,stock:p.stock,demo:p.demo,inputs:financeInputs(i),calculation:finance(i,0)})):null;
  let body=field("participant","Participant code","","text",'maxlength="30"')+'<hr class="rule">',questions=[];
  if(test==="T1"){
  body+='<p class="hint">Choose the best partnership tier using the criteria. Explain your reasoning; your answer is stored before feedback.</p>'+criteria();
@@ -20,7 +21,7 @@ function researchTask(kind){
  body+=select("fairness","Perceived fairness",["","1 — Very unfair","2","3","4","5 — Very fair"],"");questions.push("fairness");
  }else if(test==="T2"){
  body+='<p class="hint">Use the supplied planning assumptions. Enter a realistic base monthly sales volume for each package and assess whether the proposed costs are manageable.</p>';
- PACKAGES.forEach((p,i)=>{body+='<div class="audit-evidence"><h3>'+esc(p.name)+'</h3>'+row("Investment",money(p.capital))+row("Monthly fixed costs",money(p.fixed))+row("Contribution per vehicle",money(p.margin))+row("Break-even",finance(i,0).breakEven+" vehicles")+row("Working capital",money(p.working))+row("Brand support",money(p.support))+'</div>'+field("sales"+i,"Feasible monthly sales","","number",'min="0" max="200"')+select("feasible"+i,"Package feasible?",["","Yes","No","Uncertain"],"")+noteField("why"+i,"Main constraint");questions.push("sales"+i,"feasible"+i,"why"+i);});
+ PACKAGES.forEach((p,i)=>{const f=financialAssumptions[i].calculation;body+='<div class="audit-evidence"><h3>'+esc(p.name)+'</h3>'+row("Opening funding",finMoney(f.funding))+row("Monthly fixed costs",finMoney(f.fixed))+row("Contribution per vehicle",finMoney(f.margin))+row("Break-even",finBreak(f))+row("Working capital (included)",finMoney(f.working))+row("Brand support + reward reserve",finMoney(f.brandTotal))+row("Assumed brand budget",finMoney(f.budget))+'</div>'+field("sales"+i,"Feasible monthly sales","","number",'min="0" max="200" step="1"')+select("feasible"+i,"Package feasible?",["","Yes","No","Uncertain"],"")+noteField("why"+i,"Main constraint");questions.push("sales"+i,"feasible"+i,"why"+i);});
  }else if(test==="T3"){
  const records=initialRecords().slice(0,12),view=condition==="priority"?[...queue(records),...records.filter(r=>!needs(r))]:records;
  body+='<p class="hint">Choose three records to prioritise now, then independently classify the original evidence cases. Do not use the operational review screen.</p>'+tableHTML(["Record","Status","Next action"],view.map(r=>[esc(r.id+" · "+r.name),esc(effectiveStatus(r)),esc(r.next||"—")]));
@@ -36,14 +37,14 @@ function researchTask(kind){
  if(test==="T3"&&new Set([answers.priority0,answers.priority1,answers.priority2]).size<3){toast("Choose three different records.");return;}
  let score=null,summary="Response recorded";
  if(test==="T1"){score=T1_PROFILES.filter((p,i)=>answers["tier"+i]===TIER_NAMES[classify(p)]).length;summary=score+"/3 tier choices aligned";}
- if(test==="T2"){score=PACKAGES.filter((p,i)=>Number(answers["sales"+i])>=finance(i,0).breakEven).length;summary=score+"/3 base volumes at or above break-even";}
+ if(test==="T2"){score=financialAssumptions.filter((v,i)=>v.calculation.breakEven!==null&&Number(answers["sales"+i])>=v.calculation.breakEven).length;summary=score+"/3 base volumes at or above break-even";}
  if(test==="T3"){const cases=AUDIT_CASES.filter(c=>["QA-101","QA-102","QA-103"].includes(c.id));score=cases.filter((c,i)=>answers["finding"+i]===c.expected).length;summary=score+"/3 classifications aligned";}
  if(test==="T4"){score=answers.allocation==="Assign staff to overdue follow-ups"?1:0;summary=answers.allocation;}
- S.research=S.research||[];S.research.push({participant,test,condition,answers,score,summary,seconds:Math.round((Date.now()-start)/1000),at:new Date().toISOString()});
+ S.research=S.research||[];S.research.push({participant,test,condition,answers,score,summary,financialAssumptions,seconds:Math.round((Date.now()-start)/1000),at:new Date().toISOString()});
  closeDrawer();render();toast("Response saved. No answer feedback shown to participant.");
  });
 }
 function exportResearch(){
- const payload={version:"V08",exportedAt:new Date().toISOString(),records:S.research||[]};
+ const payload={version:"V09",exportedAt:new Date().toISOString(),records:S.research||[]};
  const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="datbike-pilot-responses.json";a.click();URL.revokeObjectURL(url);
 }
