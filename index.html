@@ -1,73 +1,14 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dealer Profile | Dat Bike Partner Hub</title><link rel="stylesheet" href="css/design-system.css"><script defer src="js/dealer.js"></script></head>
-<body>
-<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><defs>
-<symbol id="bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 10-12h-7z"/></symbol>
-<symbol id="store" viewBox="0 0 24 24"><path d="M3 9l2-5h14l2 5M3 9v2a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0V9M5 14v7h14v-7M9 21v-5h6v5M3 9h18"/></symbol>
-<symbol id="wallet" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 8V5l14-3v3M21 11h-6a2 2 0 0 0 0 4h6M16 13h.01"/></symbol>
-<symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-3a6 6 0 0 1 12 0v3M16 5a3 3 0 0 1 0 6M21 20v-3a5 5 0 0 0-4-5"/></symbol>
-<symbol id="growth" viewBox="0 0 24 24"><path d="m3 17 6-6 4 4 8-9M15 6h6v6M3 21h18"/></symbol>
-<symbol id="reset" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 3 7M3 5v6h6"/></symbol>
-<symbol id="chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
-<symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
-<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
-<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></symbol>
-<symbol id="check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
-<symbol id="target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
-<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.5"/></symbol>
-<symbol id="sliders" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16M8 3v6m8 0v6m-7 0v6"/></symbol>
-<symbol id="shield" viewBox="0 0 24 24"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
-</defs></svg>
-<div class="shell">
-<aside class="sidebar" aria-label="Workspace navigation">
-<div class="brand"><div class="brandmark"><svg><use href="#bolt"/></svg></div><div><div class="wordmark">DAT BIKE</div><small>Partner Hub</small></div></div>
-<div class="nav-label" data-t="workspace">Workspace</div>
-<nav class="nav">
-<button class="active" aria-current="page"><svg><use href="#store"/></svg><span data-t="profile">Dealer profile</span></button>
-<button disabled><svg><use href="#wallet"/></svg><span data-t="finance">Packages &amp; finance</span><small data-t="soon">Soon</small></button>
-<button disabled><svg><use href="#users"/></svg><span data-t="care">Customer care</span><small data-t="soon">Soon</small></button>
-<button disabled><svg><use href="#growth"/></svg><span data-t="rewards">Growth &amp; rewards</span><small data-t="soon">Soon</small></button>
-</nav>
-<div class="side-bottom">
-<div class="identity"><div class="avatar">TP</div><div><strong>Tan Phu EV Store</strong><small id="sideTier">Growth</small></div></div>
-<button class="reset" id="reset"><svg><use href="#reset"/></svg><span data-t="reset">Reset profile</span></button></div>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Overview | Dat Bike Partner Hub</title><link rel="stylesheet" href="css/portal.css"><script defer src="js/portal-data.js"></script><script defer src="js/portal.js"></script></head>
+<body><div class="shell">
+<aside class="sidebar" id="sidebar" aria-label="Main navigation">
+<div class="brand" id="brand"></div>
+<div class="dealer-switch"><div class="avatar">TP</div><div><strong>Tan Phu EV Store</strong><small id="sideTier">Growth partner</small></div></div>
+<nav id="nav" aria-label="Workspace"></nav>
+<div class="side-bottom"><div class="nav-group"><button class="nav-item" data-action="about"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg>About Partner Hub</button></div><div class="account"><div class="avatar">TP</div><div><strong id="accountRole">Dealer manager</strong><small>Partner account</small></div></div></div>
 </aside>
-<main class="main">
-<header class="topbar"><div class="crumb"><span data-t="workspace">Workspace</span><svg><use href="#chevron"/></svg><strong data-t="profile">Dealer profile</strong></div>
-<div class="top-actions"><div class="role"><svg><use href="#store"/></svg><span data-t="role">Dealer owner</span></div><button class="lang" id="lang" aria-label="Change language">VI</button></div></header>
-<div class="workspace">
-<div class="page-title"><div><p class="eyebrow" data-t="step">01 / Partnership fit</p><h1 data-t="title">Find the right partnership.</h1><p class="subtitle" data-t="subtitle">Match your dealership’s capabilities with the right level of investment and support.</p></div></div>
-<div class="layout">
-<section class="card" aria-labelledby="profileTitle">
-<div class="card-head"><div class="mini-icon"><svg><use href="#store"/></svg></div><div><h2 id="profileTitle" data-t="dealerInfo">Dealer information</h2><p data-t="dealerSub">Adjust the profile to explore your partnership fit.</p></div></div>
-<form id="profileForm" autocomplete="off">
-<div class="form-body">
-<div class="section-title"><svg><use href="#pin"/></svg><span data-t="business">Business &amp; local market</span></div>
-<div class="fields">
-<div class="field"><label for="name" data-t="dealerName">Dealership</label><input id="name" value="Tan Phu EV Store" readonly aria-readonly="true"></div>
-<div class="field"><label for="region" data-t="region">Location</label><select id="region"><option value="tanphu">Tân Phú, HCMC</option><option value="suburb">HCMC suburban area</option><option value="province">Provincial city</option></select></div>
-<div class="field"><label for="market" data-t="market">Local market potential</label><select id="market"><option value="low" data-t="low">Low</option><option value="medium" selected data-t="medium">Moderate</option><option value="high" data-t="high">High</option></select><small data-t="marketHelp">Consider demand, competition and operating costs.</small></div>
-<div class="field"><label for="sales" data-t="sales">Expected monthly sales</label><div class="input-wrap"><input id="sales" type="number" min="0" max="200" step="1" value="20" required><span class="unit" data-t="bikes">bikes</span></div><small data-t="salesHelp">Used for financial modelling, not tier scoring.</small></div>
-</div>
-<hr class="separator">
-<div class="section-title"><svg><use href="#wallet"/></svg><span data-t="capability">Investment &amp; retail capability</span></div>
-<div class="fields">
-<div class="field"><label for="capital" data-t="capital">Available investment</label><div class="input-wrap"><input id="capital" type="number" min="0" max="100000" value="500" step="10" required><span class="unit">M VND</span></div></div>
-<div class="field"><label for="area" data-t="area">Showroom area</label><div class="input-wrap"><input id="area" type="number" min="0" max="10000" value="100" required><span class="unit">m²</span></div></div>
-<div class="field"><label for="years" data-t="years">Retail experience</label><div class="input-wrap"><input id="years" type="number" min="0" max="100" value="3" required><span class="unit" data-t="yearUnit">years</span></div></div>
-<div class="field"><label for="ev" data-t="ev">EV retail experience</label><select id="ev"><option value="new" data-t="newEV">New to EVs</option><option value="some" selected data-t="someEV">Established experience</option><option value="advanced" data-t="advancedEV">Advanced operations</option></select></div>
-</div></div>
-<div class="form-foot"><svg><use href="#info"/></svg><span data-t="auto">Your recommendation updates as you edit your profile.</span></div>
-</form>
-</section>
-<div class="rightcol">
-<section class="card recommend" aria-label="Recommended partnership">
-<div class="rec-head"><div class="rec-kicker"><svg><use href="#target"/></svg><span data-t="recommended">Recommended partnership</span></div><div id="tier" class="tier" aria-live="polite">Growth</div><p id="tierDesc" class="rec-desc"></p><div class="tier-track" aria-hidden="true"><span></span><span></span><span></span></div><div class="tier-labels"><span data-t="starter">Starter</span><span data-t="growth">Growth</span><span data-t="strategic">Strategic Partner</span></div></div>
-<div class="rec-body"><h3 data-t="why">Why this tier?</h3><div id="reasons" aria-live="polite"></div></div>
-<div class="rec-actions"><button class="primary" id="confirm"><span data-t="confirm">Select partnership tier</span><svg><use href="#arrow"/></svg></button><div class="confirm-note" id="confirmed" role="status" hidden></div></div>
-</section>
-<details class="card side-card" id="overridePanel"><summary><svg><use href="#sliders"/></svg><span data-t="override">Request a different tier</span><svg><use href="#down"/></svg></summary><p data-t="overrideHelp">Explain why another tier would be a better fit. Your request will be marked for review.</p><div class="field"><label for="overrideTier" data-t="desired">Requested tier</label><select id="overrideTier"><option value="" data-t="choose">Choose a tier</option><option value="0" data-t="starter">Starter</option><option value="1" data-t="growth">Growth</option><option value="2" data-t="strategic">Strategic Partner</option></select></div><div id="overrideWarning" class="warning" hidden data-t="different">Your requested tier differs from the recommended tier.</div><div class="field"><label for="reason" data-t="reason">Reason for request</label><textarea id="reason" maxlength="300" data-p="reasonPlaceholder" placeholder="Enter your business reason."></textarea></div><button id="submitOverride" class="secondary" style="margin-top:12px" data-t="submit">Submit request</button><div id="overrideResult" class="confirm-note" role="status" hidden></div></details>
-<details class="card side-card"><summary><svg><use href="#info"/></svg><span data-t="criteriaTitle">Assessment criteria</span><svg><use href="#down"/></svg></summary><ul class="criteria"><li data-t="c1">Starter: below VND 350M, under 2 years’ experience, or new to EVs.</li><li data-t="c3">Strategic Partner: at least VND 700M, 5 years, 150 m², high market potential and advanced EV operations.</li><li data-t="c2">Growth: remaining profiles that meet the minimum investment and experience requirements.</li></ul><p data-t="criteriaNote">Market potential is assessed separately from location and expected sales.</p></details>
-</div></div>
-
-</div></main></div><div id="toast" class="toast" role="status" hidden></div></body></html>
+<main class="main"><header class="topbar"><div class="crumb"><button class="mobile-nav" id="mobileMenu" data-action="menu" aria-label="Open navigation"></button><span id="crumb">Overview</span></div><div class="top-actions"><select id="role" aria-label="Switch workspace role"><option value="manager">Dealer manager</option><option value="sales">Sales staff</option><option value="channel">Dat Bike manager</option></select><div class="top-avatar" aria-hidden="true">TP</div></div></header>
+<div id="content" class="workspace"></div></main></div>
+<div id="drawerRoot"></div><div id="toast" class="toast" role="status" hidden></div>
+<noscript><p>Please enable JavaScript to use Partner Hub.</p></noscript>
+</body></html>
