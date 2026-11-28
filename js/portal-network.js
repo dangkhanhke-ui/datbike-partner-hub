@@ -1,5 +1,5 @@
 
-const SNAP_KEYS=["profile","currentTier","requested","records","review","sales","financeTier","costs","scenarios","requestHistory"];
+const SNAP_KEYS=["profile","currentTier","requested","records","review","sales","financeTier","costs","scenarios","requestHistory","financeInputs","financeMode","financeCustom"];
 function snapshot(){return Object.fromEntries(SNAP_KEYS.map(k=>[k,S[k]]));}
 function getDealer(id){return id===S.activeDealer?snapshot():S.dealerSnapshots[id]||dealerSeed(id);}
 function dealerName(){return DEALERS.find(d=>d.id===S.activeDealer)?.name||"Tan Phu EV Store";}
@@ -20,7 +20,7 @@ function networkPage(){
  '<div class="network-tiers">'+TIER_NAMES.map((t,i)=>'<div class="panel panel-body"><div class="small muted">'+esc(t)+'</div><div class="tier-big">'+all.filter(({s})=>s.currentTier===i).length+'</div></div>').join("")+'</div>'+
  panels("Dealer directory",'<div class="filters"><select id="netTier" aria-label="Filter tier"><option value="">All tiers</option>'+TIER_NAMES.map(t=>'<option '+(networkTier===t?"selected":"")+'>'+esc(t)+'</option>').join("")+'</select><select id="netStatus" aria-label="Filter review"><option value="">All review outcomes</option>'+["Pending review","Action required","Insufficient evidence","Verified — Meets standard"].map(t=>'<option '+(networkStatus===t?"selected":"")+'>'+esc(t)+'</option>').join("")+'</select></div>'+
  tableHTML(["Dealer","Tier","Customers","Attention","Current review","Previous review",""],view.map(({d,s})=>['<strong>'+esc(d.name)+'</strong><small>'+esc(d.region)+'</small>',esc(TIER_NAMES[s.currentTier]),s.records.length,queue(s.records).length,status(s.review.outcome),status(s.review.archive?.at(-1)?.outcome||"Not reviewed"),btn("Open","dealer:"+d.id,"ghost")])))+
- '<div style="margin-top:18px">'+panels("Support allocation",tableHTML(["Tier","Partners","Monthly support assumption"],TIER_NAMES.map((t,i)=>[esc(t),all.filter(({s})=>s.currentTier===i).length,money(all.filter(({s})=>s.currentTier===i).reduce((n,{s})=>n+(s.costs?.[i]?.support??baseCosts[i].support),0))])))+'</div>';
+ '<div style="margin-top:18px">'+panels("Support allocation",tableHTML(["Tier","Partners","Monthly support assumption"],TIER_NAMES.map((t,i)=>[esc(t),all.filter(({s})=>s.currentTier===i).length,money(all.filter(({s})=>s.currentTier===i).reduce((n,{s})=>n+finance(i,0,s).support,0))])))+'</div>';
 }
 function tierRequestControl(){return S.role==="channel"?(S.requested?.status==="Pending review"?btn("Review tier request","decideTier","primary"):""):btn("Request tier change","request");}
 function decideTier(){
@@ -118,23 +118,13 @@ function correction(id){
  }:null);
 }
 function verifyCorrection(){correction("QA-102");}
-function feasibilityPanel(){
- const rows=PACKAGES.map((p,i)=>{const q=S.scenarios?.[i]||{low:Math.round(S.profile.sales*.6),base:S.profile.sales,high:Math.round(S.profile.sales*1.2),budget:p.support};const f=finance(i,q.base);return [esc(p.name),q.low+" / "+q.base+" / "+q.high,[q.low,q.base,q.high].map(v=>money(finance(i,v).profit)).join(" / "),money(p.capital),esc(S.profile.capital>=p.capital?"Fits capital":"Capital gap"),esc(q.base>=f.breakEven?"Above break-even":"Below break-even"),esc(p.support<=q.budget?"Within assumed budget":"Budget gap"),btn("Edit","scenario:"+i,"ghost")];});
- return '<div style="margin-top:18px">'+panels("Financial feasibility · by package",tableHTML(["Package","Low / base / high sales","Operating profit (L / B / H)","Initial investment","Capital","Sales feasibility","Brand support",""],rows)+'<div class="panel-body"><p class="hint">Scenario inputs and support budgets are assumptions. Initial capital is assessed separately from working capital to avoid double counting; validate whether inventory is included in the investment amount. No quality reward is included in profit.</p></div>')+'</div>';
-}
-function scenarioEdit(i){
- const p=PACKAGES[i],q=S.scenarios?.[i]||{low:Math.round(S.profile.sales*.6),base:S.profile.sales,high:Math.round(S.profile.sales*1.2),budget:p.support};
- openDrawer("Scenario assumptions · "+p.name,'<div class="form-grid">'+field("low","Low monthly sales",q.low,"number",'min="0" max="200"')+field("base","Base monthly sales",q.base,"number",'min="0" max="200"')+field("high","High monthly sales",q.high,"number",'min="0" max="200"')+field("budget","Brand support budget (M VND)",q.budget,"number",'min="0" max="1000" step="0.1"')+'</div>',"Save scenario",f=>{
- const q={low:Number(f.get("low")),base:Number(f.get("base")),high:Number(f.get("high")),budget:Number(f.get("budget"))};if(q.low>q.base||q.base>q.high){toast("Low ≤ base ≤ high required.");return;}S.scenarios=S.scenarios||{};S.scenarios[i]=q;closeDrawer();render();toast("Scenario updated.");
- });
-}
 function handleExtendedAction(a){
  if(a.startsWith("dealer:")){if(S.role==="channel")switchDealer(a.slice(7));return true;}
  if(a==="decideTier"){decideTier();return true;}
  if(a.startsWith("correction:")){correction(a.slice(11));return true;}
  if(a.startsWith("scenario:")){scenarioEdit(Number(a.slice(9)));return true;}
  if(a.startsWith("research:")){researchTask(a.slice(9));return true;}
- if(a==="exportResearch"){exportResearch();return true;}
+ if(a==="exportResearch"){exportResearch();return true;}if(a==="resetFinance"){resetFinance();return true;}if(a==="networkFinanceBudget"){editNetworkBudget();return true;}
  if(a==="practiceReview"){practiceReview();return true;}
  return false;
 }
