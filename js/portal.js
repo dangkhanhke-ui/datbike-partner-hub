@@ -87,17 +87,17 @@ function render(){
 function navigate(p){if(!groups().some(g=>g[1].includes(p)))p="overview";page=p;filter="";statusFilter="";$("sidebar").classList.remove("open");render();window.scrollTo(0,0)}
 function toast(s){$("toast").textContent=s;$("toast").hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").hidden=true,2800)}
 function field(id,label,value,type="text",extra=""){return '<div class="field"><label for="'+id+'">'+esc(label)+'</label><input id="'+id+'" name="'+id+'" type="'+type+'" value="'+esc(value)+'" '+extra+' required></div>'}
-function select(id,label,options,value){return '<div class="field"><label for="'+id+'">'+esc(label)+'</label><select id="'+id+'" name="'+id+'" required>'+options.map(x=>'<option value="'+esc(x)+'" '+(String(x)===String(value)?"selected":"")+'>'+esc(x||"Unassigned")+'</option>').join("")+'</select></div>'}
+function select(id,label,options,value){return '<div class="field"><label for="'+id+'">'+esc(label)+'</label><select id="'+id+'" name="'+id+'" '+(options.includes("")?"":"required")+'>'+options.map(x=>'<option value="'+esc(x)+'" '+(String(x)===String(value)?"selected":"")+'>'+esc(x||"Unassigned")+'</option>').join("")+'</select></div>'}
 function openDrawer(title,body,submitLabel,onSubmit){
  drawerReturn=document.activeElement;
  $("drawerRoot").innerHTML='<div class="drawer-back" data-action="backdrop"><section class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle"><div class="drawer-head"><h2 id="drawerTitle">'+esc(title)+'</h2><button class="close" data-action="close" aria-label="Close">'+icon("close")+'</button></div><form id="drawerForm" style="display:flex;flex-direction:column;min-height:0;flex:1"><div class="drawer-body">'+body+'</div><div class="drawer-foot">'+btn("Close","close")+(submitLabel?'<button class="btn primary" type="submit">'+esc(submitLabel)+'</button>':"")+'</div></form></section></div>';
  document.body.style.overflow="hidden";$("drawerForm").addEventListener("submit",e=>{e.preventDefault();if(onSubmit)onSubmit(new FormData(e.target))});$("drawerRoot").querySelector(".close").focus();
 }
 function closeDrawer(){$("drawerRoot").innerHTML="";document.body.style.overflow="";if(drawerReturn&&drawerReturn.isConnected)drawerReturn.focus();}
-function editProfile(){
+function editProfile(){if(S.role==="sales")return;
  const d=S.profile;openDrawer("Edit dealer profile",'<div class="form-grid">'+select("region","Location",["Tan Phu, Ho Chi Minh City","HCMC suburban area","Provincial city"],d.region)+select("market","Local market potential",["Low","Moderate","High"],d.market)+field("capital","Available investment (M VND)",d.capital,"number",'min="0" max="100000"')+field("area","Showroom area (m²)",d.area,"number",'min="1" max="10000"')+field("years","Retail experience (years)",d.years,"number",'min="0" max="100"')+select("ev","EV retail capability",["New to EVs","Established","Advanced"],d.ev)+field("sales","Expected monthly sales",d.sales,"number",'min="0" max="60"')+'</div>',"Save changes",f=>{S.profile={region:f.get("region"),market:f.get("market"),capital:Number(f.get("capital")),area:Number(f.get("area")),years:Number(f.get("years")),ev:f.get("ev"),sales:Number(f.get("sales"))};S.sales=S.profile.sales;closeDrawer();render();toast("Dealer profile updated.")});
 }
-function requestTier(){
+function requestTier(){if(S.role==="sales")return;
  openDrawer("Request tier change",'<div class="form-grid">'+select("requested","Requested tier",TIER_NAMES,TIER_NAMES[classify(S.profile)])+'<div class="field full"><label for="reason">Business reason</label><textarea id="reason" name="reason" required maxlength="300" placeholder="Explain the reason for the change."></textarea></div></div><p class="hint" style="margin-top:16px">The current partnership remains unchanged until the request is reviewed.</p>',"Submit request",f=>{const i=TIER_NAMES.indexOf(f.get("requested"));if(i===S.currentTier){toast("This is already the current tier.");return;}if(!String(f.get("reason")).trim()){toast("Enter a business reason.");return;}S.requested={tier:i,reason:String(f.get("reason")).trim()};closeDrawer();render();toast("Tier request saved for review.");});
 }
 function lead(id){
@@ -107,7 +107,7 @@ function lead(id){
  let stage=STAGES.indexOf(f.get("stage")),st=f.get("leadStatus"),owner=f.get("owner"),next=f.get("next"),stop=f.get("stopReason");
  if(stage===6)st="Completed";if(st==="Completed"&&stage!==6){toast("Only a completed purchase can close as completed.");return;}
  if(st==="Stopped"&&!stop){toast("Select a reason for stopping the record.");return;}
- if(st==="Waiting"&&(!owner||next==="No further action")){toast("Assign an owner and next action for open records.");return;}
+ if(["Waiting","Overdue","Missed appointment"].includes(st)&&(!owner||next==="No further action")){toast("Assign an owner and next action for open records.");return;}
  if(st==="Unassigned"&&owner){st="Waiting";if(next==="No further action"){toast("Select a next action.");return;}}
  if(st==="Waiting"&&stage===0)stage=1;
  Object.assign(r,{stage,status:st,owner,next:st==="Completed"?"":st==="Stopped"?stop:next,stopReason:st==="Stopped"?stop:"",age:0,booked:r.booked||stage===3});
@@ -115,12 +115,12 @@ function lead(id){
  }:null);
  if(!canEdit)$("drawerForm").querySelectorAll("input,select,textarea").forEach(x=>x.disabled=true);
 }
-function newLead(){
+function newLead(){if(S.role==="channel")return;
  const nextId="DB-"+String(Math.max(...S.records.map(r=>Number(r.id.slice(3))),0)+1).padStart(3,"0");
  openDrawer("New customer",'<p class="hint" style="margin-bottom:16px">Customer reference: '+nextId+'. Use a masked contact reference only.</p><div class="form-grid">'+select("source","Discovery source",["Facebook","TikTok","Direct","Other"],"Direct")+select("channel","Contact channel",["Phone","Social inbox","Walk-in"],"Phone")+select("model","Vehicle of interest",["ERA","Quantum","Other"],"ERA")+select("owner","Assigned to",["",...OWNER],S.role==="sales"?"Sales A":"")+select("need","Customer need",["Consultation","Test ride","Immediate test ride","Purchase"],"Consultation")+field("contact","Masked contact reference","09xx xxx xxx","text",'pattern="09xx xxx [x0-9]{3}" maxlength="12"')+'</div>',"Create customer",f=>{
- const owner=f.get("owner"),need=f.get("need"),stage=need==="Immediate test ride"?4:owner?1:0;
+ const owner=S.role==="sales"?"Sales A":f.get("owner"),need=f.get("need"),stage=need==="Immediate test ride"?4:owner?1:0;
  if(stage===4&&f.get("channel")!=="Walk-in"){toast("Immediate test ride is available for walk-in customers.");return;}
- if(stage===4&&!owner){toast("Assign an owner for a completed test ride.");return;}
+ if(stage===4&&!owner){toast("Assign an owner for a completed test ride.");return;}const ref=f.get("contact");if(!ref.endsWith("xxx")&&S.records.some(r=>r.contact===ref)){toast("Matching contact reference found. Check the existing customer record first.");return;}
  S.records.push({id:nextId,source:f.get("source"),channel:f.get("channel"),model:f.get("model"),stage,status:owner?"Waiting":"Unassigned",owner,next:stage===4?"Follow up after ride":owner?"Contact customer":"Assign salesperson",age:0,contact:f.get("contact"),history:[{at:new Date().toLocaleString(),by:roleName(),note:"Customer recorded"}],booked:false,stopReason:""});closeDrawer();render();toast("Customer "+nextId+" created.");
  });
 }
