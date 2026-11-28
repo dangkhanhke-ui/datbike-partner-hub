@@ -45,3 +45,62 @@
 /* V18: a real dismissible mobile navigation backdrop, not a decorative shadow. */
 .mobile-overlay{display:none}.mobile-overlay[hidden]{display:none!important}
 @media(max-width:620px){.mobile-overlay:not([hidden]){display:block;position:fixed;inset:0;z-index:8;background:rgba(0,0,0,.48);touch-action:none;overscroll-behavior:contain;cursor:pointer}.sidebar.open{height:100dvh;overscroll-behavior:contain}.topbar{height:60px}}
+
+
+/* V19: Dat Bike-inspired visual identity for the existing partner workspace. */
+:root{--orange:#ce4314;--brand-orange:#f36a21;--brand-black:#101010;--ink:#1e1e1e;--line:#e0e1e2;--muted:#626970;background:#f4f5f5}
+body{color:var(--ink)}
+h1{font-weight:760;letter-spacing:-.85px}
+h2{font-weight:720;letter-spacing:-.22px}
+h3{font-weight:680}
+.page-head h1{font-size:29px}
+.metric-value,.tier-big{font-weight:740;letter-spacing:-.85px}
+.panel,.metric{border-radius:8px}
+.panel-head{background:#fff}
+.metric-label svg{color:#6e7072}
+.btn{border-radius:6px}
+.btn.primary{background:var(--orange);border-color:var(--orange)}
+.btn.primary:hover{background:#ad350f;border-color:#ad350f}
+.btn.primary:active{background:#92300e;border-color:#92300e}
+.btn.ghost:hover{background:#fff1e9}
+.sidebar .nav-item.active{box-shadow:inset 3px 0 0 var(--brand-orange);background:#1d1d1d}
+.sidebar .nav-item.active svg{color:var(--brand-orange)}
+.sidebar .dealer-switch{border-left:3px solid var(--brand-orange)}
+.overview-hero{position:relative;display:flex;align-items:center;justify-content:space-between;gap:20px;background:#141414;color:#fff;border:1px solid #262626;border-bottom:4px solid var(--brand-orange);border-radius:8px;padding:23px 25px 22px;margin:0 0 18px;overflow:hidden}
+.overview-identity{min-width:0}
+.overview-kicker{display:block;font-size:11px;font-weight:750;letter-spacing:1.3px;text-transform:uppercase;color:#ff9b60;margin-bottom:8px}
+.overview-hero h1{font-size:clamp(25px,3vw,34px);color:#fff;line-height:1.15;overflow-wrap:anywhere}
+.overview-hero .sub{color:#d2d2d2;margin-top:8px}
+.overview-hero .head-actions{flex-shrink:0}
+.overview-hero .btn.primary{background:var(--brand-orange);color:#17110b;border-color:var(--brand-orange);font-weight:750}
+.overview-hero .btn.primary:hover{background:#ff884b;border-color:#ff884b}
+.sim-bar-space{background:#ededed}
+.sim-bar-space i{background:#343434}
+.sim-bars>div:last-child .sim-bar-space i{background:#e65a20}
+.pipe-bar i,.progress i.on,.chart-track span:not(.loss),.fin-diverge .gain,.fin-budget-track i:not(.over),.reward-track i{background:#e65a20}
+.package{border-top:4px solid #898989;padding-top:16px;display:flex;flex-direction:column}
+.package-tier-0{border-top-color:#898989}
+.package-tier-1{border-top-color:#e65a20}
+.package-tier-2{border-top-color:#181818}
+.package.selected{border-color:#d65a22;border-top-color:#e65a20;box-shadow:0 0 0 1px #d65a22}
+.package h2{font-size:20px;font-weight:760}
+.package>.small:first-child{font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase}
+.package.selected>.small:first-child{color:#b83b12}
+.package ul{flex:1}
+.package>.btn{align-self:flex-start}
+.reward-money{border-top:4px solid #e65a20}
+.reward-amount{color:#1a1a1a}
+.mobile-brand-logo{display:none}
+@media(max-width:620px){
+ .topbar{background:#101010;border-bottom:1px solid #303030;min-height:64px;height:64px;gap:8px;padding:0 12px}
+ .topbar .crumb{gap:9px;min-width:0}
+ .topbar .mobile-nav{flex:0 0 44px;background:var(--brand-orange);border-color:var(--brand-orange);color:#fff}
+ .topbar .mobile-nav svg{color:#fff}
+ .mobile-brand-logo{display:block;width:clamp(74px,27vw,112px);height:auto;object-fit:contain;flex-shrink:1;min-width:0}
+ .top-actions{min-width:0;flex-shrink:0}
+ .top-actions select{color:#fff;background:#242424;color-scheme:dark;border-color:#444;max-width:140px;width:clamp(112px,35vw,140px);height:37px;padding:0 6px;font-size:11px}
+ .page-head h1{font-size:25px}
+ .overview-hero{padding:18px 16px;align-items:flex-start;flex-direction:column;gap:15px}
+ .overview-hero h1{font-size:26px}
+ .overview-hero .head-actions{width:100%}
+}
