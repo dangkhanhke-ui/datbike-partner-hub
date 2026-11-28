@@ -3,9 +3,9 @@ const TIER_NAMES=["Starter","Growth","Strategic Partner"];
 // Illustrative working assumptions; not actual Dat Bike requirements or commercial terms.
 const RULES={growthCapital:350,growthYears:2,strategicCapital:700,strategicYears:5,strategicArea:150};
 const PACKAGES=[
- {name:"Starter",capital:150,stock:3,demo:1,training:"Essential training",marketing:"Basic materials",leads:"Standard access",fixed:20,margin:3,working:90,support:4,reward:1},
- {name:"Growth",capital:350,stock:7,demo:2,training:"Extended training",marketing:"Local campaigns",leads:"Standard access",fixed:36,margin:3,working:210,support:8,reward:2},
- {name:"Strategic Partner",capital:700,stock:12,demo:3,training:"Priority support",marketing:"Enhanced campaigns",leads:"Priority consideration",fixed:65,margin:3,working:420,support:15,reward:3}
+ {name:"Starter",capital:150,stock:3,demo:1,training:"Essential training",marketing:"Basic materials",leads:"Standard access",fixed:20,margin:3,working:106,support:4,reward:1},
+ {name:"Growth",capital:350,stock:7,demo:2,training:"Extended training",marketing:"Local campaigns",leads:"Standard access",fixed:36,margin:3,working:254,support:8,reward:2},
+ {name:"Strategic Partner",capital:700,stock:12,demo:3,training:"Priority support",marketing:"Enhanced campaigns",leads:"Priority consideration",fixed:65,margin:3,working:504,support:15,reward:3}
 ];
 const STAGES=["New lead","Assigned","Contacted","Test ride booked","Test ride completed","Deposit paid","Purchased"];
 const OWNER=["Trần Quốc Bảo","Nguyễn Thùy Dương","Lê Minh Đức"];
@@ -25,7 +25,6 @@ function classify(d){if(d.capital<RULES.growthCapital||d.years<RULES.growthYears
 function needs(r){return ["Overdue","Missed appointment","Unassigned"].includes(effectiveStatus(r))}
 function queue(rs){return currentQueue(rs)}
 function metrics(rs){return {total:rs.length,attention:queue(rs).length,booked:rs.filter(r=>r.stage===3).length,deposit:rs.filter(r=>r.stage===5).length,purchased:rs.filter(r=>r.stage===6).length,open:rs.filter(r=>!["Completed","Stopped"].includes(r.status)).length}}
-function finance(tier,sales){const p=PACKAGES[tier];return {gross:sales*p.margin,profit:sales*p.margin-p.fixed,breakEven:Math.ceil(p.fixed/p.margin),working:p.working,support:p.support,scenarios:[sales,sales*.8,sales*.6,sales*1.2].map(s=>({sales:s,profit:s*p.margin-p.fixed}))}}
 
 
 const HOURS=3600000;
