@@ -30,7 +30,7 @@ function decideTier(){
  const reason=String(f.get("reason")||"").trim(),decision=f.get("decision");if(!reason){toast("Enter a decision reason.");return;}
  if(decision==="Approve"&&!eligible){toast("Requirements not met.");return;}
  S.requestHistory=S.requestHistory||[];S.requestHistory.push({...q,decision,decisionReason:reason,decidedAt:new Date().toISOString(),by:roleName()});
- if(decision==="Approve"){S.currentTier=q.tier;S.review.approved=true;}S.requested=null;closeDrawer();render();toast("Tier decision saved.");
+ if(decision==="Approve"){S.review.rewardTerms={...rewardTerms()};S.currentTier=q.tier;S.review.approved=true;}S.requested=null;closeDrawer();render();toast("Tier decision saved.");
  });
 }
 function reviewHistoryPanel(){
@@ -47,21 +47,6 @@ function reviewOutcome(){
  if(cases.some(c=>res[c.id].finding==="Insufficient evidence")||!m.coverage.d||!m.accuracy.d||m.coverage.n<m.coverage.d||m.accuracy.n<m.accuracy.d)return "Insufficient evidence";
  return "Verified — Meets standard";
 }
-function rewardStatus(){if(!S.review.finalized)return "Pending review";return S.review.outcome==="Verified — Meets standard"?"Eligible":S.review.outcome==="Action required"?"Not eligible this period":"Pending evidence";}
-function finalizeReview(){
- if(S.role!=="channel"||S.review.finalized)return;
- const result=reviewOutcome();
- if(result==="Pending review"){toast("Review all available cases first. No evidence set means no decision.");return;}
- if(activeCases().some(c=>S.review.results[c.id]?.finding==="Dealer issue — correctable"&&S.review.actions?.[c.id]?.status!=="Verified")){toast("Complete the first correction and verify it before closing.");return;}
- S.review.outcome=result;S.review.finalized=true;
- S.review.consecutive=result==="Verified — Meets standard"?Math.min(2,(S.review.priorConsecutive||0)+1):0;
- render();toast("Review finalized: "+result);
-}
-function reviewScenario(){if(S.role!=="channel"||!S.review.finalized)return;
- openDrawer("Open next review period",row("Current period",S.review.period)+row("Next period",nextPeriod(S.review.period))+'<p class="hint">The next period starts without evidence. It cannot qualify for rewards until independent samples are available.</p>',"Open next period",()=>{
- const prev=S.review,archive=[...(prev.archive||[]),{period:prev.period,outcome:prev.outcome,reward:rewardStatus(),consecutive:prev.consecutive,results:prev.results,actions:prev.actions}];
- S.review={period:nextPeriod(prev.period),archive,results:{},actions:{},priorConsecutive:prev.consecutive,consecutive:prev.consecutive,outcome:"Pending review",finalized:false,approved:false};closeDrawer();render();toast("Next period opened.");
- });}
 function nextPeriod(p){const [y,m]=p.split("-").map(Number);return new Date(Date.UTC(y,m,1)).toISOString().slice(0,7);}
 let scoreSource="",scoreModel="",scorePeriod="";
 function scorecardPanel(){
@@ -71,16 +56,6 @@ function scorecardPanel(){
  const timely=follow.filter(c=>c.followup==="On time").length;
  const percent=(n,d)=>d?Math.round(n/d*100)+"% ("+n+"/"+d+")":"Not measurable";
  return '<div style="margin-top:18px">'+panels("Customer-care scorecard · "+esc(S.review.period||periodKey()),'<div class="panel-body"><h3 style="margin-bottom:12px">Independent audit sample · full review scope</h3>'+row("Independent lead coverage",m.coverage.complete?percent(m.coverage.n,m.coverage.d):"Sample pending")+row("Verified record accuracy",percent(m.accuracy.n,m.accuracy.d))+row("Verified timely follow-up",percent(timely,follow.length))+row("Insufficient evidence",m.unknown+" assessed cases")+row("Awaiting assessment",m.unreviewed+" cases")+row("Random / targeted samples",m.random+" / "+m.targeted)+'<hr class="rule"><h3 style="margin-bottom:12px">Recorded customer cohort</h3><div class="filters score-filters"><select id="scorePeriod" aria-label="Customer creation period"><option value="">All creation months</option>'+[...new Set(visibleRecords().map(r=>r.createdAt?.slice(0,7)).filter(Boolean))].sort().map(x=>'<option '+(scorePeriod===x?"selected":"")+'>'+esc(x)+'</option>').join("")+'</select><select id="scoreSource" aria-label="Source"><option value="">All sources</option>'+SOURCES.map(x=>'<option '+(scoreSource===x?"selected":"")+'>'+esc(x)+'</option>').join("")+'</select><select id="scoreModel" aria-label="Vehicle"><option value="">All models</option>'+MODELS.map(x=>'<option '+(scoreModel===x?"selected":"")+'>'+esc(x)+'</option>').join("")+'</select></div>'+row("Recorded customers",rs.length)+row("Booked rides completed · due cohort",percent(rides,ended.length))+row("Open operational exceptions",queue(rs).length)+row("Stopped customers",rs.filter(r=>r.status==="Stopped").length)+[...new Set(rs.filter(r=>r.status==="Stopped").map(r=>r.stopReason||"Unknown"))].map(reason=>row(reason,rs.filter(r=>r.status==="Stopped"&&(r.stopReason||"Unknown")===reason).length+" records")).join("")+'<p class="hint" style="margin-top:12px">Independent source coverage excludes brand-controlled omissions. Targeted findings are not extrapolated to the dealership. No independent walk-in source means coverage is not measurable for that channel. Booked-ride cohort excludes immediate walk-ins and records without an appointment date.</p></div>')+'</div>';
-}
-function reviews(){
- const cases=activeCases(),res=S.review.results||{},actions=S.review.actions||{},cap=classify(S.profile)>=S.currentTier+1,manager=S.role==="channel";
- const canPromote=manager&&S.currentTier<2&&cap&&S.review.finalized&&S.review.outcome==="Verified — Meets standard"&&S.review.consecutive>=2;
- return head(navName("reviews"),dealerName()+" · "+S.review.period+(S.review.practice?" · Practice review":""))+
- '<div class="overview-grid">'+panels("Tier progression",'<div class="panel-body"><div class="tier-big">'+esc(TIER_NAMES[S.currentTier])+'</div>'+row("Next tier",TIER_NAMES[S.currentTier+1]||"Highest tier")+row("Consecutive verified reviews",S.review.consecutive+" of 2")+row("Capability",S.currentTier===2?"Not applicable":cap?"Meets criteria":"Not yet met")+(canPromote?btn("Approve promotion","promote","primary"):"")+'</div>')+panels("Supplementary reward",'<div class="panel-body"><div class="tier-big" style="font-size:22px">'+esc(rewardStatus())+'</div>'+row("Review outcome",S.review.outcome)+row("Base commission","Unchanged")+row("Existing discounts","Unchanged")+'</div>')+'</div>'+
- panels("Evidence review",cases.length?tableHTML(["Case","Sample / direction","Finding",""],cases.map(c=>['<strong>'+esc(c.title)+'</strong><small>'+c.id+'</small>',esc(c.sample)+'<small>'+esc(c.direction)+'</small>',esc(res[c.id]?.finding||"Not reviewed"),btn("Open","audit:"+c.id,"ghost")])):'<div class="empty">No independent evidence set available for this period.</div>')+
- '<div style="margin-top:18px">'+panels("Corrective actions",Object.keys(actions).length?tableHTML(["Case","Assigned to","Deadline","Status",""],Object.entries(actions).map(([id,v])=>[esc(id),esc(v.owner),esc(fmtDate(v.deadline)),status(v.status),btn("Open","correction:"+id,"ghost")])):'<div class="empty">No corrective actions assigned.</div>')+'</div>'+
- '<div style="margin-top:18px">'+reviewHistoryPanel()+'</div>'+scorecardPanel()+
- (manager?'<div class="head-actions" style="margin-top:18px">'+(!S.review.finalized?btn("Finalize review","finalize","primary"):btn("Open next review period","reviewScenario","primary"))+tierRequestControl()+'</div>':"");
 }
 function auditCase(id){
  const c=activeCases().find(x=>x.id===id);if(!c)return;
@@ -96,7 +71,7 @@ function auditCase(id){
  const finding=f.get("finding"),note=String(f.get("reviewNote")||"").trim();if(!note){toast("Enter evidence note.");return;}if(finding!==expected){toast("Finding is not supported by the supplied source. Recheck the evidence.");return;}
  S.review.results[id]={finding,note,at:new Date().toISOString(),by:roleName()};
  if(["Dealer issue — correctable","Dealer issue — repeated / expired","Brand-side issue"].includes(finding)&&!S.review.actions[id]){
- S.review.actions[id]={owner:finding==="Brand-side issue"?"Dat Bike channel team":S.records.find(r=>r.id===c.record)?.owner||"Dealer manager",deadline:offset(48),requirement:c.action,status:"Assigned",submission:null,lateRepeat:finding==="Dealer issue — repeated / expired"};
+ S.review.actions[id]={owner:finding==="Brand-side issue"?"Dat Bike channel team":S.records.find(r=>r.id===c.record)?.owner||"Dealer manager",deadline:new Date(Date.now()+48*3600000).toISOString(),requirement:c.action,status:"Assigned",submission:null,lateRepeat:finding==="Dealer issue — repeated / expired"};
  }
  S.review.outcome=reviewOutcome();closeDrawer();render();toast("Finding recorded.");
  }:null);
@@ -120,7 +95,7 @@ function correction(id){
 function verifyCorrection(){correction("QA-102");}
 function handleExtendedAction(a){
  if(a.startsWith("dealer:")){if(S.role==="channel")switchDealer(a.slice(7));return true;}
- if(a==="decideTier"){decideTier();return true;}
+ if(a.startsWith("rewardTab:")){rewardTab=a.slice(10);render();return true;}if(a==="approveReward"){approveReward();return true;}if(a==="decideTier"){decideTier();return true;}
  if(a.startsWith("correction:")){correction(a.slice(11));return true;}
  if(a.startsWith("scenario:")){scenarioEdit(Number(a.slice(9)));return true;}
  if(a.startsWith("research:")){researchTask(a.slice(9));return true;}
