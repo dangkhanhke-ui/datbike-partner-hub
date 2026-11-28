@@ -103,8 +103,8 @@ function auditCase(id){
 function correction(id){
  const a=S.review.actions?.[id],c=activeCases().find(x=>x.id===id);if(!a||!c)return;
  const channel=S.role==="channel",brand=a.owner==="Dat Bike channel team",record=S.records.find(r=>r.id===c.record);
- const canSubmit=!S.review.finalized&&a.status!=="Verified"&&(brand?channel:!channel);
- const canVerify=channel&&a.status==="Submitted"&&!S.review.finalized;
+ const canSubmit=a.status!=="Verified"&&(brand?channel:!channel);
+ const canVerify=channel&&a.status==="Submitted";
  const info=row("Assigned to",a.owner)+row("Deadline",fmtDate(a.deadline))+row("Status",a.status)+'<div class="audit-evidence"><p>'+esc(a.requirement)+'</p></div>'+
  (a.submission?row("Evidence reference",a.submission.ref)+row("Correction outcome",a.submission.outcome)+row("Submission note",a.submission.note)+row("Submitted",fmtDate(a.submission.at)):"")+
  (record?row("Current record",record.name+" · "+STAGES[record.stage])+row("Current contact outcome",record.contactOutcome||"Not recorded")+row("Next deadline",fmtDate(record.due)):"");
@@ -113,7 +113,7 @@ function correction(id){
  const note=String(f.get("note")||"").trim();if(!note){toast("Add a note.");return;}
  if(canVerify){if(f.get("decision")==="Verify correction"){if(id==="QA-102"&&(!record||record.contactOutcome!=="Attempted — no answer"||record.evidenceRef!=="CALL-1127-04"||!record.due||Date.parse(record.due)<=Date.now()||a.submission.ref!=="CALL-1127-04")){toast("Match the verified call attempt, original call reference and future follow-up deadline.");return;}if(id==="QA-102"&&Date.parse(a.submission.at)>Date.parse(a.deadline)){toast("Submission was late. Return for review; do not mark as corrected in time.");return;}a.status="Verified";a.verifiedAt=new Date().toISOString();a.verifiedBy=roleName();a.verificationNote=note;}else {a.status="Returned";a.verificationNote=note;}}
  else{const ref=String(f.get("reference")||"").trim();if(!ref){toast("Enter an evidence reference.");return;}a.submission={ref,note,outcome:f.get("outcome"),at:new Date().toISOString(),by:roleName()};a.status="Submitted";}
- S.review.outcome=reviewOutcome();closeDrawer();render();toast("Corrective action updated.");
+ if(!S.review.finalized)S.review.outcome=reviewOutcome();closeDrawer();render();toast("Corrective action updated.");
  }:null);
 }
 function verifyCorrection(){correction("QA-102");}
