@@ -68,7 +68,7 @@ function enrichRecord(r,i){
  else if(r.id==="DB-002")history.push({at:iso(updated),by:r.owner,note:"Customer did not attend booked test ride"});
  else if(r.id==="DB-013")history.push({at:iso(updated),by:r.owner,note:"Second follow-up commitment missed; earlier reminder unresolved"});
  else if(r.status==="Stopped")history.push({at:iso(updated),by:r.owner,note:r.stopReason});
- return {...r,createdAt:iso(created),updatedAt:iso(updated),due,appointment,payment:PAYMENTS[i%3],timeframe:TIMEFRAMES[i%4],preferred:r.channel==="Walk-in"?"Phone":r.channel,notes:NOTES[i],history:history.reverse()};
+ return {...r,createdAt:iso(created),updatedAt:iso(updated),due,appointment,payment:i===0?"Installments":PAYMENTS[i%3],timeframe:i===0?"Within 2 weeks":TIMEFRAMES[i%4],preferred:r.channel==="Walk-in"?"Phone":r.channel,notes:NOTES[i],history:history.reverse()};
 }
 const AUDIT_CASES=[
  {id:"QA-101",direction:"Source → record",sample:"Random source sample",title:"Unmatched website enquiry",source:"Website enquiry WEB-1126-08 · 26 Nov. Customer consent and request for ERA E2 consultation recorded. Brand inbox shows no onward assignment.",system:"No matching dealer record. No evidence that the enquiry reached Tan Phu EV Store.",expected:"Brand-side issue",action:"Route the enquiry to the dealer; do not attribute the omission to the dealer."},
