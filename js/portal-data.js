@@ -113,7 +113,7 @@ function dealerSeed(id){
  return {profile:{region:d.region,capital:d.capital,area:d.area,years:d.years,ev:d.ev,market:d.market,sales:d.sales},currentTier:d.tier,requested:null,records,review:{consecutive:prior,priorConsecutive:prior,outcome:"Pending review",results:{},finalized:false,approved:false,period:periodKey(),archive:[{period:periodKey(-1),outcome:prev,reward:prev==="Verified — Meets standard"?"Eligible":prev==="Action required"?"Not eligible":"Pending",consecutive:prior}],actions:{}},sales:d.sales,financeTier:d.tier,costs:{},scenarios:{}};
 }
 const T1_PROFILES=[DEALERS[1],DEALERS[3],DEALERS[2]];
-const OUTCOMES=["Not attempted","Attempted — no answer","Connected — consultation","Test ride confirmed","Customer declined"];
+const OUTCOMES=["Not attempted","Attempted — outcome unknown","Attempted — no answer","Connected — consultation","Test ride confirmed","Customer declined"];
 function evidenceMetrics(cases,results){
  const random=cases.filter(c=>c.sample==="Random source sample"||c.sample==="Random record sample");
  const src=random.filter(c=>c.direction==="Source → record"),rec=random.filter(c=>c.direction==="Record → source");
