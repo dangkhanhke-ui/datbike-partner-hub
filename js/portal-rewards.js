@@ -88,7 +88,7 @@ function rewardEligibility(f){
 function rewardProgression(){
  const r=S.review,i=S.currentTier,next=i+1,highest=i===2,cap=!highest&&classify(S.profile)>=next,streak=r.consecutive||0;
  const can=S.role==="channel"&&!highest&&cap&&r.finalized&&r.outcome==="Verified — Meets standard"&&streak>=2&&!r.approved;
- return panels("Partnership growth",'<div class="panel-body"><div class="reward-tier-path"><div><small>Current tier</small><strong>'+esc(TIER_NAMES[i])+'</strong></div><span>'+icon("arrow")+'</span><div><small>Next tier</small><strong>'+esc(highest?"Highest tier reached":TIER_NAMES[next])+'</strong></div></div>'+
+ return panels("Tier Progression",'<div class="panel-body"><div class="reward-tier-path"><div><small>Current tier</small><strong>'+esc(TIER_NAMES[i])+'</strong></div><span>'+icon("arrow")+'</span><div><small>Next tier</small><strong>'+esc(highest?"Highest tier reached":TIER_NAMES[next])+'</strong></div></div>'+
  (highest?'<p class="hint">Maintain verified customer care to remain eligible for quality incentives.</p>':rewardRequirement("Two consecutive verified periods",streak>=2?"Met":"Pending",streak+" of 2 verified")+rewardRequirement("Next-tier business capability",cap?"Met":"Pending",cap?"Capability criteria met":"Review capital, market and retail capability")+rewardRequirement("Dat Bike approval",r.approved?"Met":"Pending","Promotion is not automatic.")+
  '<div class="reward-benefits"><h3>Next-tier package benefits</h3><p>'+esc(PACKAGES[next].training+" · "+PACKAGES[next].marketing+" · "+PACKAGES[next].leads)+'</p><p class="hint">Subject to agreed investment and package conditions.</p></div>')+
  '<div class="head-actions" style="margin-top:14px">'+go("Compare packages","partnership")+go("View financial plan","finance")+(can?btn("Approve promotion","promote","primary"):"")+(S.role==="channel"?tierRequestControl():"")+'</div></div>');
@@ -98,7 +98,7 @@ function rewardActions(f,all=false){
  return panels(all?"Corrective action queue":"Your corrective actions",entries.length?tableHTML(["Issue","Assigned to","Deadline","Status",""],entries.map(([id,v])=>['<strong>'+esc(f.cases.find(c=>c.id===id)?.title||id)+'</strong><small>'+esc(id)+'</small>',esc(v.owner),esc(fmtDate(v.deadline)),status(v.status==="Verified"?"Verified":Date.parse(v.deadline)<Date.now()&&v.status!=="Submitted"?"Overdue":v.status),btn("Open","correction:"+id,"ghost")])):'<div class="empty">'+(all?"No corrective actions assigned.":"No action assigned to your dealership yet.")+'</div>');
 }
 function rewardEvidence(f){
- const body=f.cases.length?tableHTML(["Evidence case","Selection / direction","Finding",""],f.cases.map(c=>['<strong>'+esc(c.title)+'</strong><small>'+esc(c.id)+'</small>',esc(c.sample)+'<small>'+esc(c.direction)+'</small>',esc(f.res[c.id]?.finding||"Not reviewed"),btn("Open","audit:"+c.id,"ghost")])):'<div class="empty">No independent evidence available for this review period.</div>';
+ const body=f.cases.length?tableHTML(["Evidence case","Selection / direction","Finding",""],f.cases.map(c=>['<strong>'+esc(c.title)+'</strong><small>'+esc(c.id)+'</small>',esc(c.sample)+'<small>'+esc(auditDirectionLabel(c.direction))+'</small>',esc(f.res[c.id]?.finding||"Not reviewed"),btn("Open","audit:"+c.id,"ghost")])):'<div class="empty">No independent evidence available for this review period.</div>';
  return panels("Evidence review queue",body,'<span class="small muted">'+f.checked+" / "+f.cases.length+" assessed</span>");
 }
 function rewardHistoryPanel(){
@@ -114,7 +114,7 @@ function rewardDecision(f){
 }
 function reviews(){
  const context=S.role+":"+S.activeDealer;if(rewardContext!==context){rewardTab="summary";rewardContext=context;}
- const f=rewardFacts(),channel=S.role==="channel",tabs=channel?[["summary","Review overview"],["evidence","Evidence queue"],["actions","Corrective actions"],["score","Quality scorecard"],["history","History"]]:[["summary","Incentive overview"],["actions","Your actions"],["growth","Partnership growth"],["history","Incentive statements"],["score","Quality scorecard"]];
+ const f=rewardFacts(),channel=S.role==="channel",tabs=channel?[["summary","Review overview"],["evidence","Audit evidence"],["actions","Corrective actions"],["score","Quality scorecard"],["history","History"]]:[["summary","Rewards overview"],["actions","Your actions"],["growth","Tier Progression"],["history","Incentive statements"],["score","Quality scorecard"]];
  if(!tabs.some(x=>x[0]===rewardTab))rewardTab="summary";
  let body="";
  if(rewardTab==="summary")body=rewardHero(f)+'<div class="reward-grid">'+rewardEligibility(f)+(channel?rewardDecision(f):rewardProgression())+'</div><div class="reward-section">'+(channel?rewardEvidence(f):rewardActions(f))+'</div>';
@@ -124,7 +124,7 @@ function reviews(){
  else if(rewardTab==="history")body=rewardHistoryPanel();
  else if(rewardTab==="score")body=incentivePolicyPanel(f)+scorecardPanel();
  if(rewardTab==="summary")body+='<div class="reward-section">'+incentivePolicyPanel(f)+'</div>';if(channel&&rewardTab==="summary")body+='<div class="reward-section">'+rewardProgression()+'</div>';
- return head(channel?"Quality & incentives":"Partner incentives",dealerName()+" · "+rewardPeriodLabel(f.r.period)+(f.r.practice?" · Practice review":""),channel?go("Dealer network","network"):go("Financial planning","finance"))+
+ return head(channel?"Quality & Incentives":"Rewards & Incentives",dealerName()+" · "+rewardPeriodLabel(f.r.period)+(f.r.practice?" · Practice review":""),channel?go("Dealers","network"):go("Financial Planning","finance"))+
  '<div class="tabs reward-tabs">'+tabs.map(([k,l])=>'<button class="tab '+(rewardTab===k?"active":"")+'" data-action="rewardTab:'+k+'" '+(rewardTab===k?'aria-current="page"':"")+'>'+esc(l)+'</button>').join("")+'</div>'+body;
 }
 function finalizeReview(){

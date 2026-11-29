@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta name="build" content="20261129-21"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Overview | Dat Bike Partner Hub</title><style>
+
+:root{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:#202428;background:#f5f6f7;font-size:14px;--ink:#202428;--muted:#667078;--line:#e3e6e8;--orange:#d94817;--side:#000;--green:#23744f}
+*{box-sizing:border-box}body{margin:0;min-width:320px}button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.45}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid #f48b56;outline-offset:3px}button{color:inherit}a{color:inherit}svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;fill:none;flex-shrink:0}h1,h2,h3,p{margin:0}h1{font-size:26px;letter-spacing:-.65px;line-height:1.25;font-weight:680}h2{font-size:15px;font-weight:680;letter-spacing:-.14px}h3{font-size:13px;font-weight:650}.muted{color:var(--muted)}.small{font-size:12px}.sub{font-size:13px;color:var(--muted);margin-top:5px;line-height:1.5}.shell{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}.sidebar{background:var(--side);color:#b8bdc2;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:24px 13px 13px;overflow:auto}.brand{display:flex;align-items:center;min-height:78px;background:#fff;margin:-24px -13px 18px;padding:16px 24px;flex-shrink:0}.brand-logo{display:block;width:140px;max-width:100%;height:auto;object-fit:contain;flex-shrink:0}.dealer-switch{display:flex;gap:10px;align-items:center;margin:0 4px 26px;padding:11px 10px;background:#25282b;border:1px solid #3c3f42;border-radius:6px;color:#f2f2f2;min-width:0}.dealer-switch>div:nth-child(2){min-width:0;flex:1}.dealer-switch strong{display:block;font-size:12px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dealer-switch small{display:block;color:#aeb3b7;font-size:11px;margin-top:4px}.avatar{width:34px;height:34px;border-radius:5px;background:#363a3e;color:#f3f3f3;display:grid;place-items:center;font-size:11px;font-weight:700;flex-shrink:0}.nav-label{font-size:10px;letter-spacing:.7px;text-transform:uppercase;font-weight:650;color:#92999f;padding:0 11px;margin:0 0 8px}.nav-group{display:grid;gap:3px;margin-bottom:24px}.nav-item{border:0;background:none;color:#bfc4c8;display:flex;align-items:center;gap:10px;text-align:left;padding:9px 11px;min-height:38px;border-radius:5px;width:100%;font-size:13px;font-weight:500}.nav-item:hover{background:#292c2f;color:white}.nav-item.active{background:#36383b;color:white;font-weight:650}.nav-item.active svg{color:#ff885a}.nav-item svg{width:18px;height:18px}.nav-count{margin-left:auto;font-size:11px;background:#45403e;color:#ffc4a8;padding:2px 6px;border-radius:4px}.side-bottom{margin-top:auto;padding-top:10px}.side-bottom .nav-group{margin-bottom:11px}.account{border-top:1px solid #383b3e;display:flex;align-items:center;gap:10px;padding:14px 9px 3px}.account strong{display:block;font-size:12px;color:#eee;font-weight:600}.account small{display:block;font-size:11px;color:#999fa5;margin-top:4px}.main{min-width:0}.topbar{height:58px;border-bottom:1px solid var(--line);background:white;display:flex;align-items:center;justify-content:space-between;padding:0 28px;gap:12px;position:sticky;top:0;z-index:3}.crumb{font-size:13px;font-weight:600;display:flex;align-items:center;gap:8px}.crumb svg{width:16px;height:16px;color:#7b858d}.top-actions{display:flex;align-items:center;gap:12px}.top-actions select{font-size:12px;max-width:180px;height:32px;border:1px solid var(--line);background:#fff;border-radius:5px;padding:0 24px 0 9px;color:#444b51}.lang{background:white;border:1px solid var(--line);border-radius:5px;padding:6px 9px;font-size:12px}.top-avatar{border-radius:50%;width:31px;height:31px;background:#f0f1f2;color:#505a61;display:grid;place-items:center;font-size:11px;font-weight:700}.workspace{max-width:1530px;padding:27px 30px 44px;margin:0 auto}.page-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 23px}.head-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid #d9dde0;background:#fff;border-radius:5px;padding:8px 13px;min-height:35px;font-size:12px;font-weight:600;white-space:nowrap;text-decoration:none}.btn svg{width:16px;height:16px}.btn:hover{background:#f1f2f3}.btn.primary{background:var(--orange);border-color:var(--orange);color:white}.btn.primary:hover{background:#bc3c12}.btn.ghost{background:none;border:0;padding:5px;color:var(--orange);min-height:30px}.btn.ghost:hover{background:#fff0e9}.panel{background:#fff;border:1px solid var(--line);border-radius:6px;min-width:0;overflow:hidden}.panel-head{padding:15px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line)}.panel-body{padding:18px}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:18px}.metric{padding:17px 18px;background:white;border:1px solid var(--line);border-radius:6px;min-width:0}.metric-label{font-size:12px;color:#616b73;display:flex;justify-content:space-between;align-items:center;gap:6px}.metric-label svg{width:17px;height:17px;color:#89939a}.metric-value{font-size:29px;font-weight:670;letter-spacing:-.7px;line-height:1.2;margin-top:12px;font-variant-numeric:tabular-nums}.metric small{font-size:11px;display:block;color:#788188;margin-top:7px}.metric.accent .metric-value{color:var(--orange)}.overview-grid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(280px,1fr);gap:18px;margin-bottom:18px;align-items:stretch}.stack{display:grid;gap:18px}.wide{grid-column:1/-1}.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:12px;text-align:left;white-space:nowrap}th{background:#f8f9fa;color:#69737b;font-size:11px;font-weight:600;text-align:left;padding:11px 15px;border-bottom:1px solid var(--line)}td{padding:13px 15px;border-bottom:1px solid #eef0f1;color:#3d454b;vertical-align:middle}tr:last-child td{border-bottom:0}tbody tr:hover{background:#fafbfc}td strong{font-size:12px;font-weight:650;color:#202428}td small{display:block;color:#79838a;font-size:11px;margin-top:4px}.status{display:inline-flex;gap:6px;align-items:center;font-size:11px;font-weight:550;color:#5b6670;white-space:nowrap}.status:before{content:"";width:6px;height:6px;background:#939ea7;border-radius:50%;flex-shrink:0}.status.red{color:#b43e28}.status.red:before{background:#d75d45}.status.amber{color:#8f611c}.status.amber:before{background:#c89543}.status.green{color:#26724f}.status.green:before{background:#3b9a6b}.table-link{border:0;background:none;color:var(--orange);font-size:12px;font-weight:600;padding:4px;white-space:nowrap}.table-link:hover{text-decoration:underline}.tier-big{font-size:27px;font-weight:670;letter-spacing:-.5px;margin:7px 0 8px}.rule{border:0;border-top:1px solid var(--line);margin:17px 0}.data-row{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:12px;padding:10px 0;border-bottom:1px solid #edf0f1}.data-row:last-child{border:0}.data-row>span:first-child{color:var(--muted)}.data-row strong{font-weight:600;text-align:right}.progress{display:flex;gap:5px;margin:10px 0 14px}.progress i{height:5px;flex:1;background:#e7e9eb;border-radius:2px}.progress i.on{background:#e05b2a}.pipeline{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;padding:20px 18px}.pipe-label{font-size:11px;color:#68747c;min-height:28px;line-height:1.4}.pipe-value{font-size:22px;font-weight:650;margin:5px 0 10px}.pipe-bar{height:5px;border-radius:3px;background:#edf0f2;overflow:hidden}.pipe-bar i{display:block;height:100%;background:#e16a40;border-radius:3px}.pipeline-note{padding:0 18px 16px;color:#79838a;font-size:11px;line-height:1.4}.profile-head{display:flex;align-items:center;gap:13px}.profile-icon{width:49px;height:49px;background:#fff;border:1px solid var(--line);border-radius:6px;display:grid;place-items:center;color:#d95123}.profile-icon svg{width:25px;height:25px}.tabs{display:flex;gap:22px;border-bottom:1px solid #d9dde0;margin:0 0 18px}.tab{border:0;border-bottom:2px solid transparent;background:none;color:#69737b;font-size:13px;padding:0 0 12px;font-weight:550}.tab.active{color:var(--orange);border-bottom-color:var(--orange);font-weight:650}.profile-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr);gap:18px;align-items:start}.record-row{display:grid;grid-template-columns:1fr 1.2fr;gap:14px;padding:12px 0;border-bottom:1px solid #edf0f1;font-size:13px;align-items:center}.record-row:last-child{border:0}.record-row span{color:#69737b}.record-row strong{font-weight:550}.record-list{padding:3px 18px}.assessment-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.assessment-item{font-size:13px;line-height:1.45}.assessment-item strong{display:block;margin:8px 0 5px;font-weight:650}.assessment-item p{color:var(--muted);font-size:12px;line-height:1.5}.tag{font-size:11px;border:1px solid #ead6c9;background:#fff5ee;color:#9b4924;padding:3px 7px;border-radius:4px;font-weight:600}.filters{display:flex;gap:9px;align-items:center;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line)}.filters input{max-width:250px}.filters input,.filters select{height:35px;width:auto;max-width:100%;font-size:12px}.field{display:grid;gap:7px;min-width:0}.field label{font-size:12px;font-weight:600;color:#444c53}.field input,.field select,.field textarea,.filters input,.filters select{border:1px solid #d9dde0;border-radius:5px;background:#fff;padding:9px 10px;width:100%;color:var(--ink);min-width:0}.field textarea{resize:vertical;min-height:80px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px 14px}.full{grid-column:1/-1}.hint{font-size:12px;color:var(--muted);line-height:1.5}.drawer-back{position:fixed;inset:0;background:#0005;z-index:10;display:flex;justify-content:flex-end}.drawer{width:min(100%,500px);background:white;height:100%;display:flex;flex-direction:column;box-shadow:-12px 0 40px #0002}.drawer-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:20px 23px;border-bottom:1px solid var(--line)}.drawer-head h2{font-size:18px}.drawer-body{padding:23px;overflow:auto;flex:1}.drawer-foot{padding:15px 23px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:8px}.close{border:0;background:none;color:#626b73;padding:5px;display:grid;place-items:center}.callout{border:1px solid #ead7c6;background:#fff7ed;color:#82551d;border-radius:5px;padding:12px;font-size:12px;line-height:1.5;margin:13px 0}.empty{padding:32px;text-align:center;color:#717b82;font-size:13px}.toast{position:fixed;right:20px;bottom:20px;background:#202428;color:white;padding:13px 17px;border-radius:6px;z-index:20;font-size:13px;box-shadow:0 4px 16px #0002;max-width:calc(100% - 40px)}.package-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-bottom:18px}.package{padding:18px}.package.selected{border-color:#dc653e}.package h2{font-size:18px;margin:9px 0}.package ul{padding-left:17px;color:#505a61;font-size:13px;line-height:1.7;margin:16px 0}.chart-row{display:grid;grid-template-columns:110px 1fr 90px;gap:12px;align-items:center;font-size:12px;margin:15px 0}.chart-track{background:#f0f1f2;height:18px;border-radius:3px;overflow:hidden}.chart-track span{display:block;height:100%;background:#d95b2e}.chart-track span.loss{background:#bd594c}.range{width:100%;accent-color:var(--orange);margin:16px 0}.mobile-nav{display:none}[hidden]{display:none!important}details summary{cursor:pointer;font-weight:600;font-size:13px}details p,details ul{font-size:12px;line-height:1.6;color:var(--muted);margin:12px 0 0}details ul{padding-left:17px}
+@media(min-width:1450px){.workspace{padding:34px 38px}.topbar{padding:0 38px}}
+@media(max-width:1100px){.shell{grid-template-columns:208px minmax(0,1fr)}.workspace{padding:22px}.topbar{padding:0 22px}.metrics{gap:10px}.metric{padding:14px 12px}.overview-grid{grid-template-columns:minmax(0,1.4fr) minmax(240px,1fr);gap:12px}.pipeline{gap:10px}.profile-grid{grid-template-columns:minmax(0,1.25fr) minmax(240px,1fr)}}
+@media(max-width:850px){.shell{grid-template-columns:185px minmax(0,1fr)}.sidebar{padding:20px 9px 10px}.nav-item{font-size:12px;padding:8px}.overview-grid,.profile-grid{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.package-grid{grid-template-columns:1fr}.assessment-grid{grid-template-columns:1fr}.pipeline{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:20px}.top-avatar{display:none}}
+@media(max-width:620px){.shell{display:block}.sidebar{display:none;position:fixed;inset:0 auto 0 0;width:232px;z-index:9;box-shadow:8px 0 24px #0003}.sidebar.open{display:flex}.mobile-nav{display:grid;place-items:center;width:44px;height:44px;flex-shrink:0;background:#f36a21;color:#fff;border:1px solid #e65c16;border-radius:9px;padding:0;cursor:pointer;box-shadow:0 1px 3px #0002;touch-action:manipulation}.mobile-nav svg{width:23px;height:23px;color:#fff;stroke-width:2}.mobile-nav:active{background:#d94a13}.mobile-nav:focus-visible{outline:2px solid #b9410e;outline-offset:3px}.topbar{height:54px;padding:0 12px}.crumb{font-size:12px;gap:4px}.top-actions{gap:6px}.top-actions select{max-width:125px;font-size:11px}.workspace{padding:20px 13px 35px}.page-head{align-items:flex-start;flex-wrap:wrap;margin-bottom:18px}h1{font-size:23px}.metrics{gap:9px}.metric-value{font-size:25px}.metric-label{font-size:11px}.metric-label svg{display:none}.panel-head{padding:13px 14px}.panel-body{padding:14px}.record-list{padding:3px 14px}.record-row{font-size:12px}.form-grid{grid-template-columns:1fr}.pipeline{padding:15px 14px}.btn{font-size:12px}.profile-icon{width:40px;height:40px}.profile-head{gap:8px}}
+
+.timeline-item{border-left:2px solid #e2e5e7;padding:8px 0 13px 13px;margin-left:4px;position:relative}.timeline-item:before{content:"";position:absolute;left:-5px;top:12px;width:8px;height:8px;border-radius:50%;background:#d65a2d}.timeline-item p{margin-top:5px;line-height:1.5;font-size:13px}.audit-evidence{margin:15px 0;padding:14px;border:1px solid #e3e6e8;border-radius:5px;background:#f8f9fa}.audit-evidence h3{margin-bottom:8px}.audit-evidence p{font-size:13px;line-height:1.6;margin:6px 0}.drawer .data-row strong{max-width:66%;overflow-wrap:anywhere}
+
+.network-tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0 0 18px}.research-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.research-grid .btn{margin:4px 6px 0 0}.score-filters{padding:0 0 12px;border:0;display:flex;flex-wrap:wrap;gap:8px}.score-filters select{min-width:130px;max-width:100%}.panel .table-wrap{overflow-x:auto}.drawer .audit-evidence .data-row{align-items:flex-start}.drawer .audit-evidence .data-row strong{overflow-wrap:anywhere}.network-tiers .tier-big{margin-top:8px}.table-wrap td .btn{white-space:nowrap}@media(max-width:720px){.network-tiers{grid-template-columns:1fr 1fr 1fr;gap:8px}.network-tiers .panel-body{padding:12px}.research-grid{grid-template-columns:1fr}.score-filters select{flex:1 1 130px}.network-tiers .small{font-size:10px}}
+/* Financial planning */
+.finance-note{display:flex;gap:10px;align-items:flex-start;margin:-6px 0 16px;padding:12px 14px;border:1px solid #e0e4e7;border-radius:6px;background:#fff;color:#59636d;font-size:12px;line-height:1.5}.finance-note svg{color:#65727c}.finance-note strong{color:#333d44}
+.fin-controls{margin-bottom:18px}.fin-controls-grid{display:grid;grid-template-columns:minmax(155px,1fr) minmax(130px,.8fr) minmax(240px,1.5fr);gap:20px;align-items:end}.fin-volume{display:flex;align-items:center;gap:10px}.fin-volume input[type=number]{width:74px;min-width:64px}.fin-volume input[type=range]{flex:1;min-width:80px}.fin-controls-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px}.fin-metrics .metric-value{font-size:clamp(19px,2vw,26px);line-height:1.2;overflow-wrap:anywhere}.fin-metrics .metric-label{font-size:12px}.fin-metrics .metric small{line-height:1.35}
+.fin-section{margin-top:18px}.fin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.fin-grid-inner{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.fin-grid-inner>.panel-body+ .panel-body{border-left:1px solid var(--line)}
+.fin-checks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.fin-checks>div{display:flex;flex-direction:column;gap:6px;min-width:0}.fin-checks>div+div{border-left:1px solid var(--line);padding-left:16px}.fin-checks small{font-size:11px;color:var(--muted);line-height:1.4}.fin-pill{display:inline-flex;align-items:center;border-radius:4px;font-size:11px;font-weight:650;padding:4px 7px;white-space:normal}.fin-pill.good{background:#eaf4ee;color:#23744f}.fin-pill.bad{background:#fff1e8;color:#a84916}
+.fin-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #eff1f2;font-size:12px;line-height:1.45}.fin-row>span{color:#59636c;min-width:0}.fin-row>strong{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;font-weight:600}.fin-row:last-child{border-bottom:0}.fin-row.subtotal{border-top:1px solid #e2e5e7;background:#fafbfc;padding:10px 7px;font-weight:650}.fin-row.subtotal>span,.fin-row.fin-total>span{color:var(--ink)}.fin-row.fin-total{background:#f5f6f7;padding:12px 7px;font-weight:700;border-top:1px solid #d3d9dd;font-size:13px}.fin-row.fin-total strong{font-size:14px}.fin-positive,.fin-positive strong{color:#23744f}.fin-negative,.fin-negative strong{color:#b43b36}
+.fin-details{padding:10px 0;color:#52606a;font-size:12px}.fin-details summary{cursor:pointer;font-weight:600}.fin-details .fin-row{margin-left:12px}.fin-capital-bar{height:12px;display:flex;overflow:hidden;background:#edf0f2;border-radius:4px;margin-bottom:10px}.fin-capital-bar>span{height:100%;display:block}.fin-capital-legend{display:flex;flex-wrap:wrap;gap:5px 10px;color:#667078;font-size:10px;margin-bottom:10px}.fin-capital-legend span{display:flex;gap:5px;align-items:center}.fin-capital-legend i{display:inline-block;width:8px;height:8px;border-radius:2px}
+.fin-stress-head,.fin-stress-row{display:grid;grid-template-columns:66px minmax(80px,1fr) minmax(88px,auto);gap:9px;align-items:center}.fin-stress-head{font-size:10px;color:#77828a;padding-bottom:6px}.fin-stress-head>span:last-child,.fin-stress-row>strong{text-align:right}.fin-stress-row{padding:10px 0;border-bottom:1px solid #eff1f2;font-size:11px}.fin-stress-row small{display:block;color:#79838b;margin-top:3px}.fin-diverge{height:16px;background:#f1f3f4;position:relative;border-radius:3px}.fin-zero{position:absolute;left:50%;height:100%;border-left:1px solid #9ca3a9;z-index:1}.fin-diverge>span{position:absolute;top:3px;height:10px;border-radius:2px}.fin-diverge .gain{background:#d94817}.fin-diverge .loss{background:#b43b36}.fin-cash-chart{width:100%;height:auto;min-height:110px;stroke-width:1;overflow:visible;display:block}.fin-cash-chart text{fill:#667078;stroke:none;font-size:9px;font-family:inherit}.fin-budget-track{height:8px;background:#edf0f2;border-radius:3px;margin:12px 0;overflow:hidden}.fin-budget-track i{display:block;height:100%;background:#d94817}.fin-budget-track i.over{background:#b43b36}.fin-method{margin-top:18px}.fin-method summary{padding:16px 18px;cursor:pointer;font-weight:600;font-size:13px}.fin-method p{font-size:12px;line-height:1.6;color:var(--muted);margin-bottom:10px}.fin-method p:last-child{margin:0}
+@media(max-width:1050px){.fin-controls-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.fin-controls-grid>.field:last-child{grid-column:1/-1}.fin-grid{grid-template-columns:1fr}.fin-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.fin-controls-grid{grid-template-columns:1fr;gap:12px}.fin-controls-grid>.field:last-child{grid-column:auto}.fin-grid-inner,.fin-checks{grid-template-columns:1fr;gap:10px}.fin-checks>div+div{border-left:0;border-top:1px solid var(--line);padding:10px 0 0}.fin-grid-inner>.panel-body+.panel-body{border-left:0;border-top:1px solid var(--line)}.fin-row{font-size:11px}.fin-row.fin-total strong{font-size:12px}.fin-controls-foot{flex-wrap:wrap}.fin-metrics .metric-value{font-size:18px}.fin-metrics .metric-label{font-size:11px}.fin-stress-head,.fin-stress-row{grid-template-columns:58px minmax(65px,1fr) minmax(75px,auto)}}
+
+/* Rewards & Reviews V10 */
+.reward-tabs{overflow-x:auto;white-space:nowrap;margin-bottom:18px}.reward-tabs .tab{flex-shrink:0}.reward-hero{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;margin-bottom:18px}.reward-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.reward-amount{font-size:clamp(28px,3.6vw,42px);font-weight:750;letter-spacing:-1.5px;margin:12px 0 4px;color:#202428;font-variant-numeric:tabular-nums}.reward-message{display:flex;align-items:flex-start;gap:9px;background:#f5f6f7;border:1px solid #e5e8ea;border-radius:6px;padding:12px;margin:17px 0 8px;font-size:13px;line-height:1.5;color:#4e5961}.reward-message svg{color:#d94817;width:18px;height:18px;margin-top:1px}.reward-bottom .data-row:last-child{border-bottom:0}.reward-period h2{margin-bottom:12px}.reward-period-name{font-size:23px;font-weight:650;letter-spacing:-.5px;margin-bottom:10px}.reward-track{height:7px;background:#edf0f2;border-radius:4px;overflow:hidden;margin:7px 0 10px}.reward-track i{display:block;height:100%;background:#d94817}.reward-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.reward-section{margin-top:18px}.reward-requirement{display:flex;align-items:flex-start;gap:10px;border-bottom:1px solid #edf0f2;padding:12px 0;font-size:13px}.reward-requirement:first-child{padding-top:3px}.reward-requirement:last-child{border:0;padding-bottom:3px}.reward-requirement>div{flex:1;min-width:0}.reward-requirement strong{font-weight:650;display:block;line-height:1.4}.reward-requirement small{display:block;color:#67717a;margin-top:4px;font-size:11px;line-height:1.4}.reward-check svg{width:20px;height:20px}.reward-check.met{color:#23744f}.reward-check.pending{color:#8a929a}.reward-check.issue{color:#ba5226}.reward-state{font-size:11px;color:#667078;padding-top:3px;white-space:nowrap}.reward-tier-path{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0 16px;margin-bottom:8px;border-bottom:1px solid #edf0f2}.reward-tier-path>div{min-width:0;flex:1}.reward-tier-path>div:last-child{text-align:right}.reward-tier-path small{display:block;color:#67717a;font-size:11px;margin-bottom:6px}.reward-tier-path strong{font-size:18px;letter-spacing:-.3px}.reward-tier-path>span{color:#9ba3a9}.reward-benefits{margin-top:12px;padding:12px;background:#f7f8f9;border-radius:5px}.reward-benefits p{font-size:12px;line-height:1.5;margin-top:6px;color:#55616a}.reward-money .hint{font-size:12px}.reward-period .hint{margin-top:10px}.reward-section .panel-body .hint{line-height:1.5}
+@media(max-width:1050px){.reward-hero,.reward-grid{grid-template-columns:1fr}}@media(max-width:680px){.reward-tier-path strong{font-size:15px}.reward-amount{font-size:30px}.reward-requirement{gap:8px}.reward-tabs{gap:5px}.reward-top{align-items:flex-start}}
+
+/* V11 business workspace */
+.sim-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px}.sim-section{margin-top:18px}.sim-bars{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;align-items:end;min-height:185px;padding:8px 5px 12px}.sim-bars>div{display:flex;flex-direction:column;align-items:center;gap:6px;font-variant-numeric:tabular-nums}.sim-bars strong{font-size:13px;font-weight:650}.sim-bars small{color:#69757e;font-size:11px}.sim-bar-space{height:132px;width:min(40px,80%);display:flex;align-items:flex-end;background:#f2f3f4;border-radius:4px}.sim-bar-space i{display:block;width:100%;background:#d94817;border-radius:4px 4px 0 0;min-height:0}.sim-bars>div:last-child .sim-bar-space i{background:#a75034}.sim-pager{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-top:1px solid var(--line);gap:12px}.sim-pager>div{display:flex;align-items:center;gap:12px;font-size:12px;color:#59636d}.sim-filters{flex-wrap:wrap}.sim-filters select{max-width:175px}.sim-pipeline{grid-template-columns:repeat(7,minmax(0,1fr))}.sim-pipeline .pipe-label{white-space:normal}.sim-grid .table-wrap{max-height:440px;overflow:auto}.sim-grid .panel{min-width:0}.metric-value{overflow-wrap:anywhere}
+@media(max-width:1050px){.sim-grid{grid-template-columns:1fr}.sim-pipeline{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:680px){.sim-pipeline{grid-template-columns:repeat(2,minmax(0,1fr))}.sim-pager{flex-wrap:wrap}.sim-pager>div{gap:8px}.sim-filters select{max-width:none}}
+
+.lead-optional{margin-top:18px;border-top:1px solid var(--line);padding-top:12px}.lead-optional summary{font-size:13px;font-weight:600;cursor:pointer}.lead-optional .form-grid{gap:14px}.score-filters{flex-wrap:wrap}
+
+@media(max-width:850px){.brand{margin:-20px -9px 16px;min-height:66px;padding:14px 17px}.brand-logo{width:122px}}@media(max-width:620px){.brand{min-height:70px;padding:15px 20px}.brand-logo{width:130px}}
+
+.customer-row-actions{display:flex;align-items:center;gap:8px;white-space:nowrap}.customer-more{display:inline-grid;place-items:center;width:30px;height:30px;border:1px solid transparent;border-radius:5px;background:transparent;color:#626a72;font-weight:700;font-size:19px;line-height:1;letter-spacing:1px}.customer-more:hover{background:#f1f3f4;border-color:#e3e6e8;color:#202428}.btn.danger{background:#b42318;color:white;border-color:#b42318}.btn.danger:hover{background:#912018}.customer-action-list{display:grid;gap:10px;margin-top:16px}.customer-action-list .btn{justify-content:flex-start}.delete-note{padding:12px;border:1px solid #f0d5d1;background:#fff5f3;border-radius:6px;line-height:1.5;color:#8a2b22;margin:16px 0}
+
+.inc-summary{padding:8px 0;border-top:1px solid #edf0f2;margin-top:10px}.inc-bands{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}.inc-bands>div{padding:12px;border:1px solid #e3e6e8;border-radius:5px;background:#f7f8f9}.inc-bands>div.selected{border-color:#d94817;background:#fff2ec}.inc-bands small{display:block;font-size:11px;color:#667078;margin-bottom:6px}.inc-bands strong{font-size:19px}.inc-summary .data-row{font-size:13px}@media(max-width:680px){.inc-bands{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* V16: continuous black navigation, supplied white wordmark */
+.sidebar{background:#000;color:#fff;color-scheme:dark}.sidebar .brand{background:#000;border:0}.sidebar .nav-label{color:#bdbdbd}.sidebar .nav-item{color:#fff}.sidebar .nav-item svg{color:#fff}.sidebar .nav-item:hover{background:#171717;color:#fff}.sidebar .nav-item.active{background:#222;color:#fff;box-shadow:inset 3px 0 0 #f36a21}.sidebar .nav-item.active svg{color:#fff}.sidebar .dealer-switch{background:#111;border-color:#333;color:#fff}.sidebar .dealer-switch small,.sidebar .account small{color:#d2d2d2}.sidebar .avatar{background:#242424;color:#fff}.sidebar .account{border-color:#333}.sidebar .account strong{color:#fff}.sidebar .nav-count{background:#333;color:#fff}.sidebar .side-bottom{background:#000}
+
+/* V17: refine logo alignment and remove redundant topbar title. */
+.sidebar .brand-logo{margin-left:5px;max-width:calc(100% - 5px)}
+
+/* V18: a real dismissible mobile navigation backdrop, not a decorative shadow. */
+.mobile-overlay{display:none}.mobile-overlay[hidden]{display:none!important}
+@media(max-width:620px){.mobile-overlay:not([hidden]){display:block;position:fixed;inset:0;z-index:8;background:rgba(0,0,0,.48);touch-action:none;overscroll-behavior:contain;cursor:pointer}.sidebar.open{height:100dvh;overscroll-behavior:contain}.topbar{height:60px}}
+
+
+/* V19: Dat Bike-inspired visual identity for the existing partner workspace. */
+:root{--orange:#ce4314;--brand-orange:#f36a21;--brand-black:#101010;--ink:#1e1e1e;--line:#e0e1e2;--muted:#626970;background:#f4f5f5}
+body{color:var(--ink)}
+h1{font-weight:760;letter-spacing:-.85px}
+h2{font-weight:720;letter-spacing:-.22px}
+h3{font-weight:680}
+.page-head h1{font-size:29px}
+.metric-value,.tier-big{font-weight:740;letter-spacing:-.85px}
+.panel,.metric{border-radius:8px}
+.panel-head{background:#fff}
+.metric-label svg{color:#6e7072}
+.btn{border-radius:6px}
+.btn.primary{background:var(--orange);border-color:var(--orange)}
+.btn.primary:hover{background:#ad350f;border-color:#ad350f}
+.btn.primary:active{background:#92300e;border-color:#92300e}
+.btn.ghost:hover{background:#fff1e9}
+.sidebar .nav-item.active{box-shadow:inset 3px 0 0 var(--brand-orange);background:#1d1d1d}
+.sidebar .nav-item.active svg{color:var(--brand-orange)}
+.sidebar .dealer-switch{border-left:3px solid var(--brand-orange)}
+.overview-hero{position:relative;display:flex;align-items:center;justify-content:space-between;gap:20px;background:#141414;color:#fff;border:1px solid #262626;border-bottom:4px solid var(--brand-orange);border-radius:8px;padding:23px 25px 22px;margin:0 0 18px;overflow:hidden}
+.overview-identity{min-width:0}
+.overview-kicker{display:block;font-size:11px;font-weight:750;letter-spacing:1.3px;text-transform:uppercase;color:#ff9b60;margin-bottom:8px}
+.overview-hero h1{font-size:clamp(25px,3vw,34px);color:#fff;line-height:1.15;overflow-wrap:anywhere}
+.overview-hero .sub{color:#d2d2d2;margin-top:8px}
+.overview-hero .head-actions{flex-shrink:0}
+.overview-hero .btn.primary{background:var(--brand-orange);color:#17110b;border-color:var(--brand-orange);font-weight:750}
+.overview-hero .btn.primary:hover{background:#ff884b;border-color:#ff884b}
+.sim-bar-space{background:#ededed}
+.sim-bar-space i{background:#343434}
+.sim-bars>div:last-child .sim-bar-space i{background:#e65a20}
+.pipe-bar i,.progress i.on,.chart-track span:not(.loss),.fin-diverge .gain,.fin-budget-track i:not(.over),.reward-track i{background:#e65a20}
+.package{border-top:4px solid #898989;padding-top:16px;display:flex;flex-direction:column}
+.package-tier-0{border-top-color:#898989}
+.package-tier-1{border-top-color:#e65a20}
+.package-tier-2{border-top-color:#181818}
+.package.selected{border-color:#d65a22;border-top-color:#e65a20;box-shadow:0 0 0 1px #d65a22}
+.package h2{font-size:20px;font-weight:760}
+.package>.small:first-child{font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase}
+.package.selected>.small:first-child{color:#b83b12}
+.package ul{flex:1}
+.package>.btn{align-self:flex-start}
+.reward-money{border-top:4px solid #e65a20}
+.reward-amount{color:#1a1a1a}
+.mobile-brand-logo{display:none}
+@media(max-width:620px){
+ .topbar{background:#101010;border-bottom:1px solid #303030;min-height:64px;height:64px;gap:8px;padding:0 12px}
+ .topbar .crumb{gap:9px;min-width:0}
+ .topbar .mobile-nav{flex:0 0 44px;background:var(--brand-orange);border-color:var(--brand-orange);color:#fff}
+ .topbar .mobile-nav svg{color:#fff}
+ .mobile-brand-logo{display:block;width:clamp(74px,27vw,112px);height:auto;object-fit:contain;flex-shrink:1;min-width:0}
+ .top-actions{min-width:0;flex-shrink:0}
+ .top-actions select{color:#fff;background:#242424;color-scheme:dark;border-color:#444;max-width:140px;width:clamp(112px,35vw,140px);height:37px;padding:0 6px;font-size:11px}
+ .page-head h1{font-size:25px}
+ .overview-hero{padding:18px 16px;align-items:flex-start;flex-direction:column;gap:15px}
+ .overview-hero h1{font-size:26px}
+ .overview-hero .head-actions{width:100%}
+}
+
+
+/* V20: make the existing workflows discoverable without adding features. */
+.role-control{display:flex;align-items:center;gap:9px}
+.role-control label{font-size:11px;font-weight:650;color:#626970;white-space:nowrap}
+.overview-hero .head-actions{justify-content:flex-end}
+.overview-hero .btn.hero-secondary{background:transparent;color:#fff;border-color:#646464}
+.overview-hero .btn.hero-secondary:hover{background:#2d2d2d;border-color:#a1a1a1}
+.customer-filter-group{display:flex;flex-wrap:wrap;gap:9px;align-items:center;min-width:0}
+.filters .filter-toggle{display:none}
+.filter-count{display:inline-grid;place-items:center;min-width:19px;height:19px;padding:0 4px;border-radius:10px;background:#fce6db;color:#a93511;font-size:11px;font-weight:750}
+@media(max-width:850px){
+ .overview-hero .head-actions{flex-shrink:1}
+}
+@media(max-width:620px){
+ .role-control{flex-direction:column;align-items:flex-start;gap:2px}
+ .role-control label{color:#c5c5c5;font-size:10px;line-height:12px}
+ .top-actions .role-control select{height:32px}
+ .overview-hero .head-actions{justify-content:flex-start;flex-wrap:wrap}
+ .overview-hero .btn{min-height:40px}
+ .sim-filters{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;padding:12px 13px}
+ .sim-filters input#search{width:100%;max-width:none;min-width:0;height:42px;font-size:14px}
+ .filters .filter-toggle{display:inline-flex;min-height:42px;padding:8px 10px;gap:6px;align-self:start}
+ .filter-toggle svg{width:16px;height:16px}
+ .customer-filter-group{display:none;grid-column:1/-1}
+ .customer-filter-group.expanded{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .customer-filter-group select{height:40px;min-width:0;width:100%;max-width:none;font-size:13px}
+ .sim-filters #recordCount{grid-column:1/-1}
+}
+
+</style></head>
+<body><div class="shell">
+<div id="mobileOverlay" class="mobile-overlay" data-action="dismissMenu" aria-hidden="true" hidden></div><aside class="sidebar" id="sidebar" aria-label="Main navigation">
+<div class="brand" id="brand"><img class="brand-logo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUAAAABcAgMAAABinYRtAAAADFBMVEX////////////////1pQ5zAAAABHRSTlMAVar/oA4xLwAABIlJREFUeNrtWL+PG0UU/mZYO8c5kl0kJLoTcEUaaI6WKlOFhsJFLCRIQQs0V9BQsX8AhXUFULqh8SFhOkRz8ydcmeIKSxzodKHYSE5w7M0+it35tbPrHV+2QChT+HzrmW/efO+9771ZwIz7RHSGVxy89P+gbUC8BvzvASZtAoo2wkaNG2SPZdscdtsGZHHLR6Z522Fzt23AbtuAr05iicPrk1iXerfaBozaBkxf6+H/EHB9cjKV+d+To4p5h0QUAz1a4ttCMN+fTqdj9IhI9Ehgb8qIiFDROfSJaFEBOM8BT4koLaYv0FeAhxkjItqmc7jrhmkCYNdamW3NYXejiMTpdZwSFTlZkZnCAfz09GpYmtD5JfupElQ6mam+MSdb94koE/cL2eoT0bJzSkQXxikv8W4G9CkFblAMAIfZ6DOK0SOBHglOc0aLwsLuBQD2myMOXwoA+4Yi0paYRyczi00kQFoAfpFrrK3S3TEA4JvgINjBTHNYLIawGSxw43B3SQ343oZ5X4cCDgwgG2+Yt+tFXh0g6Vzuig2ApfJXz6EFuLmofx54ZLHWgJuXhPYQReaBN9X0wB5CJwpvWuHuN6hzClO9L8dOw97DQAs14EHD1HuBcT1TgMPGqW4bLmoyTyrApuTqbJUo4AXJT6Q3Z/3zFhKs4ho8n//nWw/KU+jB6MjTjNqexwBGAECPsC475y+J4zxkQziM1w7gcwn8UZryCKAPvPyt7crUD/wWAJwDyFwWM1k8dwGpEXAAAEf6Q49/9EfYbS2xW5HcuHNnwrn+IQo6cmJbmBPqXvBmumRGIU4xgEJDufTEFmxYZAPojIaR0OhZBfnz8pHtXdmorFS706eRZa4U3sLUryLGR2wKisuPubAAUQlYJVJqrLx9eBlpu2vF0hMlXuqCtsSNrnPxYUFlO7pm005u4piKE4W/ZqE6pxC7aehiAPCUDRouj9Fmayv455aEihBPyJrMU0xzaWJIBFh4WzQBwgVMXG6jMod7tWomPAuZ3ZEXGx6Eej9xONxxHZ4atRmGJk3qWNiBhpVuByJcwKjW8QYwUQqR9xxSkXagpSPdQhALQIzVB+n4ugkAb3qx/kQ2pGoOeE9ZYwDfEMpoB/D7uCEl+VLl+Nsm+GMAmADszAOUNRwawBQA2AXYxFguAeAdgb1ybkTNaRjl3/anHWEEMwEA9vuvD71WpFkao6I0jUxRUp+dh37tqn/rKz+s7A8Tv0ITQjiEjBTgzK/G6+qysVHNJFOA9os9kv4p/94umbljwcoxNB8T9/wJq70HFICriuNNPBaaLdSAZMXZmX/Ml4EvYZJCHbjTFwq7OczHIlAQU6OHj/XDF7p9NeccB1dYbaEh8dL3hO6GmO8UViWIXLXm7t1Yd/DPtSzR3OKQ0RxgtAB6C5zmqjkA+vm7L3XmF8Y9+szfNeipjnUlN9wC+tGaXwCt4tD2iewi9XG+2L4GPMs3+aHUDFKJOYrLNnMAeHYEgD5xdvwIAK6cq8alH4cry8LIqp3HM9Cx26Cv7khc3XEeTfyDXhoKvsrX/wssY7ZIMVIs6AAAAABJRU5ErkJggg==" width="320" height="92" alt="Dat Bike"></div>
+<div class="dealer-switch"><div class="avatar">TP</div><div><strong>Tan Phu EV Store</strong><small id="sideTier">Growth partner</small></div></div>
+<nav id="nav" aria-label="Workspace"></nav>
+<div class="side-bottom"><div class="account"><div class="avatar" id="accountInitials">HL</div><div><strong id="accountRole">Phạm Hoàng Long</strong><small id="accountTitle">Dealer manager</small></div></div></div>
+</aside>
+<main class="main"><header class="topbar"><div class="crumb"><button class="mobile-nav" id="mobileMenu" type="button" data-action="menu" aria-controls="sidebar" aria-expanded="false" aria-label="Open navigation"></button><img class="mobile-brand-logo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUAAAABcAgMAAABinYRtAAAADFBMVEX////////////////1pQ5zAAAABHRSTlMAVar/oA4xLwAABIlJREFUeNrtWL+PG0UU/mZYO8c5kl0kJLoTcEUaaI6WKlOFhsJFLCRIQQs0V9BQsX8AhXUFULqh8SFhOkRz8ydcmeIKSxzodKHYSE5w7M0+it35tbPrHV+2QChT+HzrmW/efO+9771ZwIz7RHSGVxy89P+gbUC8BvzvASZtAoo2wkaNG2SPZdscdtsGZHHLR6Z522Fzt23AbtuAr05iicPrk1iXerfaBozaBkxf6+H/EHB9cjKV+d+To4p5h0QUAz1a4ttCMN+fTqdj9IhI9Ehgb8qIiFDROfSJaFEBOM8BT4koLaYv0FeAhxkjItqmc7jrhmkCYNdamW3NYXejiMTpdZwSFTlZkZnCAfz09GpYmtD5JfupElQ6mam+MSdb94koE/cL2eoT0bJzSkQXxikv8W4G9CkFblAMAIfZ6DOK0SOBHglOc0aLwsLuBQD2myMOXwoA+4Yi0paYRyczi00kQFoAfpFrrK3S3TEA4JvgINjBTHNYLIawGSxw43B3SQ343oZ5X4cCDgwgG2+Yt+tFXh0g6Vzuig2ApfJXz6EFuLmofx54ZLHWgJuXhPYQReaBN9X0wB5CJwpvWuHuN6hzClO9L8dOw97DQAs14EHD1HuBcT1TgMPGqW4bLmoyTyrApuTqbJUo4AXJT6Q3Z/3zFhKs4ho8n//nWw/KU+jB6MjTjNqexwBGAECPsC475y+J4zxkQziM1w7gcwn8UZryCKAPvPyt7crUD/wWAJwDyFwWM1k8dwGpEXAAAEf6Q49/9EfYbS2xW5HcuHNnwrn+IQo6cmJbmBPqXvBmumRGIU4xgEJDufTEFmxYZAPojIaR0OhZBfnz8pHtXdmorFS706eRZa4U3sLUryLGR2wKisuPubAAUQlYJVJqrLx9eBlpu2vF0hMlXuqCtsSNrnPxYUFlO7pm005u4piKE4W/ZqE6pxC7aehiAPCUDRouj9Fmayv455aEihBPyJrMU0xzaWJIBFh4WzQBwgVMXG6jMod7tWomPAuZ3ZEXGx6Eej9xONxxHZ4atRmGJk3qWNiBhpVuByJcwKjW8QYwUQqR9xxSkXagpSPdQhALQIzVB+n4ugkAb3qx/kQ2pGoOeE9ZYwDfEMpoB/D7uCEl+VLl+Nsm+GMAmADszAOUNRwawBQA2AXYxFguAeAdgb1ybkTNaRjl3/anHWEEMwEA9vuvD71WpFkao6I0jUxRUp+dh37tqn/rKz+s7A8Tv0ITQjiEjBTgzK/G6+qysVHNJFOA9os9kv4p/94umbljwcoxNB8T9/wJq70HFICriuNNPBaaLdSAZMXZmX/Ml4EvYZJCHbjTFwq7OczHIlAQU6OHj/XDF7p9NeccB1dYbaEh8dL3hO6GmO8UViWIXLXm7t1Yd/DPtSzR3OKQ0RxgtAB6C5zmqjkA+vm7L3XmF8Y9+szfNeipjnUlN9wC+tGaXwCt4tD2iewi9XG+2L4GPMs3+aHUDFKJOYrLNnMAeHYEgD5xdvwIAK6cq8alH4cry8LIqp3HM9Cx26Cv7khc3XEeTfyDXhoKvsrX/wssY7ZIMVIs6AAAAABJRU5ErkJggg==" alt="Dat Bike" width="320" height="92"></div><div class="top-actions"><div class="role-control"><label for="role">Workspace role</label><select id="role" aria-label="Switch workspace role"><option value="manager">Dealer manager</option><option value="sales">Sales staff</option><option value="channel">Dat Bike manager</option></select></div><div class="top-avatar" id="topInitials" aria-hidden="true">HL</div></div></header>
+<div id="content" class="workspace"></div></main></div>
+<div id="drawerRoot"></div><div id="toast" class="toast" role="status" hidden></div>
+<noscript><p>Please enable JavaScript to use Partner Hub.</p></noscript>
+<script>
+"use strict";
+const TIER_NAMES=["Starter","Growth","Strategic Partner"];
+// Illustrative working assumptions; not actual Dat Bike requirements or commercial terms.
+const RULES={growthCapital:750,growthYears:2,strategicCapital:1400,strategicYears:5,strategicArea:150};
+const PACKAGES=[
+ {name:"Starter",capital:350,stock:8,demo:1,training:"Essential training",marketing:"Basic materials",leads:"Standard access",fixed:32,margin:3,working:286,support:6,reward:2},
+ {name:"Growth",capital:750,stock:16,demo:2,training:"Extended training",marketing:"Local campaigns",leads:"Standard access",fixed:62,margin:3,working:612,support:12,reward:4},
+ {name:"Strategic Partner",capital:1400,stock:28,demo:3,training:"Priority support",marketing:"Enhanced campaigns",leads:"Priority consideration",fixed:110,margin:3,working:1136,support:22,reward:7}
+];
+const STAGES=["New lead","Assigned","Contacted","Test ride booked","Test ride completed","Deposit paid","Purchased"];
+const OWNER=["Trần Quốc Bảo","Nguyễn Thùy Dương","Lê Minh Đức"];
+const INITIAL_PROFILE={region:"Tan Phu, Ho Chi Minh City",market:"Moderate",capital:1000,area:100,years:3,ev:"Established",sales:35};
+const REVIEW_INITIAL={consecutive:1,outcome:"Pending review",corrected:false};
+const seed=[["DB-001","TikTok","Phone","ERA",1,"Overdue","Trần Quốc Bảo","Confirm contact attempt",48],["DB-002","Facebook","Social inbox","Quantum",3,"Missed appointment","Nguyễn Thùy Dương","Arrange new test ride",27],["DB-003","Direct","Phone","ERA",2,"Overdue","Lê Minh Đức","Follow up quotation",19],["DB-004","Direct","Walk-in","ERA",0,"Unassigned","","Assign salesperson",3],["DB-005","Facebook","Social inbox","ERA",5,"Waiting","Trần Quốc Bảo","Confirm delivery",2],["DB-006","Direct","Walk-in","Quantum",6,"Completed","Nguyễn Thùy Dương","",1],["DB-007","TikTok","Social inbox","ERA",3,"Waiting","Nguyễn Thùy Dương","Confirm ride appointment",5],["DB-008","Facebook","Phone","Quantum",2,"Waiting","Lê Minh Đức","Share product information",6],["DB-009","Direct","Walk-in","ERA",4,"Waiting","Trần Quốc Bảo","Follow up after ride",7],["DB-010","Facebook","Social inbox","ERA",1,"Waiting","Lê Minh Đức","Contact customer",8],["DB-011","TikTok","Phone","Quantum",2,"Stopped","Trần Quốc Bảo","Customer chose not to continue",22],["DB-012","Direct","Walk-in","ERA",2,"Waiting","Nguyễn Thùy Dương","Discuss test ride",9],["DB-013","Google Search / Maps","Website enquiry","Quantum S2",1,"Overdue","Nguyễn Thùy Dương","Contact customer",30],["DB-014","Instagram","Instagram DM","ERA E2",3,"Waiting","Lê Minh Đức","Confirm ride appointment",4],["DB-015","Customer referral","Phone","Quantum S1",5,"Waiting","Trần Quốc Bảo","Confirm delivery",3],["DB-016","Zalo","Zalo chat","ERA E1",2,"Waiting","Nguyễn Thùy Dương","Follow up quotation",8],["DB-017","YouTube","Phone","Quantum S3",0,"Unassigned","","Assign salesperson",6],["DB-018","Facebook","Facebook Messenger","Quantum S2",6,"Completed","Lê Minh Đức","",2],["DB-019","Offline event","Walk-in","ERA E1",4,"Waiting","Trần Quốc Bảo","Follow up after ride",10],["DB-020","TikTok","TikTok DM","Undecided",2,"Stopped","Nguyễn Thùy Dương","No suitable demo vehicle",24]];
+const PEOPLE=[["Nguyễn Minh Khang",28,"184/7 Lũy Bán Bích, Tân Phú, HCMC","090 384 72XX"],["Trần Thảo Vy",25,"62/14 Tân Sơn Nhì, Tân Phú, HCMC","093 617 48XX"],["Lê Hoàng Nam",34,"215/8 Bình Long, Bình Tân, HCMC","098 251 63XX"],["Phạm Ngọc Linh",29,"407/12 Âu Cơ, Tân Phú, HCMC","091 426 85XX"],["Võ Đức Huy",32,"38/6 Bờ Bao Tân Thắng, Tân Phú, HCMC","097 538 21XX"],["Đặng Bảo Trâm",36,"126/9 Hòa Bình, Tân Phú, HCMC","092 764 39XX"],["Bùi Gia Hân",23,"91/3 Gò Dầu, Tân Phú, HCMC","096 183 54XX"],["Huỳnh Quang Phúc",41,"286/11 Thoại Ngọc Hầu, Tân Phú, HCMC","094 572 86XX"],["Đỗ Khánh An",27,"154/20 Tân Kỳ Tân Quý, Tân Phú, HCMC","088 649 23XX"],["Ngô Nhật Minh",31,"73/5 Lê Trọng Tấn, Tân Phú, HCMC","085 736 19XX"],["Dương Thanh Tâm",38,"208/16 Bình Hưng Hòa, Bình Tân, HCMC","086 294 57XX"],["Phan Tú Anh",24,"49/8 Tây Thạnh, Tân Phú, HCMC","089 452 68XX"],["Mai Anh Tuấn",33,"36/18 Kênh Tân Hóa, Tân Phú, HCMC","090 628 14XX"],["Nguyễn Hà My",26,"102/5 Tân Hương, Tân Phú, HCMC","093 182 67XX"],["Trương Quốc Anh",39,"78/12 Tây Sơn, Tân Phú, HCMC","097 246 81XX"],["Trịnh Bích Ngọc",30,"164/3 Nguyễn Sơn, Tân Phú, HCMC","091 785 32XX"],["Lý Thành Đạt",24,"39/7 Độc Lập, Tân Phú, HCMC","096 581 46XX"],["Hồ Mỹ Duyên",35,"115/9 Phú Thọ Hòa, Tân Phú, HCMC","098 372 54XX"],["Vương Hải Đăng",28,"67/16 Tân Quý, Tân Phú, HCMC","088 427 19XX"],["Cao Phương Thảo",22,"203/8 Bình Trị Đông, Bình Tân, HCMC","085 269 83XX"]];
+// Retail catalogue checked against https://dat.bike/shop/ and https://dat.bike/era/ on 2026-11-29.
+const MODELS=["ERA E1","ERA E2","Quantum S1","Quantum S2","Quantum S3","Undecided"];
+const SOURCES=["Facebook","Instagram","TikTok","Zalo","YouTube","Google Search / Maps","Dat Bike website","Customer referral","Showroom / signage","Offline event","Other / unknown"];
+const CHANNELS=["Phone","Facebook Messenger","Instagram DM","TikTok DM","Zalo chat","Website enquiry","Walk-in","Email"];
+const NEEDS=["Product consultation","Price / quotation","Installment consultation","Test ride","Immediate test ride","Trade-in enquiry","Battery / charging enquiry","Purchase"];
+const CUSTOMER_CONTEXT=[["TikTok","Phone","ERA E1","Test ride"],["Facebook","Facebook Messenger","Quantum S2","Test ride"],["Google Search / Maps","Zalo chat","ERA E2","Price / quotation"],["Showroom / signage","Walk-in","ERA E1","Product consultation"],["Instagram","Instagram DM","ERA E2","Purchase"],["Customer referral","Walk-in","Quantum S1","Purchase"],["TikTok","TikTok DM","ERA E1","Test ride"],["YouTube","Phone","Quantum S3","Battery / charging enquiry"],["Offline event","Walk-in","Quantum S2","Immediate test ride"],["Dat Bike website","Website enquiry","Quantum S3","Installment consultation"],["Facebook","Zalo chat","Quantum S1","Trade-in enquiry"],["Zalo","Walk-in","ERA E2","Test ride"],["Google Search / Maps","Website enquiry","Quantum S2","Installment consultation"],["Instagram","Instagram DM","ERA E2","Test ride"],["Customer referral","Phone","Quantum S1","Purchase"],["Zalo","Zalo chat","ERA E1","Price / quotation"],["YouTube","Phone","Quantum S3","Battery / charging enquiry"],["Facebook","Facebook Messenger","Quantum S2","Purchase"],["Offline event","Walk-in","ERA E1","Immediate test ride"],["TikTok","TikTok DM","Undecided","Test ride"]];
+function initialRecords(){return seed.map(([id,source,channel,model,stage,status,owner,next,age],i)=>({id,source:CUSTOMER_CONTEXT[i][0],channel:CUSTOMER_CONTEXT[i][1],model:CUSTOMER_CONTEXT[i][2],need:CUSTOMER_CONTEXT[i][3],stage,status,owner,next,age,name:PEOPLE[i][0],customerAge:PEOPLE[i][1],address:PEOPLE[i][2],contact:PEOPLE[i][3],history:[],booked:stage===3||["DB-005","DB-006","DB-015","DB-018"].includes(id),stopReason:status==="Stopped"?next:""})).map(enrichRecord)}
+function classify(d){if(d.capital<RULES.growthCapital||d.years<RULES.growthYears||d.ev==="New to EVs"||d.market==="Low")return 0;if(d.capital>=RULES.strategicCapital&&d.years>=RULES.strategicYears&&d.area>=RULES.strategicArea&&d.market==="High"&&d.ev==="Advanced")return 2;return 1}
+function needs(r){return ["Overdue","Missed appointment","Unassigned"].includes(effectiveStatus(r))}
+function queue(rs){return currentQueue(rs)}
+function metrics(rs){return {total:rs.length,attention:queue(rs).length,booked:rs.filter(r=>r.stage===3).length,deposit:rs.filter(r=>r.stage===5).length,purchased:rs.filter(r=>r.stage===6).length,open:rs.filter(r=>!["Completed","Stopped"].includes(r.status)).length}}
+
+
+const HOURS=3600000;
+let NOW=Date.now();
+const iso=t=>new Date(t).toISOString();
+const offset=h=>iso(NOW+h*HOURS);
+const PAYMENTS=["Cash","Installments","Undecided"];
+const TIMEFRAMES=["Within 7 days","Within 2 weeks","Within 1 month","Exploring options"];
+const NOTES=[
+"Customer watched an ERA E1 video on TikTok and called about financing. Prefers a weekend ride. Outgoing call logged; outcome not recorded.",
+"Customer requested a Saturday test ride on Messenger; did not arrive. Asked to reschedule after work.",
+"Found showroom through Google Maps; requested an ERA E2 price comparison and installment estimate via Zalo.",
+"Walk-in customer asked about range and charging. Reception recorded contact; salesperson not yet assigned.",
+"Compared ERA E2 with another electric scooter on Instagram. Deposit recorded; delivery date needs confirmation.",
+"Referred by a friend; completed test ride and purchase at showroom. Handover recorded.",
+"Asked about ERA E1 city commuting on TikTok; appointment booked.",
+"Asked about charging at an apartment parking area. Salesperson shared charging information by phone.",
+"Attended local event and completed walk-in test ride without prior booking. Requested follow-up.",
+"Submitted web enquiry for Quantum S3 installment options; salesperson assigned.",
+"Asked about trade-in options on Zalo. Customer declined further contact.",
+"Found showroom on Zalo; discussed a weekend test ride during walk-in.",
+"Submitted website request for installment consultation. Follow-up commitment missed twice; source log has no reply.",
+"Asked on Instagram to compare ERA E2 range and seating; ride booked.",
+"Referred by colleague; deposit recorded for Quantum S1. Delivery confirmation outstanding.",
+"Requested written ERA E1 quotation over Zalo after product consultation.",
+"Called after watching a YouTube charging review. Reception registered enquiry; awaiting assignment.",
+"Messenger enquiry converted after showroom visit. Purchase and handover recorded.",
+"Test rode ERA E1 during event without booking; requested cost comparison.",
+"Interested in a test ride but preferred model unavailable. Customer chose to stop for now."
+];
+function enrichRecord(r,i){
+ const created=NOW-(Math.max(r.age+4,24)+(i%6)*24)*HOURS;
+ const updated=NOW-r.age*HOURS;
+ const due=["Completed","Stopped"].includes(r.status)?null:r.status==="Overdue"?offset(-Math.max(2,Math.floor(r.age/2))):r.status==="Missed appointment"?offset(-10):r.status==="Unassigned"?offset(2):offset(8+(i%5)*12);
+ const appointment=r.stage===3?(r.status==="Missed appointment"?offset(-10):offset(24+i)):r.booked&&r.stage>=4?offset(-36-i):null;
+ const history=[{at:iso(created),by:"Reception",note:"Enquiry received · "+r.channel},{at:iso(created+HOURS),by:r.owner||"Reception",note:r.owner?"Assigned to "+r.owner:"Awaiting assignment"}];
+ if(!r.owner)history.pop();
+ if(r.stage>=2)history.push({at:iso(Math.max(created+2*HOURS,updated-HOURS)),by:r.owner||"Reception",note:r.stage===2?"Customer contacted":r.stage===3?"Test ride arranged":r.stage===4?"Test ride completed":r.stage===5?"Deposit recorded":"Purchase completed"});
+ if(r.id==="DB-001")history.push({at:iso(updated),by:r.owner,note:"Outgoing call attempt logged; outcome not updated"});
+ else if(r.id==="DB-002")history.push({at:iso(updated),by:r.owner,note:"Customer did not attend booked test ride"});
+ else if(r.id==="DB-013")history.push({at:iso(updated),by:r.owner,note:"Second follow-up commitment missed; earlier reminder unresolved"});
+ else if(r.status==="Stopped")history.push({at:iso(updated),by:r.owner,note:r.stopReason});
+ return {...r,createdAt:iso(created),updatedAt:iso(updated),due,appointment,payment:i===0?"Installments":PAYMENTS[i%3],timeframe:i===0?"Within 2 weeks":TIMEFRAMES[i%4],preferred:r.channel==="Walk-in"?"Phone":r.channel,notes:NOTES[i],history:history.reverse()};
+}
+const AUDIT_CASES=[
+ {id:"QA-106",direction:"Source → record",sample:"Random source sample",title:"Matched dealer enquiry",source:"Dealer phone log CALL-1128-19: customer requested a quotation and consented to contact. Dealer responsible for entry. First reply recorded at 09:40 before the 10:00 deadline.",system:"Matching DB-003 record exists with the same customer reference and quotation request.",record:"DB-003",expected:"Verified — no violation",action:"Retain matching record.",responsibility:"Dealer",eligible:true,matched:true,followup:"On time"},
+ {id:"QA-101",responsibility:"Brand",eligible:true,matched:false,direction:"Source → record",sample:"Random source sample",title:"Unmatched website enquiry",source:"Website enquiry WEB-1126-08 · 26 Nov. Customer consent and request for ERA E2 consultation recorded. Brand inbox shows no onward assignment.",system:"No matching dealer record. No evidence that the enquiry reached Tan Phu EV Store.",expected:"Brand-side issue",action:"Route the enquiry to the dealer; do not attribute the omission to the dealer."},
+ {id:"QA-102",direction:"Source → record",sample:"Targeted exception",title:"Outgoing call not updated",record:"DB-001",source:"Call reference CALL-1127-04 shows an outgoing attempt by Trần Quốc Bảo. The log does not establish whether consultation occurred.",system:"Customer remains Assigned; call attempt and outcome absent from customer-care record.",expected:"Dealer issue — correctable",action:"Record the verified attempt (not a completed consultation); assign follow-up and a deadline."},
+ {id:"QA-103",responsibility:"Dealer",direction:"Record → source",sample:"Random record sample",title:"Consultation evidence unavailable",record:"DB-016",source:"Original Zalo conversation cannot currently be retrieved. No independent evidence confirms the consultation.",system:"Customer record indicates Contacted and quotation requested.",expected:"Insufficient evidence",action:"Request original evidence. Do not treat absence of evidence as confirmed misconduct."},
+ {id:"QA-104",direction:"Record → source",sample:"Targeted exception",title:"Similar customer records",record:"DB-014",source:"Instagram enquiry references have similar timestamps. The contact references are different; no proof that the same person was recorded twice.",system:"Two superficially similar enquiries. No evidence of an actual duplicate.",expected:"Verified — no violation",action:"Keep the records separate; monitor and investigate only if new evidence appears."},
+ {id:"QA-105",direction:"Source → record",sample:"Targeted exception",title:"Repeated missed follow-up",record:"DB-013",source:"Website enquiry was assigned to the dealer; two documented follow-up commitments and a correction deadline passed without a recorded reply.",system:"Assigned record remains overdue. Previous reminder and expired correction deadline recorded.",expected:"Dealer issue — repeated / expired",action:"Record a corrective-action plan. Withhold the supplementary reward for this period only."}
+];
+const AUDIT_FINDINGS=["Verified — no violation","Brand-side issue","Dealer issue — correctable","Insufficient evidence","Dealer issue — repeated / expired"];
+function auditOutcome(results){
+ if(AUDIT_CASES.some(c=>!results[c.id]))return "Pending review";
+ if(Object.values(results).some(x=>x.finding==="Dealer issue — repeated / expired"))return "Action required";
+ if(Object.values(results).some(x=>x.finding==="Insufficient evidence"))return "Insufficient evidence";
+ if(Object.values(results).some(x=>x.finding==="Dealer issue — correctable"&&!x.corrected))return "Action required";
+ return "Verified — Meets standard";
+}
+function effectiveStatus(r){if(r.status==="Waiting"&&r.due&&Date.parse(r.due)<Date.now())return "Overdue";return r.status;}
+function currentQueue(rs){return rs.filter(r=>["Overdue","Missed appointment","Unassigned"].includes(effectiveStatus(r))).sort((a,b)=>(Date.parse(a.due||a.createdAt||0)-Date.parse(b.due||b.createdAt||0)));}
+
+function periodKey(delta=0){const dt=new Date(NOW);return new Date(Date.UTC(dt.getUTCFullYear(),dt.getUTCMonth()+delta,1)).toISOString().slice(0,7);}
+const DEALERS=[
+ {id:"DB-TP-001",name:"Tan Phu EV Store",region:"Tan Phu, HCMC",tier:1,capital:1000,area:100,years:3,ev:"Established",market:"Moderate",sales:35},
+ {id:"DB-BT-002",name:"Binh Tan E-Mobility",region:"Binh Tan, HCMC",tier:0,capital:500,area:65,years:1,ev:"New to EVs",market:"Moderate",sales:16},
+ {id:"DB-TD-003",name:"Thu Duc Electric",region:"Thu Duc, HCMC",tier:2,capital:1900,area:205,years:7,ev:"Advanced",market:"High",sales:70},
+ {id:"DB-BH-004",name:"Bien Hoa EV Center",region:"Bien Hoa, Dong Nai",tier:1,capital:950,area:115,years:4,ev:"Established",market:"High",sales:40},
+ {id:"DB-LA-005",name:"Long An E-Motors",region:"Tan An, Long An",tier:0,capital:400,area:55,years:1,ev:"New to EVs",market:"Low",sales:12},
+ {id:"DB-CT-006",name:"Can Tho EV Center",region:"Ninh Kieu, Can Tho",tier:2,capital:1650,area:180,years:6,ev:"Advanced",market:"High",sales:60}
+];
+const OTHER_NAMES=[["Nguyễn Gia Bảo","Lâm Thùy Anh","Phan Minh Tâm","Trần Anh Khoa"],["Võ Hồng Nhung","Lê Thành Công","Đặng Thanh Hà","Đỗ Quang Huy"],["Bùi Minh Đức","Hồ Ngọc Hân","Nguyễn Hải Yến","Lý Gia Phúc"],["Trần Văn An","Mai Thu Trang","Huỳnh Thế Vinh","Vương Hồng Phúc"],["Phạm Khánh Duy","Cao Minh Châu","Ngô Nhật Hào","Trương Thu Uyên"]];
+const NETWORK_STAFF=[["Nguyễn Hoàng Phúc","Lê Mai Anh"],["Trần Minh Vũ","Phạm Thanh Thảo"],["Võ Đức Tài","Đặng Ngọc Mai"],["Lâm Quang Hưng","Bùi Thanh Vy"],["Hồ Quốc Huy","Nguyễn Bích Trâm"]];
+const T1_PROFILES=[DEALERS[1],DEALERS[3],DEALERS[2]];
+const OUTCOMES=["Not attempted","Attempted — outcome unknown","Attempted — no answer","Connected — consultation","Test ride confirmed","Customer declined"];
+function evidenceMetrics(cases,results){
+ const random=cases.filter(c=>c.sample==="Random source sample"||c.sample==="Random record sample");
+ const src=random.filter(c=>c.direction==="Source → record"),rec=random.filter(c=>c.direction==="Record → source");
+ const dealerSrc=src.filter(c=>c.responsibility==="Dealer"&&c.eligible!==false);
+ const checked=rec.filter(c=>results[c.id]&&results[c.id].finding!=="Insufficient evidence");
+ return {random:random.length,targeted:cases.length-random.length,coverage:{n:dealerSrc.filter(c=>results[c.id]&&c.matched===true).length,d:dealerSrc.length,complete:dealerSrc.every(c=>results[c.id])},accuracy:{n:checked.filter(c=>results[c.id].finding==="Verified — no violation").length,d:checked.length},unknown:cases.filter(c=>results[c.id]?.finding==="Insufficient evidence").length,unreviewed:cases.filter(c=>!results[c.id]).length};
+}
+
+"use strict";
+const STORAGE_KEY="datbike-hub-v11";
+let S,page="overview",profileTab="overview",filter="",statusFilter="",modelFilter="",sourceFilter="",drawerReturn=null,toastTimer;
+const $=id=>document.getElementById(id);
+const esc=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const I={home:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',users:'<circle cx="9" cy="8" r="3"/><path d="M3 21v-3a6 6 0 0 1 12 0v3M16 5a3 3 0 0 1 0 6M21 21v-3a5 5 0 0 0-4-5"/>',tasks:'<rect x="4" y="4" width="16" height="17" rx="2"/><path d="M9 4V2h6v2M8 10l1 1 2-2m-3 7 1 1 2-2m2-5h4m-4 6h4"/>',chart:'<path d="M3 3v18h18M7 15l5-5 4 3 5-8"/>',store:'<path d="M3 9l2-5h14l2 5M3 9v2a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0V9M5 14v7h14v-7M9 21v-5h6v5M3 9h18"/>',wallet:'<rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 8V5l14-3v3M21 11h-6a2 2 0 0 0 0 4h6"/>',award:'<circle cx="12" cy="8" r="5"/><path d="m8 12-2 9 6-3 6 3-2-9"/>',settings:'<circle cx="12" cy="12" r="3"/><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1"/><circle cx="12" cy="12" r="7"/>',plus:'<path d="M12 5v14M5 12h14"/>',arrow:'<path d="M4 12h16m-6-6 6 6-6 6"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',check:'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',edit:'<path d="m13 6 5 5M4 20l5-1L21 7l-5-5L4 14z"/>',close:'<path d="m6 6 12 12M18 6 6 18"/>',menu:'<path d="M3 6h18M3 12h18M3 18h18"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/>',bolt:'<path d="M13 2 4 14h7l-1 8 10-12h-7z"/>',reset:'<path d="M3 11a9 9 0 1 1 3 7M3 5v6h6"/>'};
+const icon=k=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+(I[k]||I.info)+'</svg>';
+const btn=(label,action,kind="",ic="")=>'<button type="button" class="btn '+kind+'" data-action="'+esc(action)+'">'+(ic?icon(ic):"")+esc(label)+'</button>';
+const go=(label,p,kind="ghost")=>btn(label,"go:"+p,kind);
+const panels=(title,body,right="")=>'<section class="panel"><div class="panel-head"><h2>'+esc(title)+'</h2>'+right+'</div>'+body+'</section>';
+const row=(l,v)=>'<div class="data-row"><span>'+esc(l)+'</span><strong>'+esc(v)+'</strong></div>';
+const recordRow=(l,v)=>'<div class="record-row"><span>'+esc(l)+'</span><strong>'+esc(v)+'</strong></div>';
+const money=n=>Number(n).toLocaleString("en-US")+" M VND";
+const statusClass=s=>["Overdue","Missed appointment"].includes(s)?"red":["Unassigned","Pending review","Action required","Insufficient evidence"].includes(s)?"amber":["Completed","Verified — Meets standard","Eligible","Approved","Verified"].includes(s)?"green":"";
+const status=s=>'<span class="status '+statusClass(s)+'">'+esc(s)+'</span>';
+const fmtDate=v=>v?new Date(v).toLocaleString("en-GB",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit",hour12:false}):"—";
+const age=r=>{const h=r.updatedAt?Math.max(0,Math.floor((Date.now()-Date.parse(r.updatedAt))/3600000)):r.age;return h===0?"Just now":h>=24?Math.floor(h/24)+"d "+h%24+"h ago":h+"h ago";};
+const localDate=v=>{if(!v)return "";const d=new Date(v);return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,16)};
+const dateField=(id,label,v)=>'<div class="field"><label for="'+id+'">'+esc(label)+'</label><input type="datetime-local" id="'+id+'" name="'+id+'" value="'+esc(localDate(v))+'"></div>';
+const noteField=(id,label,value="")=>'<div class="field full"><label for="'+id+'">'+esc(label)+'</label><textarea id="'+id+'" name="'+id+'" maxlength="600">'+esc(value)+'</textarea></div>';
+const roleName=()=>({manager:"Phạm Hoàng Long",sales:"Trần Quốc Bảo",channel:"Vũ Thanh Hà"}[S.role]);
+const roleTitle=()=>({manager:"Dealer manager",sales:"Sales staff",channel:"Dat Bike manager"}[S.role]);
+const visibleRecords=()=>S.role==="sales"?S.records.filter(r=>r.owner==="Trần Quốc Bảo"):S.records;
+const nav={
+ network:["Dealers","store"],overview:["Dashboard","home"],customers:["Leads","users"],tasks:["Tasks","tasks"],performance:["Performance","chart"],partnership:["Partnership","store"],finance:["Financial Planning","wallet"],reviews:["Rewards & Incentives","award"],settings:["Settings","settings"]
+};
+function groups(){return S.role==="sales"?[["Workspace",["overview","customers","tasks"]]]:S.role==="channel"?[["Network",["network"]],["Selected dealer",["overview","performance","customers","tasks","partnership","finance","reviews","settings"]]]:[["Workspace",["overview","customers","tasks","performance"]],["Partnership",["partnership","finance","reviews"]],["",["settings"]]];}
+function auditDirectionLabel(direction){return direction==="Source → record"?"Source-to-system check":direction==="Record → source"?"System-to-source check":direction;}
+function navName(k){if(S.role==="sales"&&k==="customers")return "My leads";if(S.role==="sales"&&k==="tasks")return "My tasks";if(S.role==="channel"&&k==="partnership")return "Partnership";if(S.role==="channel"&&k==="reviews")return "Quality & Incentives";if(S.role==="channel"&&k==="settings")return "Dealer Profile";return nav[k][0]}
+function renderNav(){
+ $("nav").innerHTML=groups().map(([label,keys])=>'<div class="nav-group">'+(label?'<div class="nav-label">'+esc(label)+'</div>':"")+keys.map(k=>'<button class="nav-item '+(page===k?"active":"")+'" data-action="go:'+k+'" '+(page===k?'aria-current="page"':"")+'>'+icon(nav[k][1])+'<span>'+esc(navName(k))+'</span>'+(k==="tasks"&&taskRecords(visibleRecords()).length?'<span class="nav-count">'+taskRecords(visibleRecords()).length+'</span>':"")+'</button>').join("")+'</div>').join("");
+ $("sideTier").textContent=TIER_NAMES[S.currentTier]+" partner";$("accountRole").textContent=roleName();$("accountTitle").textContent=roleTitle();$("accountInitials").textContent=({manager:"HL",sales:"QB",channel:"TH"}[S.role]);$("topInitials").textContent=$("accountInitials").textContent;$("role").value=S.role;
+}
+function head(title,subtitle="",actions=""){return '<div class="page-head"><div><h1>'+esc(title)+'</h1>'+(subtitle?'<p class="sub">'+esc(subtitle)+'</p>':"")+'</div><div class="head-actions">'+actions+'</div></div>'}
+function metric(l,v,ic,accent=false,extra=""){return '<div class="metric '+(accent?"accent":"")+'"><div class="metric-label">'+esc(l)+icon(ic)+'</div><div class="metric-value">'+esc(v)+'</div>'+(extra?'<small>'+esc(extra)+'</small>':"")+'</div>'}
+function table(records,compact=false){
+ if(!records.length)return '<div class="empty">No records match this view.</div>';
+ const heads=compact?["Customer","Next action / due","Status",""]:["Customer","Source / channel","Stage","Status","Owner","Next due",""];
+ return '<div class="table-wrap"><table><thead><tr>'+heads.map(h=>'<th>'+esc(h)+'</th>').join("")+'</tr></thead><tbody>'+records.map(r=>'<tr><td><strong>'+esc(r.name||r.id)+'</strong><small>'+esc(r.id)+' · '+esc(r.model)+'</small></td>'+(compact?'<td>'+esc(r.next||"—")+'<small>'+esc(fmtDate(r.due))+'</small></td>':'<td>'+esc(r.source)+'<small>'+esc(r.channel)+'</small></td><td>'+esc(STAGES[r.stage])+'</td>')+'<td>'+status(effectiveStatus(r))+'</td>'+(compact?"":'<td>'+esc(r.owner||"Unassigned")+'</td><td>'+esc(fmtDate(r.due))+'<small>'+esc(age(r))+'</small></td>')+'<td><div class="customer-row-actions"><button class="table-link" data-action="lead:'+esc(r.id)+'">Open ›</button>'+(!compact&&S.role==="manager"?'<button type="button" class="customer-more" aria-label="Actions for '+esc(r.name||r.id)+'" title="Customer actions" data-action="customerMenu:'+esc(r.id)+'">···</button>':"")+'</div></td></tr>').join("")+'</tbody></table></div>';
+}
+function assessment(d){
+ const rec=classify(d),capital=d.capital<RULES.growthCapital?"Starter":d.capital<RULES.strategicCapital?"Growth":"Strategic Partner",retail=d.years<2||d.ev==="New to EVs"?"Starter":d.years>=5&&d.area>=150&&d.ev==="Advanced"?"Strategic Partner":"Growth";
+ return '<div class="assessment-grid"><div class="assessment-item"><span class="muted small">Investment capacity</span><strong>'+capital+' criteria</strong><p>'+money(d.capital)+' available capital</p></div><div class="assessment-item"><span class="muted small">Local market potential</span><strong>'+esc(d.market)+'</strong><p>Demand, competition and operating conditions</p></div><div class="assessment-item"><span class="muted small">Retail capability</span><strong>'+retail+' criteria</strong><p>'+d.years+' years · '+d.area+' m² · '+esc(d.ev)+'</p></div></div>';
+}
+function criteria(){return '<details><summary>Assessment criteria</summary><ul><li>Starter: under 750M VND, under 2 years’ retail experience, new to EVs, or low market potential.</li><li>Strategic Partner: at least 1,400M VND, 5 years, 150 m², high market potential and advanced EV operations.</li><li>Growth: other profiles meeting minimum investment and experience criteria.</li></ul><p>Working thresholds for scenario planning. Final selection requires review.</p></details>'}
+function profile(){
+ const d=S.profile,r=classify(d),pending=S.requested;
+ let content=panels("Business information",'<div class="record-list">'+[["Location",d.region],["Available investment",money(d.capital)],["Showroom area",d.area+" m²"],["Retail experience",d.years+" years"],["EV retail capability",d.ev],["Expected monthly sales",d.sales+" vehicles"],["Local market potential",d.market]].map(x=>recordRow(...x)).join("")+'</div>');
+ if(profileTab==="assessment")content=panels("Capability assessment",'<div class="panel-body">'+assessment(d)+'<hr class="rule">'+criteria()+'</div>');
+ const right=panels("Partnership assessment",'<div class="panel-body"><div class="small muted">Suggested tier</div><div class="tier-big">'+TIER_NAMES[r]+'</div>'+status(pending?"Pending review":r===S.currentTier?"Current tier aligned":"Pending review")+'<hr class="rule">'+row("Current partnership",TIER_NAMES[S.currentTier])+(pending?row("Requested tier",TIER_NAMES[pending.tier]):"")+'<div class="head-actions" style="margin-top:16px">'+go("View packages","partnership","primary")+tierRequestControl()+'</div></div>');
+ return '<div class="page-head"><div class="profile-head"><div class="profile-icon">'+icon("store")+'</div><div><h1>Dealer Profile</h1><p class="sub">'+esc(dealerName())+' · '+esc(S.activeDealer)+' · '+esc(d.region)+'</p></div></div>'+btn("Edit profile","edit","", "edit")+'</div><div class="tabs"><button class="tab '+(profileTab==="overview"?"active":"")+'" data-action="profiletab:overview">Dealer Profile</button><button class="tab '+(profileTab==="assessment"?"active":"")+'" data-action="profiletab:assessment">Tier assessment</button></div><div class="profile-grid">'+content+right+'</div>'+(profileTab==="overview"?'<div style="margin-top:18px">'+panels("Capability assessment",'<div class="panel-body">'+assessment(d)+'<hr class="rule">'+criteria()+'</div>')+'</div>':"");
+}
+function partnership(){
+ const recommended=classify(S.profile);
+ return head(navName("partnership"),"Current partnership · "+TIER_NAMES[S.currentTier],go("Dealer Profile","settings"))+'<div class="package-grid">'+PACKAGES.map((p,i)=>'<section class="panel package package-tier-'+i+' '+(i===S.currentTier?"selected":"")+'"><div class="small muted">'+(i===S.currentTier?"Current partnership":i===recommended?"Suggested tier":"Partnership tier")+'</div><h2>'+esc(p.name)+'</h2><div class="tier-big">'+finMoney(finance(i,0).funding)+'</div><div class="small muted">Modelled opening funding</div><ul><li>'+p.stock+' inventory vehicles</li><li>'+p.demo+' demo bikes</li><li>'+p.training+'</li><li>'+p.marketing+'</li><li>'+p.leads+'</li><li>Quality incentive eligibility</li></ul>'+btn("Explore financials","finance:"+i,i===S.currentTier?"primary":"")+'</section>').join("")+'</div>'+panels("Tier assessment",'<div class="panel-body">'+assessment(S.profile)+'<hr class="rule">'+row("Suggested tier",TIER_NAMES[recommended])+row("Review status",S.requested?"Pending review":"No change requested")+(S.requested?row("Requested tier",TIER_NAMES[S.requested.tier])+row("Reason",S.requested.reason):"")+'<div class="head-actions" style="margin-top:12px">'+tierRequestControl()+btn("View tier progression","reviewPage:growth","ghost")+'</div></div>');
+}
+function activeCases(){return AUDIT_CASES.filter(c=>c.id!=="QA-105"||S.review.escalated!==false);}
+function reviewOutcome(){
+ const cases=activeCases(),results=S.review.results;
+ if(cases.some(c=>!results[c.id]))return "Pending review";
+ if(cases.some(c=>results[c.id].finding==="Dealer issue — repeated / expired"||(results[c.id].finding==="Dealer issue — correctable"&&!results[c.id].corrected)))return "Action required";
+ if(cases.some(c=>results[c.id].finding==="Insufficient evidence"))return "Insufficient evidence";
+ return "Verified — Meets standard";
+}
+function auditCase(id){
+ const c=activeCases().find(x=>x.id===id);if(!c)return;
+ const manager=S.role==="channel",existing=S.review.results[id],editable=manager&&!S.review.finalized;
+ const recovered=id==="QA-103"&&S.review.recovered===true;
+ const source=recovered?"Original Zalo thread recovered; timestamp and customer reference match the recorded consultation and quotation request.":c.source;
+ const expected=recovered?"Verified — no violation":c.expected;
+ const record=S.records.find(r=>r.id===c.record);
+ const evidence='<p class="small muted">'+esc(c.sample)+' · '+esc(auditDirectionLabel(c.direction))+'</p><div class="audit-evidence"><h3>Original evidence</h3><p>'+esc(source)+'</p></div><div class="audit-evidence"><h3>System record at sampling</h3><p>'+esc(c.system)+'</p>'+(record?'<p class="small muted">'+esc(record.name)+' · '+esc(record.id)+'</p>':"")+'</div>';
+ const form=select("finding","Classification",AUDIT_FINDINGS,existing?.finding||"Verified — no violation")+noteField("reviewNote","Evidence / decision note",existing?.note||"");
+ const result=existing?'<div class="audit-evidence"><h3>Recorded decision</h3><p>'+esc(existing.finding)+' · '+esc(existing.note)+'</p><p>'+esc(c.action)+'</p>'+(existing.corrected?'<p>Correction verified.</p>':"")+'</div>':"";
+ let actions="";
+ if(id==="QA-102"&&existing?.finding==="Dealer issue — correctable"&&!existing.corrected&&!S.review.finalized){actions=manager?'<p class="hint">Check the updated customer record and evidence before verifying the correction.</p>'+btn("Verify correction","verifyCorrection","primary") : btn("Open customer record","auditCustomer:"+c.record,"primary");}
+ if(id==="QA-103"&&manager&&!S.review.finalized&&!recovered)actions+= '<p class="hint" style="margin-top:12px">If the original source is later recovered, review the newly available evidence.</p>'+btn("Review recovered source","recoverEvidence");
+ if(id==="QA-105"&&existing&&manager&&!S.review.finalized)actions+='<p class="hint">Corrective action remains required. The expired review-period failure is not erased by remediation.</p>';
+ openDrawer(c.title,evidence+(editable?'<div class="form-grid">'+form+'</div>':"")+result+'<div style="margin-top:15px">'+actions+'</div>',editable?"Save finding":"",editable?f=>{
+ const finding=f.get("finding"),note=String(f.get("reviewNote")||"").trim();if(!note){toast("Record the evidence behind the finding.");return;}
+ if(finding!==expected){toast("Classification is not supported by the evidence shown. Recheck source and record.");return;}
+ S.review.results[id]={finding,note,corrected:existing?.corrected||false};S.review.outcome=reviewOutcome();closeDrawer();render();toast("Finding recorded.");
+ }:null);
+}
+function finalizeReview(){if(S.role!=="channel"||S.review.finalized)return;const result=reviewOutcome();if(activeCases().some(c=>S.review.results[c.id]?.finding==="Dealer issue — correctable"&&!S.review.results[c.id].corrected)){toast("Verify the first correction before closing this review.");return;}if(result==="Pending review"){toast("Review all active cases first.");return;}S.review.outcome=result;S.review.finalized=true;S.review.consecutive=result==="Verified — Meets standard"?Math.min(2,S.review.priorConsecutive+1):result==="Insufficient evidence"?S.review.priorConsecutive:0;render();toast("Review finalized: "+result);}
+function reviewScenario(){if(S.role!=="channel")return;openDrawer("Review scenario",'<p class="hint" style="margin-bottom:15px">Choose a separate evidence set for testing the review rules. This resets findings, not customer records; sampled results do not describe all customers.</p>'+select("scenario","Evidence set",["Escalated repeat issue","Routine review"],"Escalated repeat issue"),"Start review",f=>{S.review={...REVIEW_INITIAL,priorConsecutive:1,results:{},finalized:false,approved:false,escalated:f.get("scenario")==="Escalated repeat issue",recovered:false};closeDrawer();render();toast("Review opened.");});}
+function verifyCorrection(){if(S.role!=="channel"||S.review.finalized)return;const r=S.records.find(x=>x.id==="DB-001"),finding=S.review.results["QA-102"];if(!finding||!r||!r.history.some(h=>h.note.toLowerCase().includes("verified call attempt"))||!r.due||Date.parse(r.due)<=Date.now()){toast("Customer record needs a verified call-attempt note and a future follow-up deadline.");return;}finding.corrected=true;S.review.outcome=reviewOutcome();closeDrawer();render();toast("Correction verified.");}
+function promote(){if(S.role!=="channel"||S.currentTier>=2||!S.review.finalized||S.review.outcome!=="Verified — Meets standard"||S.review.consecutive<2||classify(S.profile)<S.currentTier+1){toast("Promotion criteria are not yet met.");return;}S.requestHistory=S.requestHistory||[];S.requestHistory.push({tier:S.currentTier+1,decision:"Approve promotion",decisionReason:"Capability and two consecutive verified reviews met",decidedAt:new Date().toISOString(),by:roleName()});S.review.rewardTerms={...rewardTerms()};S.currentTier++;S.review.approved=true;S.requested=null;render();toast("Promotion approved.");}
+
+function render(){
+ saveState();renderNav();$("content").innerHTML=({network:networkPage,overview,customers:()=>customers(false),tasks:()=>customers(true),settings:profile,partnership,finance:financial,performance,reviews}[page]||overview)();document.title=navName(page)+" | Dat Bike Partner Hub";if(S.activeDealer!=="DB-TP-001"&&page!=="network"){$("content").innerHTML=$("content").innerHTML.replaceAll("Tan Phu EV Store",esc(dealerName())).replaceAll("DB-TP-001",esc(S.activeDealer));}renderContext();
+ if(page==="tasks"||page==="customers"){updateTable();$("search").addEventListener("input",e=>{filter=e.target.value;updateTable(true)});$("statusFilter").addEventListener("change",e=>{statusFilter=e.target.value;updateTable(true)});$("modelFilter").addEventListener("change",e=>{modelFilter=e.target.value;updateTable(true)});$("sourceFilter").addEventListener("change",e=>{sourceFilter=e.target.value;updateTable(true)});}
+ if(page==="finance")bindFinance();
+}
+function routePath(){return "#"+page+(page==="reviews"?"/"+rewardTab:page==="settings"?"/"+profileTab:"");}
+function syncRoute(push=false){if(!window.location||!window.history)return;const path=routePath();if(window.location.hash!==path){try{window.history[push?"pushState":"replaceState"](null,"",path)}catch(e){window.location.hash=path;}}}
+function allowedPage(p){return groups().some(g=>g[1].includes(p));}
+function readRoute(){const parts=(window.location?.hash||"").slice(1).split("/");return {page:allowedPage(parts[0])?parts[0]:"overview",tab:parts[1]||""};}
+function setMobileMenu(open,restoreFocus=false){
+ const sidebar=$("sidebar"),button=$("mobileMenu"),overlay=$("mobileOverlay");
+ const wasOpen=sidebar.classList.contains("open");
+ const isMobile=window.matchMedia("(max-width:620px)").matches;
+ open=Boolean(open&&isMobile);
+ sidebar.classList.toggle("open",open);
+ overlay.hidden=!open;
+ button.setAttribute("aria-expanded",String(open));
+ button.setAttribute("aria-label",open?"Close navigation":"Open navigation");
+ if(wasOpen&&!open&&restoreFocus&&isMobile)button.focus();
+}
+function navigate(p,fromHistory=false,tab=""){if(!allowedPage(p))p="overview";custPage=1;custMonth="";stageFilter="";mobileFiltersOpen=false;perfMonth="";scorePeriod=p==="performance"?periodKey():"";scoreWindow="all";page=p;filter="";statusFilter="";modelFilter="";sourceFilter="";if(p==="reviews"){rewardContext=S.role+":"+S.activeDealer;rewardTab=tab||"summary";}if(p==="settings")profileTab=tab==="assessment"?"assessment":"overview";setMobileMenu(false);render();syncRoute(!fromHistory);window.scrollTo(0,0);}
+function restoreRoute(){const route=readRoute();navigate(route.page,true,route.tab);}
+window.addEventListener?.("hashchange",()=>{if(window.location.hash!==routePath()){if($("drawerRoot").innerHTML)closeDrawer();restoreRoute();}});
+function toast(s){$("toast").textContent=s;$("toast").hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").hidden=true,2800)}
+function field(id,label,value,type="text",extra="",required=true){return '<div class="field"><label for="'+id+'">'+esc(label)+'</label><input id="'+id+'" name="'+id+'" type="'+type+'" value="'+esc(value)+'" '+extra+(required?' required':'')+'></div>'}
+function select(id,label,options,value){return '<div class="field"><label for="'+id+'">'+esc(label)+'</label><select id="'+id+'" name="'+id+'" '+(options.includes("")?"":"required")+'>'+options.map(x=>'<option value="'+esc(x)+'" '+(String(x)===String(value)?"selected":"")+'>'+esc(x||"Unassigned")+'</option>').join("")+'</select></div>'}
+function openDrawer(title,body,submitLabel,onSubmit){
+ drawerReturn=document.activeElement;
+ $("drawerRoot").innerHTML='<div class="drawer-back" data-action="backdrop"><section class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle"><div class="drawer-head"><h2 id="drawerTitle">'+esc(title)+'</h2><button class="close" data-action="close" aria-label="Close">'+icon("close")+'</button></div><form id="drawerForm" style="display:flex;flex-direction:column;min-height:0;flex:1"><div class="drawer-body">'+body+'</div><div class="drawer-foot">'+btn("Close","close")+(submitLabel?'<button class="btn primary" type="submit">'+esc(submitLabel)+'</button>':"")+'</div></form></section></div>';
+ document.body.style.overflow="hidden";$("drawerForm").addEventListener("submit",e=>{e.preventDefault();if(onSubmit)onSubmit(new FormData(e.target))});$("drawerRoot").querySelector(".close").focus();
+}
+function closeDrawer(){$("drawerRoot").innerHTML="";document.body.style.overflow="";if(drawerReturn&&drawerReturn.isConnected)drawerReturn.focus();}
+function editProfile(){if(S.role==="sales")return;
+ const d=S.profile;openDrawer("Edit dealer profile",'<div class="form-grid">'+field("region","Location",d.region,"text",'maxlength="100"')+select("market","Local market potential",["Low","Moderate","High"],d.market)+field("capital","Available investment (M VND)",d.capital,"number",'min="0" max="100000"')+field("area","Showroom area (m²)",d.area,"number",'min="1" max="10000"')+field("years","Retail experience (years)",d.years,"number",'min="0" max="100"')+select("ev","EV retail capability",["New to EVs","Established","Advanced"],d.ev)+field("sales","Expected monthly sales",d.sales,"number",'min="0" max="200"')+'</div>',"Save changes",f=>{S.profile={region:f.get("region"),market:f.get("market"),capital:Number(f.get("capital")),area:Number(f.get("area")),years:Number(f.get("years")),ev:f.get("ev"),sales:Number(f.get("sales"))};S.sales=S.profile.sales;closeDrawer();render();toast("Dealer profile updated.")});
+}
+function requestTier(){if(S.role==="sales"||S.role==="channel")return;
+ openDrawer("Request tier change",'<div class="form-grid">'+select("requested","Requested tier",TIER_NAMES,TIER_NAMES[classify(S.profile)])+'<div class="field full"><label for="reason">Business reason</label><textarea id="reason" name="reason" required maxlength="300" placeholder="Explain the reason for the change."></textarea></div></div><p class="hint" style="margin-top:16px">The current partnership remains unchanged until the request is reviewed.</p>',"Submit request",f=>{const i=TIER_NAMES.indexOf(f.get("requested"));if(i===S.currentTier){toast("This is already the current tier.");return;}if(!String(f.get("reason")).trim()){toast("Enter a business reason.");return;}S.requested={tier:i,reason:String(f.get("reason")).trim(),status:"Pending review",at:new Date().toISOString()};closeDrawer();render();toast("Tier request saved for review.");});
+}
+function lead(id){
+ const r=visibleRecords().find(x=>x.id===id);if(!r)return;const canEdit=S.role!=="channel"&&r.stage!==6;
+ const options=["Waiting","Overdue","Missed appointment","Unassigned","Stopped","Completed"];
+ openDrawer(r.name||r.id,'<div class="small muted">'+esc(r.id)+' · '+esc(r.model)+'</div><div style="margin:15px 0">'+status(effectiveStatus(r))+'</div><div style="margin-bottom:22px"><h3>Customer information</h3>'+row("Full name",r.name||r.id)+row("Age",r.customerAge?r.customerAge+" years":"Not recorded")+row("Contact reference",r.contact||"Not recorded")+row("Follow-up permission",r.permission||"Not recorded")+row("Created by",r.createdBy||r.history?.at(-1)?.by||"Not recorded")+row("Address",r.address||"Not recorded")+row("Discovery source",r.source)+row("Contact channel",r.channel)+row("Customer need",r.need||"Not recorded")+row("Created",fmtDate(r.createdAt))+(r.stage===6?row("Transaction",r.saleRef||"—")+row("Purchase date",fmtDate(r.purchasedAt))+row("Net sales value",finMoney(r.saleValue)):"")+row("Payment preference",r.payment||"Undecided")+row("Purchase timeframe",r.timeframe||"Exploring options")+row("Preferred contact",r.preferred||r.channel)+'<p class="hint" style="margin-top:12px;white-space:pre-wrap">'+esc(r.notes||"")+'</p>'+'</div><h3 style="margin-bottom:14px">Follow-up details</h3><div class="form-grid">'+select("stage","Current stage",STAGES,STAGES[r.stage])+select("vehicleModel","Vehicle of interest",MODELS,r.model)+select("leadStatus","Follow-up status",options,effectiveStatus(r))+select("owner","Assigned to",["",...staffList()],r.owner)+select("next","Next action",["Confirm contact attempt","Contact customer","Arrange new test ride","Follow up quotation","Assign salesperson","Confirm delivery","Confirm ride appointment","Share product information","Follow up after ride","Discuss test ride","Schedule follow-up","No further action"],r.next||"No further action")+select("stopReason","Stop reason",["","Customer chose not to continue","Unable to contact after attempts","No suitable demo vehicle"],r.stopReason||"")+select("contactOutcome","Contact outcome",OUTCOMES,r.contactOutcome||"Not attempted")+select("permission","Permission to follow up",["Not yet confirmed","Confirmed","Declined"],r.permission||"Not yet confirmed")+field("evidenceRef","Evidence reference (optional)",r.evidenceRef||"","text",'maxlength="80"',false)+dateField("due","Next action deadline",r.due)+dateField("appointment","Test ride appointment",r.appointment)+noteField("activityNote","Activity / outcome note")+'</div>'+(r.id==="DB-001"&&r.stage===1?'<div class="callout">Call record: an outgoing call is recorded. Confirm the outcome before marking the customer contacted.</div>':"")+'<hr class="rule"><h3>Activity history</h3>'+(r.history.length?r.history.map(h=>'<div class="timeline-item"><span class="small muted">'+esc(fmtDate(h.at))+' · '+esc(h.by)+'</span><p>'+esc(h.note)+'</p></div>').join(""):'<p class="hint" style="margin-top:10px">No additional updates.</p>'),canEdit?"Save update":"",canEdit?f=>{
+ let stage=STAGES.indexOf(f.get("stage")),st=f.get("leadStatus"),owner=f.get("owner"),next=f.get("next"),stop=f.get("stopReason");
+ if(f.get("permission")==="Declined"&&stage!==6){st="Stopped";stop="Customer chose not to continue";}if(stage===6){if(!MODELS.slice(0,5).includes(f.get("vehicleModel"))){toast("Confirm a vehicle model before completing a purchase.");return;}if(!owner){toast("Assign a sales owner before completing a purchase.");return;}st="Completed";}if(st==="Completed"&&stage!==6){toast("Only a completed purchase can close as completed.");return;}
+ if(st==="Stopped"&&!stop){toast("Select a reason for stopping the record.");return;}
+ if(["Waiting","Overdue","Missed appointment"].includes(st)&&(!owner||next==="No further action")){toast("Assign an owner and next action for open records.");return;}
+ if(st==="Unassigned"&&owner){st="Waiting";if(next==="No further action"){toast("Select a next action.");return;}}
+ if(st==="Waiting"&&stage===0)stage=1;const due=f.get("due")?new Date(f.get("due")).toISOString():null,appointment=f.get("appointment")?new Date(f.get("appointment")).toISOString():null;if(["Waiting","Overdue","Missed appointment"].includes(st)&&!due){toast("Set a follow-up deadline.");return;}if(stage===3&&!appointment){toast("Set the test ride appointment.");return;}if(st==="Waiting"&&due&&Date.parse(due)<Date.now())st="Overdue";if(st==="Overdue"&&due&&Date.parse(due)>Date.now())st="Waiting";if(!owner&&st!=="Stopped"&&st!=="Completed")st="Unassigned";
+ Object.assign(r,{_changed:true,model:MODELS.includes(f.get("vehicleModel"))?f.get("vehicleModel"):r.model,permission:f.get("permission")||r.permission||"Not yet confirmed",contactOutcome:f.get("contactOutcome"),evidenceRef:String(f.get("evidenceRef")||"").trim(),stage,status:st,owner,next:st==="Completed"?"":st==="Stopped"?stop:next,stopReason:st==="Stopped"?stop:"",age:0,updatedAt:new Date().toISOString(),due:["Completed","Stopped"].includes(st)?null:due,appointment,booked:r.booked||stage===3});
+ if(stage===4&&!r.rideCompletedAt)r.rideCompletedAt=new Date().toISOString();if(stage===5&&!r.depositAt)r.depositAt=new Date().toISOString();if(stage===6)ensureSale(r);r.history.unshift({at:new Date().toISOString(),by:roleName(),outcome:r.contactOutcome,evidenceRef:r.evidenceRef,note:STAGES[stage]+" · "+st+(String(f.get("activityNote")||"").trim()?" — "+String(f.get("activityNote")).trim():"")});closeDrawer();render();toast("Customer record updated.");
+ }:null);
+ if(!canEdit)$("drawerForm").querySelectorAll("input,select,textarea").forEach(x=>x.disabled=true);
+}
+function newLead(){
+ if(S.role==="channel")return;
+ const id="DB-"+String(Math.max(...S.records.map(r=>Number(r.id.slice(3))||0),...(S.deletedIds||[]).map(id=>Number(id.slice(3))||0),0)+1).padStart(3,"0");
+ const core='<p class="hint" style="margin-bottom:14px">Record the enquiry, salesperson and next action. Customer reference: '+id+'</p><div class="form-grid">'+
+ field("customerName","Customer name / reference","","text",'maxlength="80"')+
+ field("contact","Contact reference (masked)","","text",'placeholder="090 123 45XX" pattern="0[0-9]{2} [0-9]{3} [0-9]{2}[Xx]{2}" maxlength="12"',false)+
+ select("source","Discovery source",SOURCES,"Other / unknown")+select("channel","Contact channel",CHANNELS,"Phone")+
+ select("model","Vehicle of interest",MODELS,"Undecided")+select("need","Customer need",NEEDS,"Product consultation")+
+ select("owner","Assigned salesperson",S.role==="sales"?["Trần Quốc Bảo"]:["",...staffList()],S.role==="sales"?"Trần Quốc Bảo":"")+
+ dateField("due","First follow-up deadline",new Date(Date.now()+24*HOURS).toISOString())+
+ select("permission","Permission to follow up",["Confirmed","Not yet confirmed","Declined"],"Not yet confirmed")+
+ '<div class="field full"><label>Preferred dealership</label><p class="small muted">'+esc(dealerName())+'</p></div>'+noteField("notes","Enquiry / next action note")+'</div>';
+ const optional='<details class="lead-optional"><summary>Additional customer details (optional)</summary><div class="form-grid" style="margin-top:12px">'+field("customerAge","Age","","number",'min="18" max="100"',false)+field("address","Address","","text",'maxlength="120"',false)+select("payment","Payment preference",PAYMENTS,"Undecided")+select("timeframe","Purchase timeframe",TIMEFRAMES,"Exploring options")+select("preferred","Preferred contact",CHANNELS,"Phone")+'</div></details>';
+ openDrawer("New lead",core+optional,"Create lead",f=>{
+ const name=String(f.get("customerName")||"").trim(),contact=String(f.get("contact")||"").trim().toUpperCase(),owner=S.role==="sales"?"Trần Quốc Bảo":String(f.get("owner")||""),need=f.get("need"),channel=f.get("channel"),permission=f.get("permission");
+ if(!name){toast("Enter a customer name or reference.");return;}
+ if(contact&&!/^0[0-9]{2} [0-9]{3} [0-9]{2}XX$/.test(contact)){toast("Use the masked contact format.");return;}
+ if(contact&&S.records.some(r=>String(r.contact||"").toUpperCase()===contact)){toast("Matching contact reference found. Check the existing customer first.");return;}
+ if(owner&&!staffList().includes(owner)){toast("Select a valid salesperson.");return;}
+ const stage=need==="Immediate test ride"?4:owner?1:0;
+ if(stage===4&&(channel!=="Walk-in"||!owner)){toast("A completed walk-in ride needs an assigned salesperson.");return;}
+ if(!["Confirmed","Not yet confirmed","Declined"].includes(permission)){toast("Record follow-up permission.");return;}
+ const stopped=permission==="Declined",stopReason=stopped?"Customer chose not to continue":"",next=stopped?stopReason:stage===4?"Follow up after ride":owner?"Contact customer":"Assign salesperson";
+ const now=new Date().toISOString(),dueRaw=f.get("due"),due=dueRaw&&Number.isFinite(Date.parse(dueRaw))?new Date(dueRaw).toISOString():new Date(Date.now()+24*HOURS).toISOString();
+ S.records.push({_changed:true,id,name,contact,customerAge:f.get("customerAge")?Number(f.get("customerAge")):null,address:String(f.get("address")||"").trim(),source:f.get("source"),channel,model:f.get("model"),need,payment:f.get("payment")||"Undecided",timeframe:f.get("timeframe")||"Exploring options",preferred:f.get("preferred")||channel,permission,preferredDealer:S.activeDealer,notes:String(f.get("notes")||""),createdAt:now,updatedAt:now,createdBy:roleName(),due:stopped?null:due,appointment:null,stage,status:stopped?"Stopped":owner?"Waiting":"Unassigned",owner,next,age:0,history:[{at:now,by:roleName(),note:"Enquiry recorded · "+need+" · follow-up permission: "+permission}],booked:false,rideCompletedAt:stage===4?now:null,stopReason});
+ closeDrawer();render();toast(name+" added.");
+ });
+}
+document.addEventListener("click",e=>{
+ const el=e.target.closest("[data-action]");if(!el)return;const a=el.dataset.action;
+ if(a==="backdrop"){if(e.target===el)closeDrawer();return}
+ if(handleExtendedAction(a))return;if(a.startsWith("go:"))navigate(a.slice(3));else if(a.startsWith("lead:"))lead(a.slice(5));else if(a.startsWith("customerMenu:"))customerMenu(a.slice(13));else if(a.startsWith("deleteCustomer:"))deleteCustomer(a.slice(15));else if(a.startsWith("profiletab:")){profileTab=a.slice(11);render();syncRoute(true)}else if(a.startsWith("finance:")){S.financeTier=Number(a.slice(8));navigate("finance")}else if(a.startsWith("audit:"))auditCase(a.slice(6));else if(a.startsWith("auditCustomer:")){closeDrawer();lead(a.slice(14));}else if(a==="verifyCorrection")verifyCorrection();else if(a==="recoverEvidence"){if(S.role==="channel"&&!S.review.finalized){S.review.recovered=true;delete S.review.results["QA-103"];S.review.outcome=reviewOutcome();auditCase("QA-103");}}else if(a==="finalize")finalizeReview();else if(a==="reviewScenario")reviewScenario();else if(a==="promote")promote();else if(a==="costs")editCosts();else if(a==="edit")editProfile();else if(a==="request")requestTier();else if(a==="new")newLead();else if(a==="close")closeDrawer();else if(a==="menu")setMobileMenu(!$("sidebar").classList.contains("open"));else if(a==="dismissMenu")setMobileMenu(false,true);else if(a==="toggleFilters"&&(page==="customers"||page==="tasks")){mobileFiltersOpen=!mobileFiltersOpen;syncCustomerFilterUI();}else if(a==="reset"){S=initialState();closeDrawer();navigate("overview");toast("Workspace reset.")}
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeDrawer();setMobileMenu(false,true)}if(e.key==="Tab"&&$("drawerRoot").innerHTML){const nodes=[...$("drawerRoot").querySelectorAll("button:not(:disabled),input:not(:disabled),select:not(:disabled),textarea:not(:disabled)")];if(nodes.length&&e.shiftKey&&document.activeElement===nodes[0]){e.preventDefault();nodes.at(-1).focus()}else if(nodes.length&&!e.shiftKey&&document.activeElement===nodes.at(-1)){e.preventDefault();nodes[0].focus()}}});
+$("role").addEventListener("change",e=>{S.role=e.target.value;if(S.role!=="channel")switchDealer("DB-TP-001",false);navigate(S.role==="channel"?"network":"overview")});
+$("mobileMenu").innerHTML=icon("menu");
+window.addEventListener("resize",()=>{if(!window.matchMedia("(max-width:620px)").matches)setMobileMenu(false);});
+
+function appointments(rs){
+ const upcoming=rs.filter(r=>r.stage===3&&r.appointment&&Date.parse(r.appointment)>Date.now()).sort((a,b)=>Date.parse(a.appointment)-Date.parse(b.appointment));
+ return upcoming.length?'<div class="table-wrap"><table><thead><tr><th>Customer</th><th>Vehicle</th><th>Appointment</th><th>Owner</th><th></th></tr></thead><tbody>'+upcoming.slice(0,8).map(r=>'<tr><td><strong>'+esc(r.name)+'</strong></td><td>'+esc(r.model)+'</td><td>'+esc(fmtDate(r.appointment))+'</td><td>'+esc(r.owner)+'</td><td><button class="table-link" data-action="lead:'+r.id+'">Open ›</button></td></tr>').join("")+'</tbody></table></div>':'<div class="empty">No upcoming test rides.</div>';
+}
+
+function breakdown(rs){return '<div class="overview-grid" style="margin-top:18px">'+panels("Vehicle interest",'<div class="panel-body">'+MODELS.map(m=>row(m,rs.filter(r=>r.model===m).length+" customers")).join("")+'</div>')+panels("Team workload",'<div class="table-wrap"><table><thead><tr><th>Owner</th><th>Assigned</th><th>Needs attention</th><th>Purchases</th></tr></thead><tbody>'+staffList().map(o=>{const a=rs.filter(r=>r.owner===o);return '<tr><td>'+esc(o)+'</td><td>'+a.length+'</td><td>'+queue(a).length+'</td><td>'+a.filter(r=>r.stage===6).length+'</td></tr>'}).join("")+'</tbody></table></div>')+'</div>';}
+
+
+function customerDeleteBlock(r){
+ if(S.role!=="manager")return "Only the dealer manager can delete customer records.";
+ if(r.stage>=5||r.depositAt||r.purchasedAt||r.saleRef)return "Records with a deposit or completed sale must be retained.";
+ if(activeCases().some(c=>c.record===r.id)||(S.activeDealer==="DB-TP-001"&&AUDIT_CASES.some(c=>c.record===r.id)))return "This customer is linked to quality-review evidence and must be retained.";
+ return "";
+}
+function customerMenu(id){
+ const r=visibleRecords().find(x=>x.id===id);if(!r||S.role!=="manager")return;
+ const block=customerDeleteBlock(r);
+ openDrawer("Customer actions",row("Customer",r.name)+row("Reference",r.id)+'<div class="customer-action-list">'+btn("Open customer","lead:"+id)+(block?'<p class="hint">'+esc(block)+'</p>':btn("Delete customer","deleteCustomer:"+id,"danger"))+'</div>',"",null);
+}
+function deleteCustomer(id){
+ const r=visibleRecords().find(x=>x.id===id);if(!r)return;const reason=customerDeleteBlock(r);if(reason){toast(reason);return;}
+ openDrawer("Delete customer?",row("Customer",r.name)+row("Reference",r.id)+'<div class="delete-note">This permanently removes the customer record and its follow-up tasks from this local workspace. It cannot be undone.</div>',"Delete customer",()=>{
+ const current=S.records.find(x=>x.id===id);if(!current||customerDeleteBlock(current))return;
+ S.deletedIds=[...new Set([...(S.deletedIds||[]),id])];S.records=S.records.filter(x=>x.id!==id);
+ closeDrawer();render();toast("Customer deleted.");
+ });
+ const submit=$("drawerForm")?.querySelector?.('button[type="submit"]');if(submit)submit.classList.add("danger");
+}
+
+
+const SNAP_KEYS=["deletedIds","profile","currentTier","requested","records","review","sales","financeTier","costs","scenarios","requestHistory","financeInputs","financeMode","financeCustom"];
+function snapshot(){return Object.fromEntries(SNAP_KEYS.map(k=>[k,S[k]]));}
+function dealerName(){return DEALERS.find(d=>d.id===S.activeDealer)?.name||"Tan Phu EV Store";}
+function staffList(){const i=DEALERS.findIndex(d=>d.id===S.activeDealer);return i>0?NETWORK_STAFF[i-1]:OWNER;}
+function switchDealer(id,navTo=true){if(!DEALERS.some(d=>d.id===id)||id===S.activeDealer){if(navTo)navigate("overview");return;}
+ const next=getDealer(id);if(!next)return;S.dealerSnapshots[S.activeDealer]=snapshot();for(const k of SNAP_KEYS)S[k]=next[k];S.activeDealer=id;scoreSource="";scoreModel="";scorePeriod="";scoreWindow="all";if(navTo)navigate("overview");}
+function renderContext(){
+ const el=document.querySelector?.(".dealer-switch strong");if(el)el.textContent=dealerName();
+}
+let networkTier="",networkStatus="";
+function tableHTML(heads,rows){return '<div class="table-wrap"><table><thead><tr>'+heads.map(h=>'<th>'+esc(h)+'</th>').join("")+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>';}
+function tierRequestControl(){return S.role==="channel"?(S.requested?.status==="Pending review"?btn("Review tier request","decideTier","primary"):""):btn("Request tier change","request");}
+function decideTier(){
+ if(S.role!=="channel"||S.requested?.status!=="Pending review")return;
+ const q=S.requested,up=q.tier>S.currentTier,eligible=classify(S.profile)>=q.tier&&(!up||(S.review.finalized&&S.review.outcome==="Verified — Meets standard"&&S.review.consecutive>=2));
+ openDrawer("Tier request · "+dealerName(),row("Requested tier",TIER_NAMES[q.tier])+row("Business reason",q.reason)+row("Capability",classify(S.profile)>=q.tier?"Meets criteria":"Not met")+row("Quality progression",up?(eligible?"Eligible":"Not yet eligible"):"Not applicable")+select("decision","Decision",eligible?["Approve","Decline"]:["Decline","Return for review"],eligible?"Approve":"Return for review")+noteField("reason","Decision reason"),"Record decision",f=>{
+ const reason=String(f.get("reason")||"").trim(),decision=f.get("decision");if(!reason){toast("Enter a decision reason.");return;}
+ if(decision==="Approve"&&!eligible){toast("Requirements not met.");return;}
+ S.requestHistory=S.requestHistory||[];S.requestHistory.push({...q,decision,decisionReason:reason,decidedAt:new Date().toISOString(),by:roleName()});
+ if(decision==="Approve"){S.review.rewardTerms={...rewardTerms()};S.currentTier=q.tier;S.review.approved=true;}S.requested=null;closeDrawer();render();toast("Tier decision saved.");
+ });
+}
+function reviewHistoryPanel(){
+ const entries=[...(S.review.archive||[])];if(S.review.finalized&&!entries.some(x=>x.period===S.review.period))entries.push({period:S.review.period,outcome:S.review.outcome,reward:rewardStatus(),consecutive:S.review.consecutive});
+ return panels("Review periods",tableHTML(["Period","Outcome","Reward","Verified streak"],entries.map(x=>[esc(x.period),status(x.outcome),esc(x.reward),x.consecutive]).concat(S.review.finalized?[]:[[esc(S.review.period||periodKey()),status(S.review.outcome),esc(rewardStatus()),S.review.consecutive]])));
+}
+function reviewOutcome(){return incentiveAssessment().outcome;}
+function nextPeriod(p){const [y,m]=p.split("-").map(Number);return new Date(Date.UTC(y,m,1)).toISOString().slice(0,7);}
+let scoreSource="",scoreModel="",scorePeriod="",scoreWindow="all";
+function scorecardPanel(){
+ const cases=activeCases(),res=S.review.results||{},m=evidenceMetrics(cases,res),rs=visibleRecords().filter(r=>(!scoreSource||r.source===scoreSource)&&(!scoreModel||r.model===scoreModel)&&(!scorePeriod||r.createdAt?.slice(0,7)===scorePeriod)&&(scoreWindow!=="week"||Date.parse(r.createdAt)>=NOW-7*24*HOURS));
+ const ended=rs.filter(r=>r.booked&&r.appointment&&Date.parse(r.appointment)<=Date.now()),rides=ended.filter(r=>r.stage>=4).length;
+ const follow=cases.filter(c=>c.sample==="Random source sample"&&c.followup&&res[c.id]&&res[c.id].finding!=="Insufficient evidence");
+ const timely=follow.filter(c=>c.followup==="On time").length;
+ const percent=(n,d)=>d?Math.round(n/d*100)+"% ("+n+"/"+d+")":"Not measurable";
+ return '<div style="margin-top:18px">'+panels("Scorecard & Audit · "+esc(S.review.period||periodKey()),'<div class="panel-body"><h3 style="margin-bottom:12px">Independent audit sample · full review scope</h3>'+incentiveMetricRows(incentiveCurrent())+row("Insufficient evidence",m.unknown+" assessed cases")+row("Awaiting assessment",m.unreviewed+" cases")+row("Random / targeted samples",m.random+" / "+m.targeted)+row("Source-to-system checks",cases.filter(c=>c.direction==="Source → record"&&res[c.id]).length+" assessed")+row("System-to-source checks",cases.filter(c=>c.direction==="Record → source"&&res[c.id]).length+" assessed")+row("Verified missing records",cases.filter(c=>c.direction==="Source → record"&&c.matched===false&&["Brand-side issue","Dealer issue — correctable","Dealer issue — repeated / expired"].includes(res[c.id]?.finding)).length+" identified")+(S.role==="channel"?'<div class="head-actions" style="margin:10px 0">'+btn("Open audit evidence","reviewPage:evidence","ghost")+'</div>':'<p class="hint">Dat Bike assesses independent source evidence in the Quality &amp; Incentives workspace.</p>')+'<hr class="rule"><h3 style="margin-bottom:12px">Recorded customer cohort</h3><div class="filters score-filters"><select id="scoreWindow" aria-label="Cohort window"><option value="all" '+(scoreWindow==="all"?"selected":"")+'>All dates</option><option value="week" '+(scoreWindow==="week"?"selected":"")+'>Last 7 days</option></select><select id="scorePeriod" aria-label="Customer creation period"><option value="">All creation months</option>'+[...new Set(visibleRecords().map(r=>r.createdAt?.slice(0,7)).filter(Boolean))].sort().map(x=>'<option '+(scorePeriod===x?"selected":"")+'>'+esc(x)+'</option>').join("")+'</select><select id="scoreSource" aria-label="Source"><option value="">All sources</option>'+SOURCES.map(x=>'<option '+(scoreSource===x?"selected":"")+'>'+esc(x)+'</option>').join("")+'</select><select id="scoreModel" aria-label="Vehicle"><option value="">All models</option>'+MODELS.map(x=>'<option '+(scoreModel===x?"selected":"")+'>'+esc(x)+'</option>').join("")+'</select></div>'+row("Recorded customers",rs.length)+row("Booked rides completed · due cohort",percent(rides,ended.length))+row("Open operational exceptions",queue(rs).length)+row("Waiting",rs.filter(r=>effectiveStatus(r)==="Waiting").length)+row("Overdue",rs.filter(r=>effectiveStatus(r)==="Overdue").length)+row("Missed appointment",rs.filter(r=>effectiveStatus(r)==="Missed appointment").length)+row("Unassigned",rs.filter(r=>effectiveStatus(r)==="Unassigned").length)+row("Stopped customers",rs.filter(r=>r.status==="Stopped").length)+[...new Set(rs.filter(r=>r.status==="Stopped").map(r=>r.stopReason||"Unknown"))].map(reason=>row(reason,rs.filter(r=>r.status==="Stopped"&&(r.stopReason||"Unknown")===reason).length+" records")).join("")+'<p class="hint" style="margin-top:12px">Independent source coverage excludes brand-controlled omissions. Targeted findings are not extrapolated to the dealership. No independent walk-in source means coverage is not measurable for that channel. Booked-ride cohort excludes immediate walk-ins and records without an appointment date.</p></div>')+'</div>';
+}
+function auditCase(id){
+ const c=activeCases().find(x=>x.id===id);if(!c)return;
+ const existing=S.review.results[id],editable=S.role==="channel"&&!S.review.finalized,recovered=id==="QA-103"&&S.review.recovered;
+ const source=recovered?"Recovered original Zalo thread matches consultation and customer reference.":c.source;
+ const expected=recovered?"Verified — no violation":c.expected;
+ const evidence='<div class="audit-evidence"><h3>Original source</h3><p>'+esc(source)+'</p></div><div class="audit-evidence"><h3>System record at sampling</h3><p>'+esc(c.system)+'</p></div>';
+ openDrawer(c.title,'<p class="small muted">'+esc(c.sample)+' · '+esc(auditDirectionLabel(c.direction))+'</p>'+evidence+(editable?select("finding","Classification",["",...AUDIT_FINDINGS],existing?.finding||"")+noteField("reviewNote","Evidence / decision note",existing?.note||""):"")+
+ (existing?'<div class="audit-evidence">'+row("Finding",existing.finding)+row("Decision note",existing.note)+'<p>'+esc(c.action)+'</p></div>':"")+
+ (S.review.actions?.[id]?btn("Open corrective action","correction:"+id,"primary"):"")+
+ (editable&&id==="QA-103"&&!recovered?btn("Review recovered source","recoverEvidence"):""),
+ editable?"Save finding":"",editable?f=>{
+ const finding=f.get("finding"),note=String(f.get("reviewNote")||"").trim();if(!note){toast("Enter evidence note.");return;}if(finding!==expected){toast("Finding is not supported by the supplied source. Recheck the evidence.");return;}
+ S.review.results[id]={finding,note,at:new Date().toISOString(),by:roleName()};
+ if(["Dealer issue — correctable","Dealer issue — repeated / expired","Brand-side issue"].includes(finding)&&!S.review.actions[id]){
+ S.review.actions[id]={owner:finding==="Brand-side issue"?"Dat Bike channel team":S.records.find(r=>r.id===c.record)?.owner||"Dealer manager",deadline:new Date(Date.now()+48*3600000).toISOString(),requirement:c.action,status:"Assigned",submission:null,lateRepeat:finding==="Dealer issue — repeated / expired"};
+ }
+ S.review.outcome=reviewOutcome();closeDrawer();render();toast("Finding recorded.");
+ }:null);
+}
+function correction(id){
+ const a=S.review.actions?.[id],c=activeCases().find(x=>x.id===id);if(!a||!c)return;
+ const channel=S.role==="channel",brand=a.owner==="Dat Bike channel team",record=S.records.find(r=>r.id===c.record);
+ const canSubmit=a.status!=="Verified"&&(brand?channel:S.role==="manager"||S.role==="sales"&&a.owner===roleName());
+ const canVerify=channel&&a.status==="Submitted";
+ const info=row("Assigned to",a.owner)+row("Deadline",fmtDate(a.deadline))+row("Status",a.status)+'<div class="audit-evidence"><p>'+esc(a.requirement)+'</p></div>'+
+ (a.submission?row("Evidence reference",a.submission.ref)+row("Correction outcome",a.submission.outcome)+row("Submission note",a.submission.note)+row("Submitted",fmtDate(a.submission.at)):"")+
+ (record?row("Current record",record.name+" · "+STAGES[record.stage])+row("Current contact outcome",record.contactOutcome||"Not recorded")+row("Next deadline",fmtDate(record.due)):"");
+ const form=canVerify?select("decision","Verification decision",["Verify correction","Return for revision"],"Verify correction")+noteField("note","Verification note"):canSubmit?select("outcome","Correction outcome",id==="QA-102"?["Recorded call attempt","Recorded confirmed consultation"]:c.requiredRef?["Correction and source evidence submitted"]:["Routed enquiry","Remediation plan submitted"],id==="QA-102"?"Recorded call attempt":c.requiredRef?"Correction and source evidence submitted":brand?"Routed enquiry":"Remediation plan submitted")+field("reference","Evidence reference","","text",'maxlength="80"')+noteField("note","Correction note"):"";
+ openDrawer("Corrective action · "+id,info+form+(record&&!channel?btn("Open customer","auditCustomer:"+record.id):""),canVerify?"Save verification":canSubmit?"Submit correction":"",(canVerify||canSubmit)?f=>{
+ const note=String(f.get("note")||"").trim();if(!note){toast("Add a note.");return;}
+ if(canVerify){if(f.get("decision")==="Verify correction"){if(id==="QA-102"&&(!record||record.contactOutcome!=="Attempted — outcome unknown"||record.evidenceRef!=="CALL-1127-04"||!record.due||Date.parse(record.due)<=Date.now()||a.submission.ref!=="CALL-1127-04")){toast("Match the verified call attempt, original call reference and future follow-up deadline.");return;}if(c.requiredRef&&a.submission.ref!==c.requiredRef){toast("Match the original source reference before verifying.");return;}a.status="Verified";a.verifiedAt=new Date().toISOString();a.verifiedBy=roleName();a.verificationNote=note;}else {a.status="Returned";a.verificationNote=note;}}
+ else{const ref=String(f.get("reference")||"").trim();if(!ref){toast("Enter an evidence reference.");return;}if(c.requiredRef&&ref!==c.requiredRef){toast("Use the original evidence reference: "+c.requiredRef);return;}a.submission={ref,note,outcome:f.get("outcome"),at:new Date().toISOString(),by:roleName()};a.status="Submitted";}
+ if(!S.review.finalized)S.review.outcome=reviewOutcome();closeDrawer();render();toast("Corrective action updated.");
+ }:null);
+}
+function verifyCorrection(){correction("QA-102");}
+function handleExtendedAction(a){
+ if(a.startsWith("reviewPage:")){if(S.role!=="sales"){const requested=a.slice(11);navigate("reviews",false,requested==="growth"&&S.role==="channel"?"summary":requested);}return true;}
+ if(a.startsWith("dealer:")){if(S.role==="channel")switchDealer(a.slice(7));return true;}
+ if(a.startsWith("custPage:")){custPage=Number(a.slice(9));updateTable();return true;}if(a.startsWith("rewardTab:")){rewardTab=a.slice(10);render();syncRoute(true);return true;}if(a==="approveReward"){approveReward();return true;}if(a==="decideTier"){decideTier();return true;}
+ if(a.startsWith("correction:")){correction(a.slice(11));return true;}
+ if(a.startsWith("scenario:")){scenarioEdit(Number(a.slice(9)));return true;}
+ if(a==="resetFinance"){resetFinance();return true;}if(a==="networkFinanceBudget"){editNetworkBudget();return true;}
+ return false;
+}
+document.addEventListener("change",e=>{if(e.target.id==="netTier"){networkTier=e.target.value;render()}if(e.target.id==="netStatus"){networkStatus=e.target.value;render()}if(e.target.id==="scoreSource"){scoreSource=e.target.value;render()}if(e.target.id==="scoreModel"){scoreModel=e.target.value;render()}if(e.target.id==="scorePeriod"){scorePeriod=e.target.value;render()}if(e.target.id==="scoreWindow"){scoreWindow=e.target.value;render()}});
+
+const ROUTINE_CASES=[
+ {id:"QA-R01",direction:"Source → record",sample:"Random source sample",title:"Quotation enquiry",source:"Original dealer phone reference CALL-R01: customer requested a quote and consented to contact. Follow-up deadline 10:00; response logged 09:40.",system:"Matching quotation enquiry, contact reference and timely follow-up recorded.",expected:"Verified — no violation",action:"Retain record.",responsibility:"Dealer",eligible:true,matched:true,followup:"On time"},
+ {id:"QA-R02",direction:"Record → source",sample:"Random record sample",title:"Confirmed ride appointment",source:"Original customer message confirms a test ride and the scheduled date.",system:"Matching appointment and customer reference recorded.",expected:"Verified — no violation",action:"Retain record.",responsibility:"Dealer"},
+ {id:"QA-R03",direction:"Source → record",sample:"Random source sample",title:"Matched showroom enquiry",source:"Independent reception register records eligible showroom enquiry and contact permission; response before deadline confirmed.",system:"Matching enquiry and follow-up recorded.",expected:"Verified — no violation",action:"Retain record.",responsibility:"Dealer",eligible:true,matched:true,followup:"On time"}
+];
+
+// All amounts are illustrative million VND, excluding VAT.
+const FIN_DEFAULTS=[
+ {price:35.5,acquisition:32,variable:0.5,rent:12,payroll:15,utilities:3,localMarketing:2,otherFixed:0,setup:32,reserve:30,brandTraining:2,brandMarketing:2,brandOps:2,reward:6,budget:13},
+ {price:35.5,acquisition:32,variable:0.5,rent:22,payroll:30,utilities:5,localMarketing:5,otherFixed:0,setup:74,reserve:100,brandTraining:4,brandMarketing:4,brandOps:4,reward:15,budget:30},
+ {price:35.5,acquisition:32,variable:0.5,rent:40,payroll:52,utilities:8,localMarketing:10,otherFixed:0,setup:168,reserve:240,brandTraining:7,brandMarketing:8,brandOps:7,reward:25,budget:50}
+];
+const FIN_GROUPS=[["Unit economics",[["price","Average net selling price"],["acquisition","Vehicle acquisition cost"],["variable","Other variable cost / sale"]]],["Monthly operating costs",[["rent","Rent"],["payroll","Payroll"],["utilities","Utilities & administration"],["localMarketing","Local marketing"],["otherFixed","Other fixed costs"]]],["Opening funding",[["setup","Showroom fit-out & setup"],["reserve","Opening cash reserve"]]],["Brand support",[["brandTraining","Training allocation"],["brandMarketing","Marketing allocation"],["brandOps","Operational support"],["reward","Maximum quality incentive / review period"],["budget","Allocated monthly brand budget"]]]];
+const FIN_KEYS=FIN_GROUPS.flatMap(g=>g[1].map(x=>x[0]));
+const fm=n=>Number.isFinite(n)?new Intl.NumberFormat("en-US",{maximumFractionDigits:2}).format(Math.abs(n)):"—";
+const finMoney=n=>Number.isFinite(n)?(n<0?"−":"")+fm(n)+" M VND":"—";
+const finRound=n=>Math.round((n+Number.EPSILON)*100)/100;
+const finQty=v=>Math.max(0,Math.min(200,Math.round(Number(v)||0)));
+function financeInputs(i,state=S){
+ const saved=state.financeInputs?.[i]||{},out={...FIN_DEFAULTS[i]};
+ for(const k of FIN_KEYS)if(typeof saved[k]==="number"&&Number.isFinite(saved[k])&&saved[k]>=0)out[k]=saved[k];
+ return out;
+}
+function calculateFinance(i,sales,p){
+ const tier=PACKAGES[i],units=finQty(sales),fixed=finRound(p.rent+p.payroll+p.utilities+p.localMarketing+p.otherFixed);
+ const unitGross=finRound(p.price-p.acquisition),margin=finRound(unitGross-p.variable);
+ const revenue=finRound(units*p.price),cogs=finRound(units*p.acquisition),gross=finRound(revenue-cogs);
+ const variableCost=finRound(units*p.variable),contribution=finRound(gross-variableCost),profit=finRound(contribution-fixed);
+ const inventory=finRound(tier.stock*p.acquisition),demo=finRound(tier.demo*p.acquisition),working=finRound(inventory+p.reserve),funding=finRound(working+demo+p.setup);
+ const breakEven=margin>0?Math.max(0,Math.ceil(fixed/margin-1e-9)):null;
+ const support=finRound(p.brandTraining+p.brandMarketing+p.brandOps),brandTotal=finRound(support+p.reward);
+ const projection=Array.from({length:13},(_,month)=>({month,cash:finRound(p.reserve+month*profit)}));
+ return {units,fixed,unitGross,margin,revenue,cogs,gross,variableCost,contribution,profit,inventory,demo,working,funding,breakEven,support,brandTotal,budget:p.budget,budgetGap:finRound(Math.max(0,brandTotal-p.budget)),payback:profit>0?funding/profit:null,runway:profit<0?p.reserve/-profit:null,projection,yearEnd:projection[12].cash,marginPct:revenue>0?100*profit/revenue:null};
+}
+function finance(i,sales,state=S){return calculateFinance(i,sales,financeInputs(i,state));}
+function scenarioPlan(i,state=S){
+ const typical=[15,35,65],scale=Number(state.profile?.sales||0)/typical[state.currentTier??1],base=finQty(typical[i]*scale);
+ const initial={low:Math.round(base*[8/15,20/35,40/65][i]),base,high:Math.min(200,Math.round(base*[25/15,55/35,100/65][i]))},q=state.scenarios?.[i];
+ return q&&["low","base","high"].every(k=>Number.isInteger(q[k])&&q[k]>=0&&q[k]<=200)&&q.low<=q.base&&q.base<=q.high?{low:q.low,base:q.base,high:q.high}:initial;
+}
+function planVolume(i,state=S){const q=scenarioPlan(i,state),mode=state.financeMode||"base";return mode==="custom"?finQty(state.financeCustom?.[i]??q.base):q[mode]??q.base;}
+const finBreak=f=>f.breakEven===null?"Not attainable":f.breakEven+" vehicles/mo";
+const finPayback=f=>f.payback===null?"Not recovered":fm(f.payback)+" months";
+const finTone=n=>n<0?"fin-negative":n>0?"fin-positive":"";
+const finStatus=(ok,label)=>'<span class="fin-pill '+(ok?"good":"bad")+'">'+esc(label)+'</span>';
+const finRow=(label,value,cls="")=>'<div class="fin-row '+cls+'"><span>'+esc(label)+'</span><strong>'+esc(value)+'</strong></div>';
+const finNum=v=>'<span class="'+finTone(v)+'">'+esc(finMoney(v))+'</span>';
+function finRows(items){return items.map(([l,v,c])=>finRow(l,typeof v==="number"?finMoney(v):v,c||"")).join("");}
+function editCosts(){
+ const i=S.financeTier,p=financeInputs(i),tier=PACKAGES[i];
+ const body='<p class="hint">Amounts in million VND. Illustrative planning inputs, not actual commercial terms. Package inventory: '+tier.stock+' sale vehicles and '+tier.demo+' owned demo vehicles.</p>'+FIN_GROUPS.map(([label,fields])=>'<h3 style="margin:18px 0 10px">'+esc(label)+'</h3><div class="form-grid">'+fields.map(([k,l])=>field(k,l,p[k],"number",'min="0" max="100000" step="0.01"')).join("")+'</div>').join("");
+ openDrawer("Financial assumptions · "+tier.name,body,"Apply assumptions",f=>{
+ const result={};for(const k of FIN_KEYS){const raw=f.get(k),v=Number(raw);if(raw===null||raw===""||!Number.isFinite(v)||v<0||v>100000){toast("Enter valid non-negative assumptions.");return;}result[k]=finRound(v);}
+ S.financeInputs=S.financeInputs||{};S.financeInputs[i]=result;closeDrawer();render();toast("Financial assumptions updated.");
+ });
+}
+function scenarioEdit(i){
+ const q=scenarioPlan(i),body='<p class="hint" style="margin-bottom:14px">Enter achievable whole monthly sales volumes, not targets imposed by Dat Bike.</p><div class="form-grid">'+[["low","Low case"],["base","Base case"],["high","High case"]].map(([k,l])=>field(k,l,q[k],"number",'min="0" max="200" step="1"')).join("")+'</div>';
+ openDrawer("Sales assumptions · "+PACKAGES[i].name,body,"Apply scenarios",f=>{
+ const result={};for(const k of ["low","base","high"]){const raw=f.get(k),v=Number(raw);if(raw===null||raw===""||!Number.isInteger(v)||v<0||v>200){toast("Enter whole volumes from 0 to 200.");return;}result[k]=v;}
+ if(result.low>result.base||result.base>result.high){toast("Low must be ≤ base and base ≤ high.");return;}S.scenarios=S.scenarios||{};S.scenarios[i]=result;S.financeMode="base";closeDrawer();render();toast("Sales scenarios updated.");
+ });
+}
+function resetFinance(){
+ openDrawer("Reset financial plan","<p>Restore financial inputs and scenarios for this dealer only. Customer records, tier and quality reviews remain unchanged.</p>","Reset plan",()=>{S.financeInputs={};S.scenarios={};S.financeCustom={};S.financeMode="base";S.financeTier=S.currentTier;closeDrawer();render();toast("Financial assumptions restored.");});
+}
+function editNetworkBudget(){
+ if(S.role!=="channel")return;
+ openDrawer("Network monthly support budget",field("amount","Total budget (M VND)",S.networkFinanceBudget??186,"number",'min="0" max="100000" step="0.01"'),"Save budget",f=>{const raw=f.get("amount"),v=Number(raw);if(raw===null||raw===""||!Number.isFinite(v)||v<0||v>100000){toast("Enter a valid budget.");return;}S.networkFinanceBudget=finRound(v);closeDrawer();render();toast("Network budget updated.");});
+}
+
+function financial(){
+ const i=S.financeTier??S.currentTier,q=scenarioPlan(i),mode=S.financeMode||"base",v=planVolume(i);
+ const controls='<section class="panel fin-controls"><div class="panel-body"><div class="fin-controls-grid"><div class="field"><label for="financeTier">Partnership package</label><select id="financeTier">'+PACKAGES.map((p,j)=>'<option value="'+j+'" '+(j===i?"selected":"")+'>'+esc(p.name)+(j===S.currentTier?" · current":"")+'</option>').join("")+'</select></div><div class="field"><label for="financeMode">Sales scenario</label><select id="financeMode">'+[["low","Low"],["base","Base"],["high","High"],["custom","Custom"]].map(([k,l])=>'<option value="'+k+'" '+(mode===k?"selected":"")+'>'+l+'</option>').join("")+'</select></div><div class="field"><label for="salesVolume">Monthly sales <strong id="salesLabel">'+v+' vehicles</strong></label><div class="fin-volume"><input class="range" id="salesVolume" type="range" min="0" max="'+Math.max(60,v,q.high)+'" step="1" value="'+v+'"><input type="number" id="salesNumber" min="0" max="200" step="1" value="'+v+'" aria-label="Monthly sales in vehicles"></div></div></div><div class="fin-controls-foot"><span class="small muted">Low '+q.low+' · Base '+q.base+' · High '+q.high+' vehicles / month</span>'+btn("Edit sales scenarios","scenario:"+i,"ghost")+'</div></div></section>';
+ return head("Financial Planning",dealerName()+" · Investment and operating feasibility",btn("Edit assumptions","costs","primary","edit")+btn("Reset plan","resetFinance"))+
+ '<div class="finance-note">'+icon("info")+'<p><strong>Planning assumptions</strong> · Million VND, excluding VAT. Illustrative resale model, not confirmed dealer prices or commercial terms. Recorded transaction values in Performance are separate from this forecast. Quality incentives excluded from dealer operating surplus.</p></div>'+controls+'<div id="financeResults">'+financeResults()+'</div>';
+}
+function bindFinance(){
+ $("financeTier").addEventListener("change",e=>{S.financeTier=Number(e.target.value);render();});
+ $("financeMode").addEventListener("change",e=>{S.financeMode=e.target.value;render();});
+ const changeVolume=v=>{const i=S.financeTier;S.financeMode="custom";S.financeCustom=S.financeCustom||{};S.financeCustom[i]=finQty(v);$("financeMode").value="custom";$("salesLabel").textContent=S.financeCustom[i]+" vehicles";$("salesNumber").value=S.financeCustom[i];$("salesVolume").max=Math.max(60,scenarioPlan(i).high,S.financeCustom[i]);$("salesVolume").value=S.financeCustom[i];$("financeResults").innerHTML=financeResults();saveState();};
+ $("salesVolume").addEventListener("input",e=>changeVolume(e.target.value));$("salesNumber").addEventListener("change",e=>changeVolume(e.target.value));
+}
+function financeResults(){
+ const i=S.financeTier??S.currentTier,p=financeInputs(i),f=finance(i,planVolume(i)),q=scenarioPlan(i),capital=Number(S.profile.capital||0),gap=finRound(capital-f.funding);
+ const capOK=gap>=0,profitOK=f.profit>0,budgetOK=f.budgetGap===0;
+ const checks=[["Dealer funding",capOK,capOK?"Capital available":"Funding shortfall",finMoney(capital)+" available / "+finMoney(f.funding)+" required"],["Operating sustainability",profitOK,profitOK?"Positive surplus":f.profit===0?"Break-even only":"Operating loss",finMoney(f.profit)+" per month"],["Brand support capacity",budgetOK,budgetOK?"Within allocation":"Budget gap",finMoney(f.brandTotal)+" reserved / "+finMoney(p.budget)+" budget"]];
+ const metrics='<div class="metrics fin-metrics">'+metric("Monthly operating surplus",finMoney(f.profit),"chart",f.profit<0,"Before depreciation, interest & tax")+metric("Break-even volume",f.breakEven===null?"Not attainable":f.breakEven+" vehicles","check",f.breakEven===null,"Per month · operating basis")+metric("Opening funding required",finMoney(f.funding),"wallet",!capOK,capOK?"Within available capital":finMoney(-gap)+" capital gap")+metric("Simple capital recovery",finPayback(f),"clock",false,f.payback===null?"Positive surplus required":"Constant operating cash proxy")+'</div>';
+ const readiness=panels("Feasibility check",'<div class="panel-body fin-checks">'+checks.map(([l,ok,txt,detail])=>'<div><span class="small muted">'+esc(l)+'</span><strong>'+finStatus(ok,txt)+'</strong><small>'+esc(detail)+'</small></div>').join("")+'</div>','<span class="small muted">'+f.units+' vehicles / month</span>');
+ return metrics+readiness+'<div class="fin-grid fin-section">'+panels("Monthly profit & loss",pnlPanel(f,p),'<span class="small muted">'+f.units+' vehicles</span>')+panels("Opening investment & liquidity",capitalPanel(f,p,i,capital))+'</div>'+
+ '<div class="fin-section">'+scenarioTable(i,q)+'</div><div class="fin-grid fin-section">'+panels("Sales sensitivity",sensitivityPanel(i,q.base))+panels("12-month liquidity outlook",cashPanel(f,p))+'</div>'+
+ '<div class="fin-section">'+brandPanel(f,p)+'</div><div class="fin-section">'+packageComparison()+'</div>'+
+ (S.role==="channel"?'<div class="fin-section">'+portfolioPanel()+'</div>':"")+
+ '<details class="panel fin-method"><summary>Calculation methodology and limitations</summary><div class="panel-body"><p>Net revenue = whole vehicles sold × average selling price. Vehicle COGS = units sold × acquisition cost. Gross profit = revenue − COGS. Contribution = gross profit − other variable selling costs. Operating surplus = contribution − fixed costs, before depreciation, financing and tax.</p><p>Break-even = fixed operating costs ÷ positive contribution per unit, rounded up. Opening funding = opening stock + owned demo units + setup + reserve. Working capital in this model is stock plus reserve and is already included in opening funding.</p><p>Cash outlook = opening reserve + accumulated operating surplus, with full same-month payment and replenishment, constant inventory, no receivables or payables, no debt, taxes or further capital expenditure. Simple capital recovery = opening funding ÷ positive monthly operating surplus; assume stock replenishment within each month (opening stock is not a monthly sales cap). this is not discounted cash flow.</p><p>Brand support is a separate expense allocation, including a reserve for the maximum quality incentive once per monthly review (not a guaranteed payment). It is not dealer revenue, a bonus per vehicle or a measure of Dat Bike profitability. Actual costs, financing terms and budgets require pilot validation.</p></div></details>';
+}
+function pnlPanel(f,p){
+ const fixed=[["Rent",-p.rent],["Payroll",-p.payroll],["Utilities & administration",-p.utilities],["Local marketing",-p.localMarketing],["Other fixed costs",-p.otherFixed]];
+ return '<div class="panel-body fin-ledger">'+finRows([["Average selling price / unit",p.price],["Acquisition cost / unit",p.acquisition],["Contribution / unit",f.margin,finTone(f.margin)]])+'<hr class="rule">'+finRows([["Net sales revenue",f.revenue,"subtotal"],["Vehicle cost of goods sold",-f.cogs],["Gross profit",f.gross,"subtotal "+finTone(f.gross)],["Other variable selling costs",-f.variableCost],["Total contribution",f.contribution,"subtotal "+finTone(f.contribution)]])+
+ '<details class="fin-details"><summary>Fixed operating costs · '+esc(finMoney(f.fixed))+'</summary>'+finRows(fixed)+'</details>'+finRows([["Total fixed operating costs",-f.fixed],["Operating surplus / (loss)",f.profit,"fin-total "+finTone(f.profit)],["Operating surplus margin",f.marginPct===null?"—":(f.marginPct<0?"−":"")+fm(f.marginPct)+"%"]])+'</div>';
+}
+function capitalPanel(f,p,i,capital){
+ const tier=PACKAGES[i],gap=finRound(capital-f.funding),parts=[["Sale stock",f.inventory,"#e65a20"],["Demo bikes",f.demo,"#252525"],["Setup",p.setup,"#a1a1a1"],["Cash reserve",p.reserve,"#dedede"]];
+ const bar='<div class="fin-capital-bar" role="img" aria-label="Opening funding breakdown">'+parts.map(([l,v,color])=>'<span title="'+esc(l+": "+finMoney(v))+'" style="background:'+color+';width:'+(f.funding?100*v/f.funding:0)+'%"></span>').join("")+'</div><div class="fin-capital-legend">'+parts.map(([l,v,color])=>'<span><i style="background:'+color+'"></i>'+esc(l)+'</span>').join("")+'</div>';
+ return '<div class="panel-body fin-ledger">'+bar+finRows([["Sale inventory · "+tier.stock+" units",f.inventory],["Opening cash reserve",p.reserve],["Working capital subtotal",f.working,"subtotal"],["Owned demo vehicles · "+tier.demo+" units",f.demo],["Fit-out & setup",p.setup],["Total opening funding",f.funding,"fin-total"],["Available dealer capital",capital],[gap>=0?"Capital headroom":"Additional funding needed",Math.abs(gap),gap>=0?"fin-positive":"fin-negative"]])+'<p class="hint" style="margin-top:12px">Working capital is included in opening funding; demo vehicles are separate from sale stock.</p></div>';
+}
+function scenarioTable(i,q){
+ const rows=[["Low",q.low],["Base",q.base],["High",q.high]].map(([l,v])=>{const f=finance(i,v);return ['<strong>'+l+'</strong>',v,esc(finMoney(f.revenue)),esc(finMoney(f.gross)),finNum(f.profit),finNum(f.yearEnd),esc(finPayback(f))];});
+ return panels("Scenario comparison",tableHTML(["Scenario","Sales / mo","Revenue / mo","Gross profit / mo","Operating surplus / mo","Cash at month 12","Simple recovery"],rows),btn("Edit scenarios","scenario:"+i,"ghost"));
+}
+function sensitivityPanel(i,base){
+ const cases=[["−40%",Math.floor(base*.6)],["−20%",Math.floor(base*.8)],["Base",base],["+20%",Math.min(200,Math.ceil(base*1.2))]].map(([label,v])=>({label,v,f:finance(i,v)})),max=Math.max(1,...cases.map(c=>Math.abs(c.f.profit)));
+ const rows=cases.map(c=>'<div class="fin-stress-row"><div><strong>'+c.label+'</strong><small>'+c.v+' units</small></div><div class="fin-diverge"><i class="fin-zero"></i><span class="'+(c.f.profit<0?"loss":"gain")+'" style="width:'+50*Math.abs(c.f.profit)/max+'%;'+(c.f.profit<0?"right":"left")+':50%"></span></div><strong class="'+finTone(c.f.profit)+'">'+esc(finMoney(c.f.profit))+'</strong></div>').join("");
+ return '<div class="panel-body"><div class="fin-stress-head"><span>Sales change</span><span>Loss ← 0 → Surplus</span><span>Monthly result</span></div>'+rows+'<p class="hint" style="margin-top:12px">Relative to the base case. Whole vehicles; downside rounded down, upside rounded up (max 200).</p></div>';
+}
+function cashChart(f){
+ const vals=f.projection.map(x=>x.cash),min=Math.min(0,...vals),max=Math.max(1,...vals),span=max-min||1,W=440,H=154,L=57,R=12,T=12,B=26;
+ const x=m=>L+m/12*(W-L-R),y=v=>T+(max-v)/span*(H-T-B);
+ const ticks=[min,min+span/2,max].map(v=>'<line x1="'+L+'" y1="'+y(v)+'" x2="'+(W-R)+'" y2="'+y(v)+'" stroke="#e5e8eb" stroke-dasharray="3 3"/><text x="'+(L-6)+'" y="'+(y(v)+3)+'" text-anchor="end">'+esc((v<0?"−":"")+fm(v))+'</text>').join("");
+ return '<svg class="fin-cash-chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Projected cash reserve over 12 months, million VND">'+ticks+'<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(0)+'" y2="'+y(0)+'" stroke="#9ca3a9" stroke-width="1"/><polyline fill="none" stroke="'+(f.yearEnd<0?"#bd3d35":"#e65a20")+'" stroke-width="2.5" points="'+f.projection.map(v=>x(v.month)+","+y(v.cash)).join(" ")+'"/>'+[0,3,6,9,12].map(m=>'<text x="'+x(m)+'" y="'+(H-8)+'" text-anchor="middle">M'+m+'</text><circle cx="'+x(m)+'" cy="'+y(vals[m])+'" r="2.7" fill="'+(f.yearEnd<0?"#bd3d35":"#e65a20")+'" stroke="white"/>').join("")+'</svg>';
+}
+function cashPanel(f,p){
+ return '<div class="panel-body">'+cashChart(f)+finRows([["Opening cash reserve",p.reserve],["Monthly operating cash proxy",f.profit,finTone(f.profit)],["Projected reserve at month 12",f.yearEnd,"subtotal "+finTone(f.yearEnd)]])+(f.runway!==null?finRow("Cash buffer before depletion",fm(f.runway)+" months","fin-negative"):"")+'<p class="hint" style="margin-top:12px">'+(f.yearEnd<0?"Negative cash indicates additional funding needed. ":"")+'Simplified same-month collections and replenishment; excludes tax, financing and additional capital expenditure.</p></div>';
+}
+function brandPanel(f,p){
+ const left=finRows([["Training allocation",p.brandTraining],["Marketing allocation",p.brandMarketing],["Operational support",p.brandOps],["Recurring support cost",f.support,"subtotal"],["Maximum quality incentive reserve",p.reward],["Maximum monthly allocation",f.brandTotal,"fin-total"]]);
+ const right=finRows([["Allocated monthly budget",p.budget],["Support before incentive",f.support],["Budget after maximum incentive reserve",p.budget-f.brandTotal,"subtotal "+finTone(p.budget-f.brandTotal)]]);
+ const pct=Math.min(100,p.budget>0?100*f.brandTotal/p.budget:f.brandTotal>0?100:0);
+ return panels("Dat Bike · monthly support budget",'<div class="fin-grid-inner"><div class="panel-body fin-ledger">'+left+'</div><div class="panel-body fin-ledger">'+right+'<div class="fin-budget-track"><i class="'+(f.budgetGap>0?"over":"")+'" style="width:'+pct+'%"></i></div><p class="hint">'+(f.budgetGap>0?"Budget exceeded by "+esc(finMoney(f.budgetGap))+". ":"Allocation within the assumed cap. ")+'Maximum incentive is reserved per monthly review; actual entitlement is 0–100% of that allocation, subject to evidence and approval. It is not a per-vehicle payment or actual commitment.</p></div></div>');
+}
+function packageComparison(){
+ const capital=Number(S.profile.capital||0),rows=PACKAGES.map((p,i)=>{const q=scenarioPlan(i),f=finance(i,q.base);return ['<strong>'+esc(p.name)+'</strong><small>'+esc(i===S.currentTier?"Current partnership":"Alternative")+'</small>',q.low+" / "+q.base+" / "+q.high,esc(finMoney(f.funding)),finStatus(capital>=f.funding,capital>=f.funding?"Fits":"Gap"),esc(finBreak(f)),finNum(f.profit),esc(finMoney(f.brandTotal)),finStatus(!f.budgetGap,!f.budgetGap?"Fits":"Gap"),btn("Explore","finance:"+i,"ghost")];});
+ const equal=planVolume(S.financeTier),equalRows=PACKAGES.map((p,i)=>{const f=finance(i,equal);return [esc(p.name),equal,esc(finMoney(f.revenue)),esc(finMoney(f.contribution)),esc(finMoney(f.fixed)),finNum(f.profit)];});
+ const a=tableHTML(["Package","Low / base / high","Opening funding","Capital","Break-even","Base surplus / mo","Brand allocation / mo","Budget",""],rows);
+ const b=tableHTML(["Package","Sales","Revenue","Contribution","Fixed operating costs","Operating surplus"],equalRows);
+ return panels("Compare partnership packages",'<div class="panel-body"><h3>Independent sales scenarios</h3><p class="hint">Each tier has its own low / base / high assumptions; financial results use its base case.</p></div>'+a+'<div class="panel-body"><h3>Like-for-like volume · '+equal+' vehicles / month</h3><p class="hint">Same sales volume isolates differences in cost structures.</p></div>'+b);
+}
+function portfolioPanel(){
+ const budget=typeof S.networkFinanceBudget==="number"?S.networkFinanceBudget:186;
+ const rows=DEALERS.map(d=>{const state=getDealer(d.id),i=state.currentTier,f=finance(i,scenarioPlan(i,state).base,state);return {d,i,f};});
+ const support=finRound(rows.reduce((a,b)=>a+b.f.support,0)),total=finRound(rows.reduce((a,b)=>a+b.f.brandTotal,0)),reward=finRound(total-support);
+ const table=tableHTML(["Dealer","Current tier","Support / mo","Incentive reserve","Planned allocation"],rows.map(({d,i,f})=>[esc(d.name),esc(TIER_NAMES[i]),esc(finMoney(f.support)),esc(finMoney(f.brandTotal-f.support)),esc(finMoney(f.brandTotal))]));
+ return panels("Network support allocation",'<div class="panel-body fin-grid-inner"><div>'+finRows([["Network monthly budget",budget],["Recurring support · current tiers",support],["Maximum incentive reserve",reward]])+'</div><div>'+finRows([["Total planned allocation",total,"subtotal"],["Remaining network budget",budget-total,finTone(budget-total)]])+'<p class="hint">Current tiers only; alternatives are not approved allocations.</p></div></div>'+table,btn("Edit network budget","networkFinanceBudget","ghost"));
+}
+
+
+// V10 reward entitlement and review interface. No actual payments are made.
+let rewardTab="summary",rewardContext="";
+
+// Proposed quality-linked commercial incentive; all policy inputs are illustrative.
+const INC_POLICY={version:15,minSource:5,minRecord:5,minFollow:5,minScore:85,metricFloor:80,weights:[30,30,25,15],bands:[[95,1],[90,.8],[85,.5],[0,0]]};
+function payoutRate(score){return INC_POLICY.bands.find(([min])=>score>=min)?.[1]??0;}
+const incPct=v=>v===null||v===undefined?"—":fm(v)+"%";
+const incRate=v=>v===null||v===undefined?"Pending":incPct(v*100);
+function migrateIncentives(state){
+ for(const st of [state,...Object.values(state.dealerSnapshots||{})]){
+ if(st.incentivePolicy===15)continue;
+ // Preserve actual historical approvals and explicitly edited assumptions. Update untouched legacy defaults.
+ for(let i=0;i<3;i++){const v=st.financeInputs?.[i];if(v){if(v.reward===[2,4,7][i])v.reward=FIN_DEFAULTS[i].reward;if(v.budget===[9,18,35][i])v.budget=FIN_DEFAULTS[i].budget;}}
+ if(st.review&&!st.review.finalized&&!st.review.rewardApproval)delete st.review.rewardTerms;
+ st.incentivePolicy=15;
+ }
+ if(state.networkFinanceBudget===108)state.networkFinanceBudget=186;
+}
+function incentiveAssessment(cases=activeCases(),results=S.review.results||{},actions=S.review.actions||{}){
+ const source=cases.filter(c=>c.sample==="Random source sample"&&c.direction==="Source → record"&&c.responsibility==="Dealer"&&c.eligible===true);
+ const records=cases.filter(c=>c.sample==="Random record sample"&&c.direction==="Record → source"&&c.responsibility==="Dealer");
+ const known=c=>!!results[c.id]&&results[c.id].finding!=="Insufficient evidence";
+ const sc=source.filter(known),rc=records.filter(known),follow=sc.filter(c=>["On time","Late"].includes(c.followup));
+ const corrections=cases.filter(c=>["Dealer issue — correctable","Dealer issue — repeated / expired"].includes(results[c.id]?.finding));
+ const onTime=c=>{const a=actions[c.id];return a?.status==="Verified"&&!!a.submission?.at&&Date.parse(a.submission.at)<=Date.parse(a.deadline);};
+ const repeated=cases.some(c=>results[c.id]?.finding==="Dealer issue — repeated / expired");
+ const unresolved=corrections.filter(c=>results[c.id].finding==="Dealer issue — correctable"&&actions[c.id]?.status!=="Verified");
+ const assessed=cases.filter(c=>results[c.id]).length,unknown=cases.filter(c=>results[c.id]?.finding==="Insufficient evidence").length;
+ const metric=(label,n,d,w,minimum,detail)=>({label,n,d,weight:w,value:d>=minimum?100*n/d:null,minimum,detail});
+ const metrics=[metric("Lead recording completeness",sc.filter(c=>c.matched===true).length,sc.length,30,INC_POLICY.minSource,"Eligible dealer-controlled source enquiries recorded"),metric("Timely customer follow-up",follow.filter(c=>c.followup==="On time").length,follow.length,30,INC_POLICY.minFollow,"Verified first responses within deadline"),metric("Verified record accuracy",rc.filter(c=>results[c.id].finding==="Verified — no violation").length,rc.length,25,INC_POLICY.minRecord,"Independent source confirms original recorded activity"),metric("Corrective action compliance",corrections.filter(onTime).length,corrections.length,15,1,"Verified corrections submitted within the deadline")];
+ if(!corrections.length){metrics[3].value=null;metrics[3].detail="Not applicable: no verified dealer issue requiring correction";}
+ const sufficient=cases.length>0&&assessed===cases.length&&unknown===0&&sc.length>=INC_POLICY.minSource&&rc.length>=INC_POLICY.minRecord&&follow.length>=INC_POLICY.minFollow;
+ const applicable=metrics.filter(x=>x.value!==null),score=sufficient&&!unresolved.length&&applicable.length>=3?finRound(applicable.reduce((v,x)=>v+x.value*x.weight,0)/applicable.reduce((v,x)=>v+x.weight,0)):null;
+ let outcome="Pending review",rate=null,reason="Complete the independent sample and assess all selected cases.";
+ if(cases.length&&assessed===cases.length){
+ if(repeated){outcome="Action required";rate=0;reason="Repeated verified dealer-controlled violation beyond the correction deadline.";}
+ else if(unresolved.length){outcome="Corrective action pending";reason="Verify first-time corrective actions before closing the period.";}
+ else if(!sufficient){outcome="Insufficient evidence";reason="At least five verified eligible source enquiries, five independent record checks and five timed follow-ups are required; unresolved evidence is excluded.";}
+ else if(score<INC_POLICY.minScore||metrics.slice(0,3).some(x=>x.value<INC_POLICY.metricFloor)){outcome="Action required";rate=0;reason="Verified quality score below 85% or a core metric below 80%.";}
+ else{outcome="Verified — Meets standard";rate=payoutRate(score);reason="Verified quality meets the proposed minimum standards.";}
+ }
+ return {metrics,score,rate,outcome,reason,assessed,unknown,sufficient,unresolved:unresolved.length,repeated};
+}
+function incentiveCurrent(){
+ const r=S.review,t=rewardTerms();
+ if(r.incentiveAssessment)return r.incentiveAssessment;
+ if(r.finalized){return {metrics:[],score:null,rate:r.rewardApproval&&t.amount>0?r.rewardApproval.amount/t.amount:r.outcome==="Verified — Meets standard"?1:r.outcome==="Action required"?0:null,outcome:r.outcome,reason:"Previous policy decision retained; no retrospective score assigned.",legacy:true};}
+ return incentiveAssessment();
+}
+function incentiveAmount(q,t=rewardTerms()){return q.rate===null||q.rate===undefined?null:finRound(t.amount*q.rate);}
+function incentiveMetricRows(q){return q.metrics.map(x=>row(x.label, x.value===null?"Not measurable / N/A":incPct(x.value)+" ("+x.n+"/"+x.d+")")).join("");}
+function incentivePolicyPanel(f){
+ const q=incentiveCurrent(),t=f.terms,calc=incentiveAmount(q,t);
+ return panels("Quality performance scorecard",'<div class="panel-body"><div class="inc-summary">'+row("Weighted verified quality score",incPct(q.score))+row("Incentive settlement rate",incRate(q.rate))+row("Calculated entitlement",calc===null?"Pending verification":finMoney(calc))+'</div><p class="hint" style="margin:12px 0">'+esc(q.reason)+'</p></div>'+
+ (q.metrics.length?tableHTML(["Quality measure","Weight","Verified sample","Result"],q.metrics.map(x=>['<strong>'+esc(x.label)+'</strong><small>'+esc(x.detail)+'</small>',x.weight+"%",x.d?x.n+" / "+x.d:"—",x.value===null?"Pending / N/A":esc(incPct(x.value))])):"")+
+ '<div class="panel-body"><h3>Settlement bands</h3><div class="inc-bands">'+[[95,"95–100%","100%"],[90,"90–<95%","80%"],[85,"85–<90%","50%"],[0,"Below 85%","0%"]].map(([min,range,rate],i)=>'<div class="'+(q.rate!==null&&q.score!==null&&q.score>=min&&(i===0||q.score<[95,90,85][i-1])?"selected":"")+'"><small>'+esc(range)+'</small><strong>'+rate+'</strong></div>').join("")+'</div><p class="hint">Maximum allocation × verified settlement rate. Core metrics must each reach 80%. Minimum independent sample: five eligible source enquiries, five record checks and five timed follow-ups. If no corrective action applies, its weight is excluded and the other weights are normalized. Targeted exceptions are never used as random sample observations. Repeated verified dealer-controlled failures block payment; missing evidence defers it.</p></div>');
+}
+function networkIncentiveCapacity(t,amount){const others=DEALERS.filter(d=>d.id!==S.activeDealer).map(d=>{const st=getDealer(d.id),f=finance(st.currentTier,0,st);return f.support+(st.review?.rewardApproval?.amount??st.review?.rewardTerms?.amount??financeInputs(st.currentTier,st).reward);});return finRound((S.networkFinanceBudget??186)-others.reduce((v,x)=>v+x,0)-t.support-amount);}
+
+function rewardTerms(){
+ const r=S.review;
+ return r.rewardTerms||{tier:S.currentTier,amount:financeInputs(S.currentTier).reward,budget:financeInputs(S.currentTier).budget,support:finance(S.currentTier,0).support};
+}
+function rewardStatus(){const q=incentiveCurrent(),r=S.review;if(r.rewardApproval)return "Approved";if(!r.finalized)return q.outcome==="Corrective action pending"?"Correction pending":q.outcome==="Insufficient evidence"?"Pending evidence":"Pending review";return q.outcome==="Verified — Meets standard"?"Eligible":q.outcome==="Action required"?"Not eligible this period":"Pending evidence";}
+function rewardPeriodLabel(p){const v=p||periodKey();return new Date(v+"-01T00:00:00Z").toLocaleDateString("en-GB",{month:"long",year:"numeric",timeZone:"UTC"});}
+function rewardPeriodEnd(p){const [y,m]=(p||periodKey()).split("-").map(Number);return new Date(Date.UTC(y,m,0)).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"});}
+function rewardFacts(){
+ const r=S.review,cases=activeCases(),res=r.results||{},actions=r.actions||{},checked=cases.filter(c=>res[c.id]).length,unknown=cases.filter(c=>res[c.id]?.finding==="Insufficient evidence").length;
+ const dealerActions=Object.entries(actions).filter(([id,v])=>v.owner!=="Dat Bike channel team"),open=dealerActions.filter(([id,v])=>v.status!=="Verified"),repeated=cases.filter(c=>res[c.id]?.finding==="Dealer issue — repeated / expired").length;
+ return {r,cases,res,actions,checked,unknown,dealerActions,open,repeated,terms:rewardTerms()};
+}
+function rewardMessage(f){const q=incentiveCurrent(),r=f.r;if(r.rewardApproval)return "Incentive settlement approved; no real payment issued.";if(r.finalized&&q.outcome==="Verified — Meets standard")return "Verified entitlement calculated. Awaiting Dat Bike settlement approval.";if(r.finalized&&q.outcome==="Action required")return "No incentive settlement for this period. Existing commission, discounts and tier are unchanged.";return q.reason;}
+function rewardRequirement(label,state,detail){return '<div class="reward-requirement"><span class="reward-check '+(state==="Met"?"met":state==="Issue"?"issue":"pending")+'">'+icon(state==="Met"?"check":state==="Issue"?"info":"clock")+'</span><div><strong>'+esc(label)+'</strong><small>'+esc(detail)+'</small></div><span class="reward-state">'+esc(state)+'</span></div>';}
+function rewardProgress(f){
+ const pct=f.cases.length?100*f.checked/f.cases.length:0;
+ return '<div class="reward-track" aria-label="'+f.checked+' of '+f.cases.length+' evidence cases reviewed"><i style="width:'+pct+'%"></i></div>';
+}
+function rewardHero(f){
+ const r=f.r,t=f.terms,q=incentiveCurrent(),ent=incentiveAmount(q,t),approved=r.rewardApproval;
+ return '<div class="reward-hero"><section class="panel reward-money"><div class="panel-body"><div class="reward-top"><span class="small muted">Incentive allocation ceiling</span>'+status(rewardStatus())+'</div><div class="reward-amount">'+esc(finMoney(t.amount))+'</div><p class="hint">Maximum available for '+esc(TIER_NAMES[t.tier])+' · per review period</p><div class="inc-summary">'+row("Verified quality score",incPct(q.score))+row("Settlement rate",incRate(q.rate))+row(approved?"Approved settlement":"Calculated entitlement",approved?finMoney(approved.amount):ent===null?"Pending verification":finMoney(ent))+'</div><div class="reward-message">'+icon(approved?"check":"info")+'<p>'+esc(rewardMessage(f))+'</p></div>'+row("Base commission & discounts","Unchanged")+'</div></section>'+
+ '<section class="panel"><div class="panel-body reward-period"><h2>Current review period</h2><div class="reward-period-name">'+esc(rewardPeriodLabel(r.period))+'</div>'+row("Period ends",rewardPeriodEnd(r.period))+row("Evidence assessed",f.checked+" / "+f.cases.length)+rewardProgress(f)+row("Dealer actions open",f.open.length)+row("Quality decision",r.finalized?r.outcome:"Not finalized")+'<p class="hint">Maximum allocation is not a guaranteed payment. No per-vehicle incentive.</p></div></section></div>';
+}
+function rewardEligibility(f){
+ const q=incentiveCurrent(),r=f.r,pass=q.outcome==="Verified — Meets standard",reviewed=f.cases.length>0&&f.checked===f.cases.length;
+ return panels("Eligibility & next actions",'<div class="panel-body reward-reqs">'+rewardRequirement("Active partnership","Met","All partnership tiers participate.")+rewardRequirement("Independent evidence reviewed",reviewed?"Met":"Pending",f.checked+" of "+f.cases.length+" cases assessed")+rewardRequirement("Minimum verified quality",pass?"Met":q.outcome==="Action required"?"Issue":"Pending",q.score===null?"Sufficient evidence required":incPct(q.score)+" weighted score")+rewardRequirement("Corrective actions",q.repeated?"Issue":f.open.length?"Issue":reviewed?"Met":"Pending",f.open.length?f.open.length+" open action(s)":"No outstanding dealer correction")+rewardRequirement("Settlement approval",r.rewardApproval?"Met":r.finalized&&q.rate===0?"Issue":"Pending",r.rewardApproval?"Approved by "+r.rewardApproval.by:"Final quality review and budget approval required")+'</div>');
+}
+function rewardProgression(){
+ const r=S.review,i=S.currentTier,next=i+1,highest=i===2,cap=!highest&&classify(S.profile)>=next,streak=r.consecutive||0;
+ const can=S.role==="channel"&&!highest&&cap&&r.finalized&&r.outcome==="Verified — Meets standard"&&streak>=2&&!r.approved;
+ return panels("Tier Progression",'<div class="panel-body"><div class="reward-tier-path"><div><small>Current tier</small><strong>'+esc(TIER_NAMES[i])+'</strong></div><span>'+icon("arrow")+'</span><div><small>Next tier</small><strong>'+esc(highest?"Highest tier reached":TIER_NAMES[next])+'</strong></div></div>'+
+ (highest?'<p class="hint">Maintain verified customer care to remain eligible for quality incentives.</p>':rewardRequirement("Two consecutive verified periods",streak>=2?"Met":"Pending",streak+" of 2 verified")+rewardRequirement("Next-tier business capability",cap?"Met":"Pending",cap?"Capability criteria met":"Review capital, market and retail capability")+rewardRequirement("Dat Bike approval",r.approved?"Met":"Pending","Promotion is not automatic.")+
+ '<div class="reward-benefits"><h3>Next-tier package benefits</h3><p>'+esc(PACKAGES[next].training+" · "+PACKAGES[next].marketing+" · "+PACKAGES[next].leads)+'</p><p class="hint">Subject to agreed investment and package conditions.</p></div>')+
+ '<div class="head-actions" style="margin-top:14px">'+go("Compare packages","partnership")+go("View financial plan","finance")+(can?btn("Approve promotion","promote","primary"):"")+(S.role==="channel"?tierRequestControl():"")+'</div></div>');
+}
+function rewardActions(f,all=false){
+ const entries=all?Object.entries(f.actions):f.dealerActions;
+ return panels(all?"Corrective action queue":"Your corrective actions",entries.length?tableHTML(["Issue","Assigned to","Deadline","Status",""],entries.map(([id,v])=>['<strong>'+esc(f.cases.find(c=>c.id===id)?.title||id)+'</strong><small>'+esc(id)+'</small>',esc(v.owner),esc(fmtDate(v.deadline)),status(v.status==="Verified"?"Verified":Date.parse(v.deadline)<Date.now()&&v.status!=="Submitted"?"Overdue":v.status),btn("Open","correction:"+id,"ghost")])):'<div class="empty">'+(all?"No corrective actions assigned.":"No action assigned to your dealership yet.")+'</div>');
+}
+function rewardEvidence(f){
+ const body=f.cases.length?tableHTML(["Evidence case","Selection / direction","Finding",""],f.cases.map(c=>['<strong>'+esc(c.title)+'</strong><small>'+esc(c.id)+'</small>',esc(c.sample)+'<small>'+esc(auditDirectionLabel(c.direction))+'</small>',esc(f.res[c.id]?.finding||"Not reviewed"),btn("Open","audit:"+c.id,"ghost")])):'<div class="empty">No independent evidence available for this review period.</div>';
+ return panels("Evidence review queue",body,'<span class="small muted">'+f.checked+" / "+f.cases.length+" assessed</span>");
+}
+function rewardHistoryPanel(){
+ const r=S.review,q=incentiveCurrent(),t=rewardTerms(),history=[...(r.archive||[])],current={period:r.period,outcome:r.finalized?r.outcome:"Pending review",reward:rewardStatus(),cap:t.amount,score:q.score,rate:q.rate,amount:r.rewardApproval?.amount??(r.finalized&&q.rate===0?0:null),consecutive:r.consecutive};
+ if(!history.some(x=>x.period===current.period))history.push(current);
+ return panels("Incentive statements",tableHTML(["Period","Quality outcome","Allocation ceiling","Verified score","Settlement rate","Approved amount","Status"],history.slice().reverse().map(x=>[esc(rewardPeriodLabel(x.period)),status(x.outcome),x.cap==null?"—":esc(finMoney(x.cap)),esc(incPct(x.score)),x.rate==null?"—":esc(incRate(x.rate)),x.amount==null?"—":esc(finMoney(x.amount)),esc(x.reward||"Pending review")]))+'<div class="panel-body"><p class="hint">Previous approved amounts are retained. Legacy records without a scored assessment display a dash. Historical sample statements are fictional; approval is not a cash receipt.</p></div>');
+}
+function rewardDecision(f){
+ const r=f.r,t=f.terms,q=incentiveCurrent(),amount=incentiveAmount(q,t),eligible=r.finalized&&q.outcome==="Verified — Meets standard"&&amount!==null;
+ const headroom=amount===null?null:finRound(financeInputs(t.tier).budget-t.support-amount),network=amount===null?null:networkIncentiveCapacity(t,amount);
+ return panels("Quality decision & settlement",'<div class="panel-body">'+row("Quality decision",r.finalized?r.outcome:"Awaiting finalization")+row("Maximum incentive allocation",finMoney(t.amount))+row("Calculated entitlement",amount===null?"Pending verification":finMoney(amount))+row("Dealer allocation headroom",headroom===null?"—":finMoney(headroom))+row("Network headroom after reserves",network===null?"—":finMoney(network))+(r.rewardApproval?row("Approved by",r.rewardApproval.by)+row("Approval date",fmtDate(r.rewardApproval.at)):"")+
+ '<div class="head-actions" style="margin-top:14px">'+(!r.finalized?btn("Finalize quality review","finalize","primary"):eligible&&!r.rewardApproval?btn("Approve incentive settlement","approveReward","primary"):"")+(r.finalized?btn("Open next period","reviewScenario"):"")+'</div><p class="hint">Quality eligibility is independent of budget. Settlement approval requires sufficient dealer and network allocation; no funds are transferred.</p></div>');
+}
+function reviews(){
+ const context=S.role+":"+S.activeDealer;if(rewardContext!==context){rewardTab="summary";rewardContext=context;}
+ const f=rewardFacts(),channel=S.role==="channel",tabs=channel?[["summary","Review overview"],["evidence","Audit evidence"],["actions","Corrective actions"],["score","Quality scorecard"],["history","History"]]:[["summary","Rewards overview"],["actions","Your actions"],["growth","Tier Progression"],["history","Incentive statements"],["score","Quality scorecard"]];
+ if(!tabs.some(x=>x[0]===rewardTab))rewardTab="summary";
+ let body="";
+ if(rewardTab==="summary")body=rewardHero(f)+'<div class="reward-grid">'+rewardEligibility(f)+(channel?rewardDecision(f):rewardProgression())+'</div><div class="reward-section">'+(channel?rewardEvidence(f):rewardActions(f))+'</div>';
+ else if(rewardTab==="evidence"&&channel)body=rewardEvidence(f)+'<div class="reward-section">'+rewardDecision(f)+'</div>';
+ else if(rewardTab==="actions")body=rewardActions(f,channel);
+ else if(rewardTab==="growth")body=rewardProgression();
+ else if(rewardTab==="history")body=rewardHistoryPanel();
+ else if(rewardTab==="score")body=incentivePolicyPanel(f)+scorecardPanel();
+ if(rewardTab==="summary")body+='<div class="reward-section">'+incentivePolicyPanel(f)+'</div>';if(channel&&rewardTab==="summary")body+='<div class="reward-section">'+rewardProgression()+'</div>';
+ return head(channel?"Quality & Incentives":"Rewards & Incentives",dealerName()+" · "+rewardPeriodLabel(f.r.period)+(f.r.practice?" · Practice review":""),channel?go("Dealers","network"):go("Financial Planning","finance"))+
+ '<div class="tabs reward-tabs">'+tabs.map(([k,l])=>'<button class="tab '+(rewardTab===k?"active":"")+'" data-action="rewardTab:'+k+'" '+(rewardTab===k?'aria-current="page"':"")+'>'+esc(l)+'</button>').join("")+'</div>'+body;
+}
+function finalizeReview(){
+ if(S.role!=="channel"||S.review.finalized)return;const r=S.review,q=incentiveAssessment();
+ if(q.outcome==="Pending review"||q.outcome==="Corrective action pending"){toast(q.reason);return;}
+ if(q.outcome==="Insufficient evidence"){toast("Insufficient evidence: keep the review open; collect or recover source evidence.");return;}
+ const t={...rewardTerms()},amount=incentiveAmount(q,t);
+ openDrawer("Finalize quality assessment",row("Period",rewardPeriodLabel(r.period))+row("Outcome",q.outcome)+row("Verified score",incPct(q.score))+row("Settlement rate",incRate(q.rate))+row("Entitlement",finMoney(amount))+'<p class="hint">Locks quality results, allocation ceiling and calculated entitlement. Settlement still requires separate approval.</p>',"Confirm assessment",()=>{
+ if(S.role!=="channel"||S.review!==r||r.finalized||incentiveAssessment().outcome!==q.outcome)return;
+ r.rewardTerms=t;r.incentiveAssessment=JSON.parse(JSON.stringify(q));r.outcome=q.outcome;r.finalized=true;r.finalizedAt=new Date().toISOString();r.finalizedBy=roleName();r.consecutive=q.outcome==="Verified — Meets standard"?Math.min(2,(r.priorConsecutive||0)+1):0;closeDrawer();render();toast("Quality assessment finalized.");
+ });
+}
+function approveReward(){
+ const r=S.review,q=incentiveCurrent(),t=rewardTerms(),amount=incentiveAmount(q,t);
+ if(S.role!=="channel"||!r.finalized||q.outcome!=="Verified — Meets standard"||r.rewardApproval||amount===null)return;
+ const currentBudget=financeInputs(t.tier).budget;
+ if(t.support+amount>currentBudget+1e-8||networkIncentiveCapacity(t,amount)<0){toast("Settlement on hold: insufficient dealer or network allocation. Adjust the available budget in Financial Planning.");return;}
+ openDrawer("Approve incentive settlement",row("Period",rewardPeriodLabel(r.period))+row("Allocation ceiling",finMoney(t.amount))+row("Settlement rate",incRate(q.rate))+row("Approved amount",finMoney(amount))+'<p class="hint">Records commercial approval only; no payment is issued.</p>'+noteField("reason","Approval note"),"Approve settlement",f=>{
+ if(S.role!=="channel"||S.review!==r||r.rewardApproval||t.support+amount>financeInputs(t.tier).budget+1e-8||networkIncentiveCapacity(t,amount)<0)return;
+ const note=String(f.get("reason")||"").trim();if(!note){toast("Enter an approval note.");return;}r.rewardApproval={amount,tier:t.tier,rate:q.rate,score:q.score,cap:t.amount,at:new Date().toISOString(),by:roleName(),note};closeDrawer();render();toast("Incentive settlement approved.");
+ });
+}
+function reviewScenario(){
+ const prev=S.review;if(S.role!=="channel"||!prev.finalized)return;const q=incentiveCurrent(),t=rewardTerms();
+ if(Object.values(prev.actions||{}).some(v=>v.status!=="Verified")){toast("Resolve outstanding corrective actions before opening a new period.");return;}
+ if(prev.outcome==="Verified — Meets standard"&&!prev.rewardApproval){toast("Record the eligible reward decision before opening a new period.");return;}
+ openDrawer("Open next review period",row("Current period",prev.period)+row("Next period",nextPeriod(prev.period))+'<p class="hint">The new period begins without evidence. Previous decisions remain in history.</p>',"Open next period",()=>{
+ const archive=[...(prev.archive||[]),{period:prev.period,outcome:prev.outcome,reward:rewardStatus(),amount:prev.rewardApproval?.amount??(prev.outcome==="Action required"?0:null),approval:prev.rewardApproval,terms:prev.rewardTerms,cap:t.amount,score:q.score,rate:q.rate,consecutive:prev.consecutive,results:prev.results,actions:prev.actions,incentiveAssessment:prev.incentiveAssessment}];
+ S.review={period:nextPeriod(prev.period),archive,results:{},actions:{},priorConsecutive:prev.consecutive,consecutive:prev.consecutive,outcome:"Pending review",finalized:false,approved:false};rewardTab="summary";closeDrawer();render();toast("Next period opened.");
+ });
+}
+
+
+// V11: deterministic fictional business simulation. No internal Dat Bike data.
+const MODEL_VALUES=[28.5,32,35.5,39,44];
+const SUR=["Nguyễn","Trần","Lê","Phạm","Võ","Đặng","Bùi","Huỳnh","Đỗ","Ngô","Phan","Dương","Mai","Trịnh","Lý","Hồ","Vương","Cao","Lâm"];
+const MID=["Minh","Hoàng","Gia","Thanh","Bảo","Thảo","Quang","Ngọc","Đức","Anh","Khánh","Hải","Hồng","Nhật","Phương","Tuệ","Quốc","Kim"];
+const GIVEN=["An","Bình","Châu","Duy","Đạt","Giang","Hân","Huy","Khang","Linh","Long","Mai","Nam","Nhi","Phúc","Quân","Tâm","Thảo","Trang","Tuấn","Vy","Yến","Hào","Trâm"];
+const STREETS=[["Lũy Bán Bích","Tân Sơn Nhì","Âu Cơ","Gò Dầu","Thoại Ngọc Hầu"],["Bình Long","Bình Trị Đông","Tên Lửa","An Dương Vương"],["Võ Văn Ngân","Kha Vạn Cân","Lê Văn Việt","Đỗ Xuân Hợp"],["Phạm Văn Thuận","Đồng Khởi","Nguyễn Ái Quốc"],["Hùng Vương","Nguyễn Đình Chiểu","Trương Định"],["30 Tháng 4","Mậu Thân","Nguyễn Văn Cừ","Trần Hưng Đạo"]];
+const SALES_BASE=[35,16,70,40,12,60],SALES_FACTORS=[.75,.87,.82,.95,1.06,1],SIM_REWARD=[6,15,25];
+const SIM_HISTORY=[["Verified — Meets standard","Verified — Meets standard","Action required","Insufficient evidence","Verified — Meets standard"],["Verified — Meets standard","Action required","Verified — Meets standard","Verified — Meets standard","Action required"],["Verified — Meets standard","Verified — Meets standard","Insufficient evidence","Verified — Meets standard","Verified — Meets standard"],["Verified — Meets standard","Action required","Verified — Meets standard","Insufficient evidence","Verified — Meets standard"],["Insufficient evidence","Verified — Meets standard","Action required","Verified — Meets standard","Insufficient evidence"],["Verified — Meets standard","Verified — Meets standard","Verified — Meets standard","Verified — Meets standard","Verified — Meets standard"]];
+function simRand(seed){let s=seed>>>0;return ()=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296;};}
+function monthDate(p){return new Date(p+"-01T00:00:00Z").getTime();}
+function monthSpan(p){return [monthDate(p),Math.min(monthDate(nextPeriod(p)),NOW)];}
+function simMoney(v){return v>=1000?(v/1000).toLocaleString("en-US",{maximumFractionDigits:3})+" B VND":finMoney(v);}
+function salesValue(model){return MODEL_VALUES[MODELS.indexOf(model)]??35.5;}
+function ensureSale(r){if(r.stage===6){if(!r.purchasedAt)r.purchasedAt=r.updatedAt;if(!Number.isFinite(r.saleValue))r.saleValue=salesValue(r.model);if(!r.saleRef)r.saleRef="INV-"+r.id;}return r;}
+function simRecords(i){
+ const dealer=DEALERS[i],rng=simRand(20261129+i*733),pick=xs=>xs[Math.floor(rng()*xs.length)],staff=i?NETWORK_STAFF[i-1]:OWNER,rs=i?[]:initialRecords().map(ensureSale);
+ let seq=1000;const contactSet=new Set(rs.map(r=>r.contact));
+ function make(p,purchased,ordinal,total,current){
+ const [start,end]=monthSpan(p),span=Math.max(HOURS,end-start),purchaseTime=Math.min(NOW-60000,start+(ordinal+.15+rng()*.65)/Math.max(1,total)*span),event=Math.max(start+60000,purchaseTime);
+ const days=purchased?2+Math.floor(rng()*15):1+Math.floor(rng()*12),created=Math.min(event-60000,Math.max(start-14*24*HOURS,event-days*24*HOURS));
+ let stage,status,owner=pick(staff),next="",stopReason="",appointment=null,booked=false,rideCompletedAt=null,depositAt=null,purchasedAt=null;
+ let model=pick(MODELS.slice(0,5)),source=pick(SOURCES.slice(0,-1)),channel=source==="TikTok"?pick(["TikTok DM","Phone"]):source==="Facebook"?pick(["Facebook Messenger","Phone"]):source==="Instagram"?"Instagram DM":source==="Zalo"?"Zalo chat":source==="Dat Bike website"?"Website enquiry":pick(["Phone","Walk-in","Zalo chat"]);
+ let need=pick(NEEDS.filter(x=>x!=="Immediate test ride")),updated=event,due=null,contactOutcome="Connected — consultation";
+ if(purchased){stage=6;status="Completed";purchasedAt=iso(event);booked=rng()<.75;const ride=rng()<.87;if(ride){rideCompletedAt=iso(created+(event-created)*.58);if(booked)appointment=rideCompletedAt;}else booked=false;depositAt=rng()<.8?iso(created+(event-created)*.8):null;need="Purchase";}
+ else if(!current||rng()<.45){stage=1+Math.floor(rng()*4);status="Stopped";stopReason=pick(["Customer chose not to continue","Unable to contact after attempts","No suitable demo vehicle"]);next=stopReason;if(stage>=3){booked=true;appointment=iso(created+(event-created)*.7);}if(stage>=4)rideCompletedAt=appointment;}
+ else{const z=rng();stage=z<.10?0:z<.30?1:z<.60?2:z<.77?3:z<.93?4:5;updated=Math.min(NOW-60000,Math.max(created+60000,event));const late=rng()<.14;
+ if(stage===0){owner="";status="Unassigned";next="Assign salesperson";contactOutcome="Not attempted";}else{status=late?"Overdue":"Waiting";next=["","Contact customer","Follow up quotation","Confirm ride appointment","Follow up after ride","Confirm delivery"][stage];if(stage===1)contactOutcome="Not attempted";}
+ due=iso(late?NOW-(2+Math.floor(rng()*48))*HOURS:NOW+(8+Math.floor(rng()*96))*HOURS);
+ if(stage===3){booked=true;const missed=late&&rng()<.5;appointment=iso(NOW+(missed?-8:24+Math.floor(rng()*120))*HOURS);if(missed){status="Missed appointment";next="Arrange new test ride";}}
+ if(stage>=4){rideCompletedAt=iso(created+(updated-created)*.65);booked=rng()<.7;if(booked)appointment=rideCompletedAt;}if(stage===5)depositAt=iso(created+(updated-created)*.85);}
+ const id="DB-"+String(seq++).padStart(4,"0");let contact;do{const digits=String(i*12000+seq+Math.floor(rng()*8000)).padStart(5,"0");contact="09"+(i%10)+" "+digits.slice(0,3)+" "+digits.slice(3)+"XX";}while(contactSet.has(contact));contactSet.add(contact);
+ const name=pick(SUR)+" "+pick(MID)+" "+pick(GIVEN),address=(5+Math.floor(rng()*290))+"/"+(1+Math.floor(rng()*28))+" "+pick(STREETS[i])+", "+dealer.region;
+ const history=[{at:iso(created),by:"Reception",note:"Enquiry received · "+channel}];if(owner)history.push({at:iso(created+(updated-created)*.1),by:owner,note:"Customer assigned"});
+ if(stage>=2)history.push({at:iso(created+(updated-created)*.25),by:owner,note:"Consultation recorded"});
+ if(booked&&appointment)history.push({at:iso(created+(updated-created)*.4),by:owner,note:"Test ride appointment recorded"});
+ if(rideCompletedAt)history.push({at:rideCompletedAt,by:owner,note:"Test ride completed"});if(depositAt)history.push({at:depositAt,by:owner,note:"Deposit confirmed"});if(purchasedAt)history.push({at:purchasedAt,by:owner,note:"Vehicle handover completed"});if(status==="Stopped")history.push({at:iso(updated),by:owner,note:stopReason});
+ return {id,name,customerAge:21+Math.floor(rng()*37),address,contact,source,channel,model,need,stage,status,owner,next,stopReason,age:0,createdAt:iso(created),updatedAt:iso(updated),due,appointment,booked,rideCompletedAt,depositAt,purchasedAt,saleValue:purchased?salesValue(model):null,saleRef:purchased?"INV-"+dealer.id.slice(3,5)+"-"+p.replace("-","")+"-"+id.slice(3):null,payment:pick(PAYMENTS),timeframe:pick(TIMEFRAMES),preferred:channel==="Walk-in"?"Phone":channel,contactOutcome,notes:purchased?"Vehicle handed over; transaction completed.":need+" · "+(status==="Stopped"?stopReason:next),history:history.sort((a,b)=>b.at.localeCompare(a.at))};
+ }
+ for(let k=-5;k<=0;k++){const p=periodKey(k),[start,end]=monthSpan(p),fraction=k===0?Math.max(0,(end-start)/(monthDate(nextPeriod(p))-start)):1;
+ const target=Math.max(0,Math.round(SALES_BASE[i]*SALES_FACTORS[k+5]*fraction+(k<0?Math.round((rng()-.5)*4):0)));
+ const existing=rs.filter(r=>r.stage===6&&r.purchasedAt?.slice(0,7)===p).length,qty=Math.max(0,target-existing);
+ for(let j=0;j<qty;j++)rs.push(make(p,true,j,qty,k===0));
+ const leads=Math.max(0,Math.round(target*(i===4?3.1:2.55))-qty-(k===0&&i===0?rs.filter(r=>r.id.length===6).length:0));
+ for(let j=0;j<leads;j++)rs.push(make(p,false,j,leads,k===0));}
+ return rs;
+}
+function simArchive(i){let streak=0;return SIM_HISTORY[i].map((outcome,j)=>{const pass=outcome==="Verified — Meets standard",cap=SIM_REWARD[DEALERS[i].tier],score=pass?[96,92,88,100,94][(i+j)%5]:null,rate=pass?payoutRate(score):outcome==="Action required"?0:null;streak=pass?Math.min(2,streak+1):0;return {period:periodKey(j-5),outcome,reward:pass?"Approved":outcome==="Action required"?"Not eligible":"Pending evidence",amount:rate===null?null:finRound(cap*rate),cap,score,rate,consecutive:streak,syntheticHistory:true};});}
+function dealerSeed(id){const i=DEALERS.findIndex(x=>x.id===id);if(i<0)return null;const d=DEALERS[i],archive=simArchive(i),prior=archive.at(-1).consecutive;
+ return {profile:{region:d.region,capital:d.capital,area:d.area,years:d.years,ev:d.ev,market:d.market,sales:d.sales},currentTier:d.tier,requested:null,records:simRecords(i),review:{consecutive:prior,priorConsecutive:prior,outcome:"Pending review",results:{},actions:{},finalized:false,approved:false,period:periodKey(),archive},sales:d.sales,financeTier:d.tier,financeMode:"base",financeInputs:{},scenarios:{},financeCustom:{}};}
+function initialState(){NOW=Date.now();return {...dealerSeed(DEALERS[0].id),anchor:NOW,activeDealer:DEALERS[0].id,dealerSnapshots:{},role:"manager",networkFinanceBudget:186};}
+function compactDealer(v){return {...v,records:(v.records||[]).filter(r=>r._changed)};}
+function hydrateDealer(id,v){const base=dealerSeed(id),deleted=new Set(v.deletedIds||[]),changes=new Map((v.records||[]).filter(r=>!deleted.has(r.id)).map(r=>[r.id,r]));const records=base.records.filter(r=>!deleted.has(r.id)).map(r=>{const x=changes.get(r.id);changes.delete(r.id);return x||r;});return {...base,...v,deletedIds:[...deleted],records:[...records,...changes.values()]};}
+function loadState(){try{const raw=localStorage.getItem(STORAGE_KEY);if(raw){const v=JSON.parse(raw);if(v.schema===11&&Number.isFinite(v.anchor)&&v.profile&&v.review&&DEALERS.some(d=>d.id===v.activeDealer)){NOW=v.anchor;const state=hydrateDealer(v.activeDealer,v);state.dealerSnapshots=Object.fromEntries(Object.entries(v.dealerSnapshots||{}).filter(([id])=>DEALERS.some(d=>d.id===id)).map(([id,s])=>[id,hydrateDealer(id,s)]));migrateIncentives(state);return state;}}}catch(e){}return initialState();}
+function saveState(){try{const state=compactDealer(S);state.schema=11;state.dealerSnapshots=Object.fromEntries(Object.entries(S.dealerSnapshots||{}).map(([id,s])=>[id,compactDealer(s)]));localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}catch(e){}}
+function getDealer(id){if(id===S.activeDealer)return snapshot();return S.dealerSnapshots[id]||(S.dealerSnapshots[id]=dealerSeed(id));}
+const incSourceCache=new Map();
+function activeCases(){
+ if(S.review.evidenceSet==="routine")return ROUTINE_CASES;
+ if(S.review.period!==periodKey())return [];
+ const i=DEALERS.findIndex(x=>x.id===S.activeDealer),base=i===0?AUDIT_CASES:[],p=S.review.period;
+ // Stable source evidence derived from the seeded sample references, never from editable current KPIs.
+ const key=NOW+":"+S.activeDealer+":"+p;if(!incSourceCache.has(key))incSourceCache.set(key,dealerSeed(S.activeDealer).records.filter(x=>x.createdAt?.slice(0,7)===p).sort((a,b)=>a.id.localeCompare(b.id)));const candidates=incSourceCache.get(key);
+ const refs=candidates.filter(x=>!base.some(b=>b.record===x.id));const rng=simRand(20261129+i*733+71);for(let k=refs.length-1;k>0;k--){const j=Math.floor(rng()*(k+1));[refs[k],refs[j]]=[refs[j],refs[k]];}
+ const cases=[...base],sourceCount=i===0?4:5,recordCount=i===0?4:5;
+ if(refs.length<sourceCount+recordCount)return cases;
+ for(let k=0;k<sourceCount;k++){
+ const rec=refs[k],late=(i===3||i===5)&&k===sourceCount-1,ref="SRC-"+p.replace("-","")+"-"+rec.id;
+ cases.push({id:"QI-S"+(k+1),title:late?"Late first response":"Matched eligible enquiry",sample:"Random source sample",direction:"Source → record",source:"Independent sample "+ref+": customer consent and enquiry recorded. Follow-up due 10:00; first response "+(late?"11:20.":"09:35."),system:"Customer "+rec.id+" matches the source enquiry; first response "+(late?"after the agreed deadline.":"before the agreed deadline."),record:rec.id,expected:late?"Dealer issue — correctable":"Verified — no violation",action:late?"Record the delayed response and confirm a documented follow-up plan.":"Retain matching evidence.",responsibility:"Dealer",eligible:true,matched:true,followup:late?"Late":"On time",requiredRef:late?ref:null});
+ }
+ for(let k=0;k<recordCount;k++){
+ const rec=refs[sourceCount+k],wrong=i===5&&k===recordCount-1,ref="REC-"+p.replace("-","")+"-"+rec.id;
+ cases.push({id:"QI-R"+(k+1),title:wrong?"Activity detail mismatch":"Recorded activity verified",sample:"Random record sample",direction:"Record → source",source:"Independent customer interaction "+ref+(wrong?": initial quotation only; ride booking not confirmed in the source.":": customer reference and activity match the recorded interaction."),system:"Record "+rec.id+(wrong?" contains an unsupported ride-booking detail in the sampled activity log.":" matches the independent customer activity reference."),record:rec.id,expected:wrong?"Dealer issue — correctable":"Verified — no violation",action:wrong?"Document the correction to the sampled activity and retain the original source reference.":"Retain matching evidence.",responsibility:"Dealer",requiredRef:wrong?ref:null});
+ }
+ if(i===1||i===4)cases.push({id:"QA-N03",title:"Follow-up evidence unavailable",sample:"Targeted exception",direction:"Record → source",source:"Original message thread has not been provided.",system:"Recorded follow-up cannot be independently confirmed.",record:refs[0].id,expected:"Insufficient evidence",action:"Request original source; do not infer misconduct.",responsibility:"Dealer"});
+ return cases;
+}
+function monthStats(rs,p){const leads=rs.filter(r=>r.createdAt?.slice(0,7)===p),sold=rs.filter(r=>r.stage===6&&r.purchasedAt?.slice(0,7)===p),deposits=rs.filter(r=>r.depositAt?.slice(0,7)===p&&r.stage===5),cohortSold=leads.filter(r=>r.stage===6).length,revenue=finRound(sold.reduce((v,r)=>v+(Number(r.saleValue)||0),0));return {period:p,leads:leads.length,sold:sold.length,revenue,deposits:deposits.length,cohortSold,cohortRate:leads.length?cohortSold/leads.length:null,soldRecords:sold};}
+const pct=v=>v===null?"—":Math.round(v*100)+"%";
+function recentMonths(){return Array.from({length:6},(_,i)=>periodKey(i-5));}
+function salesTrend(rs){const points=recentMonths().map(p=>monthStats(rs,p)),max=Math.max(1,...points.map(x=>x.sold));return '<div class="panel-body"><div class="sim-bars" role="img" aria-label="Six-month recorded vehicle sales">'+points.map(x=>'<div><strong>'+x.sold+'</strong><div class="sim-bar-space"><i style="height:'+100*x.sold/max+'%"></i></div><small>'+esc(rewardPeriodLabel(x.period).split(" ")[0].slice(0,3))+(x.period===periodKey()?"*":"")+'</small></div>').join("")+'</div><p class="hint">Completed purchases by transaction month. *Current month to date; earlier months are complete.</p></div>';}
+function salesTable(rs,p,limit=10){const s=monthStats(rs,p),list=s.soldRecords.slice().sort((a,b)=>b.purchasedAt.localeCompare(a.purchasedAt)).slice(0,limit);return list.length?tableHTML(["Transaction","Customer","Vehicle","Sale date","Net value",""],list.map(r=>[esc(r.saleRef),esc(r.name),esc(r.model),esc(fmtDate(r.purchasedAt)),esc(finMoney(r.saleValue)),btn("Open","lead:"+r.id,"ghost")])):'<div class="empty">No completed purchases for this month.</div>';}
+function overview(){
+ const rs=visibleRecords(),p=periodKey(),s=monthStats(rs,p),q=queue(rs),mm=metrics(rs),sales=S.role==="sales";
+ const right=sales?panels("My work",'<div class="panel-body">'+row("Active customers",mm.open)+row("Tasks due / exceptions",taskRecords(rs).length)+row("Booked rides",mm.booked)+go("View my tasks","tasks")+'</div>'):panels("Partnership & rewards",'<div class="panel-body"><span class="small muted">Current partnership</span><div class="tier-big">'+esc(TIER_NAMES[S.currentTier])+'</div>'+row("Maximum quality incentive",finMoney(rewardTerms().amount))+row("Incentive status",rewardStatus())+row("Verified review streak",S.review.consecutive+" of 2")+go("View rewards & incentives","reviews")+'</div>');
+ return '<section class="overview-hero"><div class="overview-identity"><span class="overview-kicker">'+esc(TIER_NAMES[S.currentTier])+' PARTNER</span><h1>'+esc(dealerName())+'</h1><p class="sub">'+esc((sales?"My dashboard":"Partnership dashboard")+" · "+rewardPeriodLabel(p)+" · month to date")+'</p></div><div class="head-actions">'+(sales?btn("New lead","new","primary","plus"):S.role==="channel"?go("View partnership","partnership","primary")+go("Quality & Incentives","reviews","hero-secondary"):go("View partnership","partnership","primary")+btn("New lead","new","hero-secondary","plus"))+'</div></section>'+'<div class="metrics">'+metric("Vehicles sold",s.sold,"check",false,"Completed purchases this month")+metric("Recorded sales value",simMoney(s.revenue),"wallet",false,"Net vehicle transaction value")+metric("New leads",s.leads,"users",false,"Created this month")+metric("Needs attention",q.length,"clock",q.length>0,"All open exceptions")+'</div><div class="sim-grid">'+panels("Vehicle sales · six months",salesTrend(rs),sales?"":go("Performance","performance"))+right+'</div><div class="sim-section sim-grid">'+panels("Priority follow-ups",table((sales?taskRecords(rs):q).slice(0,6),true),go("All tasks","tasks"))+panels("Upcoming test rides",appointments(rs),go("Leads","customers"))+'</div><div class="sim-section">'+panels("Latest completed purchases",salesTable(rs,p,8),sales?go("Leads","customers"):go("Performance","performance"))+'</div>';
+}
+let perfMonth="";
+function performance(){
+ const rs=visibleRecords(),p=perfMonth||periodKey(),s=monthStats(rs,p),cohort=rs.filter(r=>r.createdAt?.slice(0,7)===p),q=queue(cohort);
+ const selectMonth='<select id="perfMonth" aria-label="Performance month">'+recentMonths().slice().reverse().map(x=>'<option value="'+x+'" '+(x===p?"selected":"")+'>'+esc(rewardPeriodLabel(x))+'</option>').join("")+'</select>';
+ const sourceRows=SOURCES.map(source=>{const list=cohort.filter(r=>r.source===source),purchased=list.filter(r=>r.stage===6).length;return [esc(source),list.length,queue(list).length,list.filter(r=>r.status==="Stopped").length,purchased,esc(pct(list.length?purchased/list.length:null))];}).filter(x=>x[1]>0);
+ const modelRows=MODELS.map(model=>{const list=cohort.filter(r=>r.model===model),sold=s.soldRecords.filter(r=>r.model===model);return [esc(model),list.length,queue(list).length,sold.length,esc(simMoney(sold.reduce((v,r)=>v+r.saleValue,0)))];}).filter(x=>x[1]||x[3]);
+ return head("Performance",dealerName()+" · "+rewardPeriodLabel(p)+(p===periodKey()?" · month to date":" · full month"),selectMonth)+
+ '<div class="metrics">'+metric("New leads",s.leads,"users")+metric("Open exceptions",q.length,"clock",q.length>0,"Selected creation cohort, current status")+metric("Vehicles sold",s.sold,"check",false,"By purchase date")+metric("Recorded sales value",simMoney(s.revenue),"wallet",false,"By purchase date")+'</div>'+
+ panels("Lead Journey · creation cohort",pipeline(cohort),'<span class="small muted">'+esc(rewardPeriodLabel(p))+'</span>')+scorecardPanel()+
+ '<div class="sim-section">'+panels("Discovery source · creation cohort",tableHTML(["Source","New records","Open exceptions","Stopped","Purchased to date","Cohort rate"],sourceRows))+'</div>'+
+ '<div class="sim-section">'+panels("Vehicle performance",tableHTML(["Vehicle","Created in month","Open exceptions","Sold in month","Net sales value"],modelRows))+'</div>'+
+ '<div class="sim-section">'+panels("Vehicle sales · six months",salesTrend(rs))+'</div><details class="panel fin-method"><summary>Recent completed purchases · '+esc(rewardPeriodLabel(p))+'</summary>'+salesTable(rs,p,20)+'</details>';
+}
+function pipeline(rs){const vals=[["New lead",rs.length],["Assigned",rs.filter(r=>r.owner).length],["Contacted",rs.filter(r=>r.stage>=2).length],["Ride booked",rs.filter(r=>r.booked).length],["Ride completed",rs.filter(r=>r.rideCompletedAt||r.stage===4||r.booked&&r.stage>=4).length],["Deposit recorded",rs.filter(r=>r.depositAt||r.stage===5).length],["Purchased",rs.filter(r=>r.stage===6).length]];return '<div class="pipeline sim-pipeline">'+vals.map(([l,v])=>'<div><div class="pipe-label">'+l+'</div><div class="pipe-value">'+v+'</div><div class="pipe-bar"><i style="width:'+Math.round(v/Math.max(1,rs.length)*100)+'%"></i></div></div>').join("")+'</div><p class="pipeline-note">Milestones from the selected customer creation cohort, as recorded to date. Walk-ins can bypass booking; purchase can occur without deposit or ride.</p>';}
+let custPage=1,custMonth="",stageFilter="";const PAGE_SIZE=30;
+let mobileFiltersOpen=false;
+function filterCount(){return [statusFilter,modelFilter,sourceFilter,custMonth,stageFilter].filter(v=>v!=="").length;}
+function syncCustomerFilterUI(){
+ const count=filterCount(),button=$("filterToggle"),group=$("customerFilterGroup");
+ if(!button||!group)return;
+ button.innerHTML=icon("filter")+'Filters'+(count?' <span class="filter-count">'+count+'</span>':"")+(mobileFiltersOpen?' <span aria-hidden="true">−</span>':' <span aria-hidden="true">+</span>');
+ button.setAttribute("aria-expanded",String(mobileFiltersOpen));
+ group.classList.toggle("expanded",mobileFiltersOpen);
+}
+function customers(task=false){const count=task?taskRecords(visibleRecords()).length:visibleRecords().length;return head(navName(task?"tasks":"customers"),task?(S.role==="sales"?"Due today, overdue follow-ups and missed appointments":"Overdue, missed appointments and unassigned enquiries"):count.toLocaleString("en-US")+" recorded leads",S.role!=="channel"?btn("New lead","new","primary","plus"):"")+'<section class="panel"><div class="filters sim-filters"><input id="search" type="search" placeholder="Search lead, reference or phone" value="'+esc(filter)+'" aria-label="Search leads"><button type="button" class="btn filter-toggle" id="filterToggle" data-action="toggleFilters" aria-expanded="'+mobileFiltersOpen+'" aria-controls="customerFilterGroup">Filters</button><div id="customerFilterGroup" class="customer-filter-group '+(mobileFiltersOpen?"expanded":"")+'"><select id="statusFilter" aria-label="Follow-up status"><option value="">All statuses</option>'+["Overdue","Missed appointment","Unassigned","Waiting","Stopped","Completed"].map(x=>'<option '+(statusFilter===x?"selected":"")+'>'+x+'</option>').join("")+'</select><select id="modelFilter" aria-label="Vehicle"><option value="">All models</option>'+MODELS.map(x=>'<option '+(modelFilter===x?"selected":"")+'>'+esc(x)+'</option>').join("")+'</select><select id="sourceFilter" aria-label="Source"><option value="">All sources</option>'+SOURCES.map(x=>'<option '+(sourceFilter===x?"selected":"")+'>'+esc(x)+'</option>').join("")+'</select><select id="custMonth" aria-label="Creation month"><option value="">All creation months</option>'+recentMonths().slice().reverse().map(x=>'<option value="'+x+'" '+(custMonth===x?"selected":"")+'>'+esc(rewardPeriodLabel(x))+'</option>').join("")+'</select><select id="stageFilter" aria-label="Stage"><option value="">All stages</option>'+STAGES.map((x,i)=>'<option value="'+i+'" '+(stageFilter===String(i)?"selected":"")+'>'+esc(x)+'</option>').join("")+'</select></div><span class="small muted" id="recordCount" aria-live="polite"></span></div><div id="customerTable"></div><div id="customerPager"></div></section>';}
+function updateTable(reset=false){if(reset)custPage=1;const q=filter.toLowerCase(),task=page==="tasks",all=task?taskRecords(visibleRecords()):visibleRecords().slice().sort((a,b)=>b.updatedAt.localeCompare(a.updatedAt));const rs=all.filter(r=>(!statusFilter||effectiveStatus(r)===statusFilter)&&(!modelFilter||r.model===modelFilter)&&(!sourceFilter||r.source===sourceFilter)&&(!custMonth||r.createdAt?.slice(0,7)===custMonth)&&(stageFilter===""||r.stage===Number(stageFilter))&&(!q||[r.name,r.contact,r.address,r.id,r.model,r.owner,r.source,r.channel,r.need,r.saleRef].join(" ").toLowerCase().includes(q)));const pages=Math.max(1,Math.ceil(rs.length/PAGE_SIZE));custPage=Math.max(1,Math.min(pages,custPage));const start=(custPage-1)*PAGE_SIZE;$("customerTable").innerHTML=table(rs.slice(start,start+PAGE_SIZE));$("recordCount").textContent=rs.length.toLocaleString("en-US")+" records";syncCustomerFilterUI();$("customerPager").innerHTML='<div class="sim-pager"><span class="small muted">'+(rs.length?start+1:0)+'–'+Math.min(start+PAGE_SIZE,rs.length)+' of '+rs.length.toLocaleString("en-US")+'</span><div><button class="btn" data-action="custPage:'+(custPage-1)+'" '+(custPage===1?"disabled":"")+'>Previous</button><span>Page '+custPage+' of '+pages+'</span><button class="btn" data-action="custPage:'+(custPage+1)+'" '+(custPage===pages?"disabled":"")+'>Next</button></div></div>';}
+function networkPage(){const all=DEALERS.map(d=>({d,s:getDealer(d.id)})),p=periodKey(),rows=all.map(({d,s})=>({d,s,stats:monthStats(s.records,p),exceptions:queue(s.records).length}));const view=rows.filter(({s})=>(!networkTier||TIER_NAMES[s.currentTier]===networkTier)&&(!networkStatus||s.review.outcome===networkStatus)),sold=rows.reduce((v,x)=>v+x.stats.sold,0),revenue=rows.reduce((v,x)=>v+x.stats.revenue,0),records=rows.reduce((v,x)=>v+x.s.records.length,0),exceptions=rows.reduce((v,x)=>v+x.exceptions,0);
+ return head("Dealers",rewardPeriodLabel(p)+" · "+all.length+" partners · month to date")+'<div class="metrics">'+metric("Vehicles sold",sold,"check")+metric("Recorded sales value",simMoney(revenue),"wallet")+metric("Customer records",records.toLocaleString("en-US"),"users",false,"Six-month workspace")+metric("Open exceptions",exceptions,"clock",exceptions>0)+'</div><div class="network-tiers">'+TIER_NAMES.map((t,i)=>{const rr=rows.filter(x=>x.s.currentTier===i);return '<div class="panel panel-body"><span class="small muted">'+esc(t)+'</span><div class="tier-big">'+rr.length+' partners</div>'+row("Month-to-date vehicles",rr.reduce((v,x)=>v+x.stats.sold,0))+row("Net sales value",simMoney(rr.reduce((v,x)=>v+x.stats.revenue,0)))+'</div>';}).join("")+'</div>'+panels("Dealer directory",'<div class="filters"><select id="netTier" aria-label="Tier"><option value="">All tiers</option>'+TIER_NAMES.map(t=>'<option '+(networkTier===t?"selected":"")+'>'+esc(t)+'</option>').join("")+'</select><select id="netStatus" aria-label="Review"><option value="">All review outcomes</option>'+["Pending review","Action required","Insufficient evidence","Verified — Meets standard"].map(t=>'<option '+(networkStatus===t?"selected":"")+'>'+esc(t)+'</option>').join("")+'</select></div>'+tableHTML(["Dealer","Tier","Sold MTD","Net sales value","Records","Exceptions","Review",""],view.map(({d,s,stats,exceptions})=>['<strong>'+esc(d.name)+'</strong><small>'+esc(d.region)+'</small>',esc(TIER_NAMES[s.currentTier]),stats.sold,esc(simMoney(stats.revenue)),s.records.length,exceptions,status(s.review.outcome),btn("Open","dealer:"+d.id,"ghost")])))+'<div class="sim-section">'+panels("Network sales · six months",salesTrend(rows.flatMap(x=>x.s.records)))+'</div><div class="sim-section">'+portfolioPanel()+'</div>';}
+document.addEventListener("change",e=>{if(e.target.id==="perfMonth"){perfMonth=e.target.value;scorePeriod=perfMonth;scoreWindow="all";render();}if(e.target.id==="custMonth"){custMonth=e.target.value;updateTable(true);}if(e.target.id==="stageFilter"){stageFilter=e.target.value;updateTable(true);}});
+
+function taskRecords(rs){if(S.role!=="sales")return queue(rs);const until=new Date();until.setHours(23,59,59,999);return rs.filter(r=>!["Completed","Stopped"].includes(r.status)&&(needs(r)||r.due&&Date.parse(r.due)<=until.getTime()||r.appointment&&Date.parse(r.appointment)<=until.getTime()&&r.stage===3)).sort((a,b)=>Date.parse(a.due||a.appointment||a.createdAt)-Date.parse(b.due||b.appointment||b.createdAt));}
+
+S=loadState();restoreRoute();
+</script>
+</body></html>
